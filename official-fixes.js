@@ -17,6 +17,11 @@
             }
         }
     }
+    // 聖騎士「魔防消除」：要先點「屬性攻擊」3 級（2026-12-03 玩家回報、站長確認；原站資料沒有前置）
+    const pal = allProfessionsData['聖騎士 (Paladin)'];
+    if (pal) for (const arr of Object.values(pal.skills)) for (const s of arr) {
+        if (s.name === '魔防消除') s.preRequisite = Object.assign({}, s.preRequisite, { elementalCharge: 3 });
+    }
     // 英雄「防禦消除」：頁面只寫「前置技能：虎咆哮 3 級以上」，多出來的 shout 指到不存在的技能，拿掉
     const hero = allProfessionsData['英雄 (Hero)'];
     if (hero) for (const arr of Object.values(hero.skills)) for (const s of arr) {
