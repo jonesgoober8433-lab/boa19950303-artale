@@ -21,7 +21,7 @@
     <script src="v1124-cygnus.js?v=r1"></script>
     <script src="v1124-notes.js?v=r2"></script>
     <script src="official-fixes.js?v=r4"></script>
-    <script src="v1124-fixes.js?v=r1"></script>
+    <script src="v1124-fixes.js?v=r3"></script>
     <script src="v1124-comments.js?v=r2"></script>
     <style>
         /* --- PC 網頁版通用樣式調整 (魔法書卷風格) --- */
@@ -2079,6 +2079,7 @@
                     html = html.replace(m[0], () => '<scr' + 'ipt>' + code + '</scr' + 'ipt>');
                 };
                 await inlineScript(/<script src="(official-data\.js[^"]*)"><\/script>/);
+                await inlineScript(/<script src="(simulator-plus\.js[^"]*)"><\/script>/);
                 await inlineScript(/<script src="(official-fixes\.js[^"]*)"><\/script>/);
                 await inlineScript(/<script src="(skill-advice\.js[^"]*)"><\/script>/);
                 await inlineScript(/<script src="(official-beginner\.js[^"]*)"><\/script>/);
@@ -2467,6 +2468,7 @@
 .sim-refs a{color:#a4602a;font-weight:700}
 </style>
 <section class="sim-refs" id="simRefs"><h2>參考網站</h2><p><a href="https://docs.google.com/spreadsheets/d/1lkswAMVaY5RgIIwz7HMfsPV85XDAiscl56jV-r4k7BA/htmlview" target="_blank" rel="noopener noreferrer">《阿泰爾冒險技改分析&amp;皇家技能一覽》</a></p><p><a href="https://artale.live/tw/patch-notes/cygnus-knights" target="_blank" rel="noopener noreferrer">Artale 官網改版說明</a>（技能演示的出處）</p></section>
+<script src="simulator-plus.js?v=r2"></script>
 </body>
 
 
