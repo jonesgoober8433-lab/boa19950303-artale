@@ -201,6 +201,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
       <label class="f" for="nSets">要比較幾套
         <select id="nSets"><option value="2">2 套（A、B）</option><option value="3">3 套（A、B、C）</option><option value="4">4 套（A、B、C、D）</option></select></label>
     </div>
+    <label class="chk" for="neck2" style="margin-bottom:10px;flex-wrap:nowrap"><input id="neck2" type="checkbox">已開第二項鍊欄（用了項鍊欄位擴充券）</label>
     <p class="note" id="equip-note" style="margin:0 0 12px"></p>
     <div id="equip"></div>
   </section>
@@ -230,6 +231,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
       <li>穿的那一刻，智力、幸運（含已穿的裝備，扣掉被換掉的舊裝備，不含 buff）要不低於這件的需求。</li>
       <li>任何一步讓身上某件裝備掉到需求以下，那件會被自動脫掉，所以不允許。</li>
       <li>套服佔上衣和褲子；戒指最多 4 枚；法杖可以同時穿盾牌。</li>
+      <li>項鍊預設 1 條；勾「已開第二項鍊欄」後最多 2 條，名稱相同的不能一起戴（比對時忽略結尾的「(+數字)」）。擴充券到期後，第二欄的能力值會失效，可能連帶讓其他裝備因需求不足被脫下。</li>
       <li>某個部位只有一件、而且沒有需求，視為一開始就穿著。</li>
     </ul>
     <h3>結果</h3>
@@ -259,8 +261,9 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
 // - 任何時候，身上每一件裝備的需求都要被滿足（否則遊戲會自動脫裝），所以不允許讓任何一件掉到需求以下的步驟
 // - Buff（楓葉祝福、精神強化）一定最後才開，不計入需求
 // - 套服佔上衣+褲子；戒指可多穿；法杖可以和盾牌同時
+// - 項鍊欄位擴充券（2026-11-24 起）：可多戴 1 條，名稱相同的不能一起戴
 // - 智力+幸運的總點數固定（可重新分配），基礎幸運有下限
-const SLOT_OVERALL = '套服', SLOT_TOP = '上衣', SLOT_BOTTOM = '褲子', SLOT_RING = '戒指';
+const SLOT_OVERALL = '套服', SLOT_TOP = '上衣', SLOT_BOTTOM = '褲子', SLOT_RING = '戒指', SLOT_NECK = '項鍊';
 
 function solve(items, cfg) {
   const pool = cfg.pool;
@@ -274,8 +277,11 @@ function solve(items, cfg) {
   const vars = items.filter(i => !isFixed(i));
   const sum = (arr, k) => arr.reduce((a, b) => a + (b[k] || 0), 0);
   const fx = { int: sum(fixed, 'int'), luk: sum(fixed, 'luk'), mag: sum(fixed, 'mag') };
-  const fixedRings = fixed.filter(i => i.slot === SLOT_RING).length;
-  const cap = Math.max(0, ringCap - fixedRings);
+  // 可穿多件的部位與上限：戒指；開了第二項鍊欄時，項鍊也可以穿 2 條（名稱相同的不能一起戴）
+  const multi = { [SLOT_RING]: ringCap };
+  if (cfg.neck2) multi[SLOT_NECK] = 2;
+  const capOf = s => Math.max(0, multi[s] - fixed.filter(i => i.slot === s).length);
+  const sameName = n => String(n).replace(/[（(]\s*\+\s*\d+\s*[）)]\s*$/, '').replace(/\s+/g, '');
   const hasFixedOverall = fixed.some(i => i.slot === SLOT_OVERALL);
   const hasFixedTopBottom = fixed.some(i => i.slot === SLOT_TOP || i.slot === SLOT_BOTTOM);
 
@@ -284,12 +290,12 @@ function solve(items, cfg) {
   vars.forEach((it, idx) => {
     if (it.slot === SLOT_OVERALL && hasFixedTopBottom) return;
     if ((it.slot === SLOT_TOP || it.slot === SLOT_BOTTOM) && hasFixedOverall) return;
-    if (fixed.some(f => f.slot === it.slot && it.slot !== SLOT_RING)) return; // 該部位已被固定裝備佔住
+    if (fixed.some(f => f.slot === it.slot && !(it.slot in multi))) return; // 該部位已被固定裝備佔住
     cand.push(idx);
   });
   const slotNames = [];
-  cand.forEach(i => { const s = vars[i].slot; if (s !== SLOT_RING && !slotNames.includes(s)) slotNames.push(s); });
-  const ringIdx = cand.filter(i => vars[i].slot === SLOT_RING);
+  cand.forEach(i => { const s = vars[i].slot; if (!(s in multi) && !slotNames.includes(s)) slotNames.push(s); });
+  const multiIdx = cand.filter(i => vars[i].slot in multi);
   const bySlot = {};
   slotNames.forEach(s => bySlot[s] = cand.filter(i => vars[i].slot === s));
 
@@ -336,9 +342,9 @@ function solve(items, cfg) {
         let nr = st.r.slice();
         removed.forEach(x => {
           const s = vars[x].slot;
-          if (s === SLOT_RING) nr = nr.filter(y => y !== x); else nv[s] = -1;
+          if (s in multi) nr = nr.filter(y => y !== x); else nv[s] = -1;
         });
-        if (it.slot === SLOT_RING) { nr.push(idx); nr.sort((p, q) => p - q); } else nv[it.slot] = idx;
+        if (it.slot in multi) { nr.push(idx); nr.sort((p, q) => p - q); } else nv[it.slot] = idx;
         const ns = { v: nv, r: nr }, nk = enc(ns);
         if (parent.has(nk)) return;
         parent.set(nk, { prev: k, idx, removed, hasInt: a, hasLuk: b });
@@ -354,11 +360,15 @@ function solve(items, cfg) {
           tryEquip(idx, removed);
         });
       });
-      // 戒指
-      ringIdx.forEach(idx => {
+      // 戒指、項鍊（可穿多件）
+      multiIdx.forEach(idx => {
+        const s = vars[idx].slot, cap = capOf(s);
         if (st.r.includes(idx) || cap === 0) return;
-        if (st.r.length < cap) tryEquip(idx, []);
-        else st.r.forEach(j => tryEquip(idx, [j]));
+        const same = st.r.filter(j => vars[j].slot === s);
+        const dup = s === SLOT_NECK ? same.filter(j => sameName(vars[j].name) === sameName(vars[idx].name)) : [];
+        if (dup.length) tryEquip(idx, dup);           // 同名項鍊只能換掉原本那條
+        else if (same.length < cap) tryEquip(idx, []);
+        else same.forEach(j => tryEquip(idx, [j]));
       });
     }
     for (const [k, st] of stateOf) {
@@ -450,22 +460,22 @@ const DEFAULT_ITEMS = [
   const KEY = 'maple-calc-v2';
   const INIT_POINTS = 25, LUK_MIN = 4;
   const clone = o => JSON.parse(JSON.stringify(o));
-  const DEFAULT_STATE = () => ({ level: 175, str: 4, dex: 4, int: 868, luk: 19, mw: 20, spOn: true, rage: 0, reassign: true, nSets: 2, items: clone(DEFAULT_ITEMS) });
+  const DEFAULT_STATE = () => ({ level: 175, str: 4, dex: 4, int: 868, luk: 19, mw: 20, spOn: true, rage: 0, reassign: true, nSets: 2, neck2: false, items: clone(DEFAULT_ITEMS) });
   let S = DEFAULT_STATE();
 
   // 激勵（英雄）各等級增加的魔力（魔改版數值，來自技能模擬器的配點資料）
   const RAGE_MAG = [0,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10];
   $('rage').innerHTML = '<option value="0">不開</option>' + RAGE_MAG.slice(1).map((v, i) => `<option value="${i + 1}">等級 ${i + 1}（魔攻 +${v}）</option>`).join('');
-  function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && Array.isArray(o.items)) S = Object.assign(DEFAULT_STATE(), o); if (![10, 20, 30].includes(S.mw)) S.mw = 20; if (![2, 3, 4].includes(S.nSets)) S.nSets = 2; S.reassign = S.reassign !== false; } } catch (e) {} }
+  function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && Array.isArray(o.items)) S = Object.assign(DEFAULT_STATE(), o); if (![10, 20, 30].includes(S.mw)) S.mw = 20; if (![2, 3, 4].includes(S.nSets)) S.nSets = 2; S.reassign = S.reassign !== false; S.neck2 = S.neck2 === true; } } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   function pushInputs() {
     ['level', 'str', 'dex', 'int', 'luk'].forEach(k => $(k).value = S[k]);
-    $('mw').value = String(S.mw); $('spOn').checked = S.spOn; $('rage').value = String(S.rage || 0); $('reassign').checked = S.reassign; $('nSets').value = String(S.nSets);
+    $('mw').value = String(S.mw); $('spOn').checked = S.spOn; $('rage').value = String(S.rage || 0); $('reassign').checked = S.reassign; $('nSets').value = String(S.nSets); $('neck2').checked = S.neck2;
   }
   function pullInputs() {
     ['level', 'str', 'dex', 'int', 'luk'].forEach(k => S[k] = +$(k).value || 0);
-    S.mw = +$('mw').value; S.spOn = $('spOn').checked; S.rage = +$('rage').value || 0; S.reassign = $('reassign').checked; S.nSets = +$('nSets').value;
+    S.mw = +$('mw').value; S.spOn = $('spOn').checked; S.rage = +$('rage').value || 0; S.reassign = $('reassign').checked; S.nSets = +$('nSets').value; S.neck2 = $('neck2').checked;
   }
 
   function points() {
@@ -479,7 +489,7 @@ const DEFAULT_ITEMS = [
   function runSet(filter, p) {
     const items = S.items.filter(filter).map(i => ({ ...i }));
     return solve(items, { pool: p.pool, curLuk: S.luk, lukMin: LUK_MIN, reassign: S.reassign,
-      spirit: (S.spOn ? 20 : 0) + (RAGE_MAG[S.rage] || 0), mwPct: S.mw / 2 });
+      spirit: (S.spOn ? 20 : 0) + (RAGE_MAG[S.rage] || 0), mwPct: S.mw / 2, neck2: S.neck2 });
   }
   function stepsTable(r) {
     const rows = r.steps.map((s, i) => `<tr><td class="n">${i + 1}</td><td>${esc(s.item.slot)}</td><td>${esc(s.item.name)}</td>
@@ -575,6 +585,7 @@ const DEFAULT_ITEMS = [
     el.addEventListener('input', () => { pullInputs(); refresh(); });
     el.addEventListener('change', () => { pullInputs(); refresh(); });
   });
+  $('neck2').addEventListener('change', () => { pullInputs(); refresh(true); });
   $('nSets').addEventListener('change', () => { pullInputs(); renderEquip(); refresh(true); });
   $('equip').addEventListener('input', e => {
     const t = e.target, i = t.dataset.i; if (i === undefined) return;
@@ -586,7 +597,9 @@ const DEFAULT_ITEMS = [
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.del !== undefined) { S.items.splice(+b.dataset.del, 1); renderEquip(); refresh(true); }
     else if (b.dataset.add !== undefined) {
-      S.items.push({ name: '新' + b.dataset.add, slot: b.dataset.add, reqInt: 0, reqLuk: 0, int: 0, luk: 0, mag: 0, a: true, b: false, c: false, d: false });
+      let nm = '新' + b.dataset.add;
+      for (let n = 2; b.dataset.add === '項鍊' && S.items.some(x => x.name === nm); n++) nm = '新項鍊 ' + n;
+      S.items.push({ name: nm, slot: b.dataset.add, reqInt: 0, reqLuk: 0, int: 0, luk: 0, mag: 0, a: true, b: false, c: false, d: false });
       renderEquip(); refresh(true);
     }
   });
