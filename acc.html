@@ -53,6 +53,10 @@ tr.r{cursor:pointer}tr.cpr td{background:#fff6e0}tr.cpr:hover td{background:var(
 tr.r:hover{background:var(--soft)}
 td.n .nm{display:flex;align-items:center;gap:6px}td.n img{width:28px;height:28px;object-fit:contain;image-rendering:pixelated}
 .mini{width:70px;height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}.mini i{display:block;height:100%;background:var(--accent)}
+.cprank{float:right;margin:-6px 0 6px 8px;font:inherit;font-weight:700;font-size:13.5px;border:2px solid #d9822b;background:#fff6e0;color:#8a4b12;border-radius:999px;padding:3px 14px;cursor:pointer}.cprank:hover{background:#ffe9bd}
+th[data-s]{cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}th[data-s]:hover{color:var(--accent)}th.on{color:var(--accent);font-weight:700}
+.rk{flex:none;min-width:26px;text-align:center;font-weight:700;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.cpm{display:none}@media(max-width:560px){.cpm{display:block;color:var(--accent);font-weight:700;font-size:12px}}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ctl select,.ctl input{width:auto;min-width:140px}
 details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}
 .muted{color:var(--muted);font-size:13px}
@@ -70,7 +74,7 @@ footer{color:var(--muted);font-size:12.5px;margin:20px 0 60px}
   <p class="sub">選一隻怪物，輸入你的等級與命中（魔法輸入智力、幸運），馬上看到命中率。怪物的命中需求、血量、經驗來自楓之谷圖鑑為主。</p>
 </header>
 <main>
-  <section class="card"><b>地區</b> <span class="muted" id="rgNote">點一個地區，只看那裡的怪物；再點一次取消。</span><div class="rg" id="rgChips"></div></section>
+  <section class="card"><button type="button" class="cprank" id="cpRank">🏆 CP值排行</button><b>地區</b> <span class="muted" id="rgNote">點一個地區，只看那裡的怪物；再點一次取消。</span><div class="rg" id="rgChips"></div></section>
   <div class="grid">
     <section class="card left">
       <b>① 選怪物</b>
@@ -95,15 +99,16 @@ footer{color:var(--muted);font-size:12.5px;margin:20px 0 60px}
       <section class="card" id="out"></section>
     </div>
   </div>
-  <section class="card">
-    <b>全部怪物（依你目前的等級與命中）</b>
+  <section class="card" id="allCard">
+    <b>全部怪物（依你目前的等級與命中）</b> <span class="muted">點表頭可以排序，再點一次反過來。</span>
     <div class="ctl" style="margin-top:8px">
       <input type="search" id="q2" placeholder="篩選怪物名稱…">
-      <select id="sort"><option value="lv">依等級</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option></select>
-      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="only" style="width:auto"> 只看還打不到 100% 的</label>
+      <select id="sort"><option value="lv">依等級（同級 CP 高的在前）</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option><option value="custom" hidden>依表頭排序</option></select>
+      <select id="near" aria-label="等級範圍"><option value="">等級不限</option><option value="5">我的等級 ±5</option><option value="10">我的等級 ±10</option><option value="20">我的等級 ±20</option></select>
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="only" style="width:auto;min-width:0"> 只看還打不到 100% 的</label>
       <span class="muted" id="cnt2"></span>
     </div>
-    <div class="tw"><table><thead><tr><th>怪物</th><th>等級</th><th>血量</th><th>經驗</th><th title="CP值＝經驗 ÷ 血量 × 1,000，越高代表每點血量換到的經驗越多">CP值</th><th id="hdrNeed">100% 命中需求</th><th>命中率</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>怪物</th><th data-s="lv">等級</th><th data-s="hp">血量</th><th data-s="exp">經驗</th><th data-s="cp" title="CP值＝經驗 ÷ 血量 × 1,000，越高代表每點血量換到的經驗越多">CP值</th><th data-s="need" id="hdrNeed">100% 命中需求</th><th data-s="rate">命中率</th></tr></thead><tbody id="tb"></tbody></table></div>
   </section>
   <details class="card">
     <summary>計算方式與資料說明</summary>
@@ -143,6 +148,7 @@ function load(k,d){try{const v=localStorage.getItem('acc_'+k);return v==null?d:v
 $('lv').value=load('lv','100');$('ac').value=load('ac','100');$('it').value=load('it','100');$('lk').value=load('lk','4');
 let MODE=load('mode','p')==='m'?'m':'p';
 function setMode(m){MODE=m;store('mode',m);$('mP').checked=m==='p';$('mM').checked=m==='m';$('wP').style.display=m==='p'?'':'none';$('wM').style.display=m==='m'?'':'none';
+  $('hdrNeed').dataset.t=m==='m'?'100% 命中值需求（魔法）':'100% 命中需求';
   $('hdrNeed').textContent=m==='m'?'100% 命中值需求（魔法）':'100% 命中需求';
   const sel=$('sort').querySelector('option[value=need]');if(sel)sel.textContent=m==='m'?'命中值需求高的在前':'命中需求高的在前'}
 // 魔法命中公式取自 steve07s 的「Artale 命中率計算器」（見頁尾說明）
@@ -209,15 +215,22 @@ function renderOut(){
   el.innerHTML=h;
 }
 // ---- 全部怪物表
+const SDEF={lv:1,hp:1,exp:-1,cp:-1,need:-1,rate:1};
+let SORT={k:'lv',d:1};
+document.querySelector('#allCard thead').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s;SORT={k,d:SORT.k===k?-SORT.d:SDEF[k]};$('sort').value=SORT.d===SDEF[k]&&$('sort').querySelector('option[value='+k+']')?k:'custom';renderTable()});
+$('cpRank').addEventListener('click',()=>{$('sort').value='cp';if(!$('near').value)$('near').value='10';renderTable();document.querySelector('#allCard .tw').scrollTop=0;$('allCard').scrollIntoView({behavior:'smooth',block:'start'})});
 function renderTable(){
-  const lv=lvNow(),ac=acNow(),q=$('q2').value.trim().toLowerCase(),only=$('only').checked,sort=$('sort').value;
-  let rows=D.map((m,i)=>({m,i,c:calc(m,lv,ac)})).filter(x=>(!q||x.m.n.toLowerCase().includes(q))&&(S.rg==='all'||x.m.rg.includes(S.rg))&&(!only||(x.c&&x.c.r<100)));
-  if(sort==='rate')rows.sort((a,b)=>(a.c?a.c.r:101)-(b.c?b.c.r:101)||L(a.m)-L(b.m));
-  else if(sort==='cp')rows.sort((a,b)=>(cpv(b.m)||-1)-(cpv(a.m)||-1)||L(a.m)-L(b.m));
-  else if(sort==='need')rows.sort((a,b)=>(b.c?b.c.a100:-1)-(a.c?a.c.a100:-1));
-  else rows.sort((a,b)=>L(a.m)-L(b.m)||a.m.n.localeCompare(b.m.n));
+  const lv=lvNow(),ac=acNow(),q=$('q2').value.trim().toLowerCase(),only=$('only').checked,sort=$('sort').value,near=+$('near').value||0;
+  let rows=D.map((m,i)=>({m,i,c:calc(m,lv,ac)})).filter(x=>(!q||x.m.n.toLowerCase().includes(q))&&(S.rg==='all'||x.m.rg.includes(S.rg))&&(!only||(x.c&&x.c.r<100))&&(!near||isNaN(lv)||(x.m.lv!=null&&Math.abs(x.m.lv-lv)<=near)));
+  if(sort!=='custom')SORT={k:sort,d:SDEF[sort]};
+  const val={lv:x=>x.m.lv,hp:x=>x.m.hp,exp:x=>x.m.exp,cp:x=>cpv(x.m),need:x=>x.c?x.c.a100:null,rate:x=>x.c?x.c.r:null}[SORT.k];
+  // 沒有資料的永遠排最後，不管升冪或降冪
+  const cpd=x=>{const v=cpv(x.m);return v==null?-1:v},tie=(a,b)=>(SORT.k==='lv'?cpd(b)-cpd(a):L(a.m)-L(b.m))||a.m.n.localeCompare(b.m.n);
+  rows.sort((a,b)=>{const p=val(a),r=val(b);if(p==null||r==null)return (p==null)-(r==null)||tie(a,b);return (p-r)*SORT.d||tie(a,b)});
+  const ranked=SORT.k==='cp'&&SORT.d<0;
+  document.querySelectorAll('th[data-s]').forEach(h=>{const on=h.dataset.s===SORT.k,t=h.dataset.t||h.textContent.replace(/ [▲▼]$/,'');h.classList.toggle('on',on);h.textContent=t+(on?(SORT.d>0?' ▲':' ▼'):'');h.setAttribute('aria-sort',on?(SORT.d>0?'ascending':'descending'):'none')});
   $('cnt2').textContent=`${rows.length} 隻`;
-  $('tb').innerHTML=rows.map(({m,i,c})=>{const ck=CPTOP.indexOf(m.n);return `<tr class="r${ck>=0?' cpr':''}" data-i="${i}"><td class="n"><div class="nm">${m.img?`<img src="${imgSrc(m)}" alt="" loading="lazy">`:''}<span>${esc(m.n)}${m.sus?' <span class="tag t-warn">疑似預設值</span>':''}${ck>=0?` <span class="cpb">CP榜 #${ck+1}</span>`:''}${(ck>=0||CPTAB.indexOf(m.n)>=0)?`<button type="button" class="cpi" data-n="${esc(m.n)}" title="練功 CP 值比較圖（點開看，附出處）" aria-label="CP 值比較圖">📊</button>`:''}</span></div></td><td>${m.lv==null?'暫無':m.lv}</td><td>${nz(m.hp)}</td><td>${nz(m.exp)}</td><td>${cpT(m)}</td><td>${c?p3(c.a100):(MODE==='m'||m.req==null?'暫無':p3(m.req))}</td><td>${c?`<span class="mini"><i style="width:${c.r}%"></i></span>${p3(c.r)}%`:'暫無'}</td></tr>`}).join('');
+  $('tb').innerHTML=rows.map(({m,i,c},n)=>{const ck=CPTOP.indexOf(m.n);return `<tr class="r${ck>=0?' cpr':''}" data-i="${i}"><td class="n"><div class="nm">${ranked&&cpv(m)!=null?`<span class="rk">${n+1}</span>`:''}${m.img?`<img src="${imgSrc(m)}" alt="" loading="lazy">`:''}<span><small class="cpm">CP ${cpT(m)}</small>${esc(m.n)}${m.sus?' <span class="tag t-warn">疑似預設值</span>':''}${ck>=0?` <span class="cpb">CP榜 #${ck+1}</span>`:''}${(ck>=0||CPTAB.indexOf(m.n)>=0)?`<button type="button" class="cpi" data-n="${esc(m.n)}" title="練功 CP 值比較圖（點開看，附出處）" aria-label="CP 值比較圖">📊</button>`:''}</span></div></td><td>${m.lv==null?'暫無':m.lv}</td><td>${nz(m.hp)}</td><td>${nz(m.exp)}</td><td>${cpT(m)}</td><td>${c?p3(c.a100):(MODE==='m'||m.req==null?'暫無':p3(m.req))}</td><td>${c?`<span class="mini"><i style="width:${c.r}%"></i></span>${p3(c.r)}%`:'暫無'}</td></tr>`}).join('');
 }
 function all(){renderOut();renderTable()}
 function pick(i){SEL=i;renderList();renderOut();const it=document.querySelector('#list .it.on');if(it)it.scrollIntoView({block:'nearest'})}
@@ -228,7 +241,7 @@ document.addEventListener('click',e=>{let bx=document.getElementById('cpbox');if
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(r){pick(+r.dataset.i);document.querySelector('.grid').scrollIntoView({behavior:'smooth',block:'start'})}});
 ['lv','ac','it','lk'].forEach(id=>$(id).addEventListener('input',e=>{store(id,e.target.value);all()}));
 ['mP','mM'].forEach(id=>$(id).addEventListener('change',e=>{setMode(e.target.value);renderList();all()}));
-['q2','sort','only'].forEach(id=>$(id).addEventListener('input',renderTable));
+['q2','sort','only','near'].forEach(id=>$(id).addEventListener('input',renderTable));
 setMode(MODE);renderChips();renderList();all();
 </script>
 <script src="edward-nav.js?v=r186"></script>
