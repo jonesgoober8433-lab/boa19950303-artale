@@ -56,6 +56,8 @@ td.n .nm{display:flex;align-items:center;gap:6px}td.n img{width:28px;height:28px
 .cprank{float:right;margin:-6px 0 6px 8px;font:inherit;font-weight:700;font-size:13.5px;border:2px solid #d9822b;background:#fff6e0;color:#8a4b12;border-radius:999px;padding:3px 14px;cursor:pointer}.cprank:hover{background:#ffe9bd}
 th[data-s]{cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}th[data-s]:hover{color:var(--accent)}th.on{color:var(--accent);font-weight:700}
 .rk{flex:none;min-width:26px;text-align:center;font-weight:700;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.bands{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.bands label{display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--field);color:var(--fg);cursor:pointer;white-space:nowrap}.bands label:has(input:checked){border-color:var(--accent);background:#fff1d6;font-weight:700}.ctl .bands input{width:auto;min-width:0;accent-color:var(--accent)}
+.clr{font:inherit;font-size:13px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:3px 12px;cursor:pointer}
 .cpm{display:none}@media(max-width:560px){.cpm{display:block;color:var(--accent);font-weight:700;font-size:12px}}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ctl select,.ctl input{width:auto;min-width:140px}
 details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}
@@ -100,11 +102,12 @@ footer{color:var(--muted);font-size:12.5px;margin:20px 0 60px}
     </div>
   </div>
   <section class="card" id="allCard">
-    <b>全部怪物（依你目前的等級與命中）</b> <span class="muted">點表頭可以排序，再點一次反過來。</span>
+    <b>全部怪物（依你目前的等級與命中）</b> <span class="muted">點表頭可以同時排好幾欄：①是主要順序，②③在前一個相同時才比。同一欄再點一次反過來，點第三次取消。</span>
     <div class="ctl" style="margin-top:8px">
       <input type="search" id="q2" placeholder="篩選怪物名稱…">
-      <select id="sort"><option value="lv">依等級（同級 CP 高的在前）</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option><option value="custom" hidden>依表頭排序</option></select>
-      <select id="near" aria-label="等級範圍"><option value="">等級不限</option><option value="5">我的等級 ±5</option><option value="10">我的等級 ±10</option><option value="20">我的等級 ±20</option></select>
+      <select id="sort"><option value="lv">依等級（同級 CP 高的在前）</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option><option value="custom" hidden>多欄排序（依表頭）</option></select>
+      <span class="bands" role="group" aria-label="和我的等級差（可複選）">等級差<label><input type="checkbox" class="band" value="0-10">±10 內</label><label><input type="checkbox" class="band" value="11-20">±11～20</label><label><input type="checkbox" class="band" value="21-30">±21～30</label></span>
+      <button type="button" class="clr" id="clr" hidden>清除排序</button>
       <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="only" style="width:auto;min-width:0"> 只看還打不到 100% 的</label>
       <span class="muted" id="cnt2"></span>
     </div>
@@ -216,19 +219,25 @@ function renderOut(){
 }
 // ---- 全部怪物表
 const SDEF={lv:1,hp:1,exp:-1,cp:-1,need:-1,rate:1};
-let SORT={k:'lv',d:1};
-document.querySelector('#allCard thead').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s;SORT={k,d:SORT.k===k?-SORT.d:SDEF[k]};$('sort').value=SORT.d===SDEF[k]&&$('sort').querySelector('option[value='+k+']')?k:'custom';renderTable()});
-$('cpRank').addEventListener('click',()=>{$('sort').value='cp';if(!$('near').value)$('near').value='10';renderTable();document.querySelector('#allCard .tw').scrollTop=0;$('allCard').scrollIntoView({behavior:'smooth',block:'start'})});
+let SORTS=[];   // 空的＝預設依等級
+const syncSel=()=>{const one=SORTS.length===1&&SORTS[0];$('sort').value=!SORTS.length?'lv':one&&one.d===SDEF[one.k]&&$('sort').querySelector('option[value='+one.k+']')?one.k:'custom'};
+// 表頭：沒選→加到最後；預設方向→反過來；反過來→拿掉
+document.querySelector('#allCard thead').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s,i=SORTS.findIndex(x=>x.k===k);if(i<0)SORTS.push({k,d:SDEF[k]});else if(SORTS[i].d===SDEF[k])SORTS[i].d=-SDEF[k];else SORTS.splice(i,1);syncSel();renderTable()});
+$('sort').addEventListener('input',()=>{const k=$('sort').value;if(k!=='custom')SORTS=k==='lv'?[]:[{k,d:SDEF[k]}]});
+$('clr').addEventListener('click',()=>{SORTS=[];syncSel();renderTable()});
+$('cpRank').addEventListener('click',()=>{SORTS=[{k:'cp',d:-1}];syncSel();if(!document.querySelector('.band:checked'))document.querySelector('.band').checked=true;renderTable();document.querySelector('#allCard .tw').scrollTop=0;$('allCard').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('.band').forEach(b=>b.addEventListener('change',()=>renderTable()));
 function renderTable(){
-  const lv=lvNow(),ac=acNow(),q=$('q2').value.trim().toLowerCase(),only=$('only').checked,sort=$('sort').value,near=+$('near').value||0;
-  let rows=D.map((m,i)=>({m,i,c:calc(m,lv,ac)})).filter(x=>(!q||x.m.n.toLowerCase().includes(q))&&(S.rg==='all'||x.m.rg.includes(S.rg))&&(!only||(x.c&&x.c.r<100))&&(!near||isNaN(lv)||(x.m.lv!=null&&Math.abs(x.m.lv-lv)<=near)));
-  if(sort!=='custom')SORT={k:sort,d:SDEF[sort]};
-  const val={lv:x=>x.m.lv,hp:x=>x.m.hp,exp:x=>x.m.exp,cp:x=>cpv(x.m),need:x=>x.c?x.c.a100:null,rate:x=>x.c?x.c.r:null}[SORT.k];
-  // 沒有資料的永遠排最後，不管升冪或降冪
-  const cpd=x=>{const v=cpv(x.m);return v==null?-1:v},tie=(a,b)=>(SORT.k==='lv'?cpd(b)-cpd(a):L(a.m)-L(b.m))||a.m.n.localeCompare(b.m.n);
-  rows.sort((a,b)=>{const p=val(a),r=val(b);if(p==null||r==null)return (p==null)-(r==null)||tie(a,b);return (p-r)*SORT.d||tie(a,b)});
-  const ranked=SORT.k==='cp'&&SORT.d<0;
-  document.querySelectorAll('th[data-s]').forEach(h=>{const on=h.dataset.s===SORT.k,t=h.dataset.t||h.textContent.replace(/ [▲▼]$/,'');h.classList.toggle('on',on);h.textContent=t+(on?(SORT.d>0?' ▲':' ▼'):'');h.setAttribute('aria-sort',on?(SORT.d>0?'ascending':'descending'):'none')});
+  const lv=lvNow(),ac=acNow(),q=$('q2').value.trim().toLowerCase(),only=$('only').checked,bands=[...document.querySelectorAll('.band:checked')].map(b=>b.value.split('-').map(Number));
+  let rows=D.map((m,i)=>({m,i,c:calc(m,lv,ac)})).filter(x=>(!q||x.m.n.toLowerCase().includes(q))&&(S.rg==='all'||x.m.rg.includes(S.rg))&&(!only||(x.c&&x.c.r<100))&&(!bands.length||isNaN(lv)||(x.m.lv!=null&&bands.some(([lo,hi])=>{const d=Math.abs(x.m.lv-lv);return d>=lo&&d<=hi}))));
+  const val={lv:x=>x.m.lv,hp:x=>x.m.hp,exp:x=>x.m.exp,cp:x=>cpv(x.m),need:x=>x.c?x.c.a100:null,rate:x=>x.c?x.c.r:null};
+  const keys=SORTS.length?SORTS:[{k:'lv',d:1}];
+  const cpd=x=>{const v=cpv(x.m);return v==null?-1:v},tie=(a,b)=>(keys[0].k==='lv'?cpd(b)-cpd(a):L(a.m)-L(b.m))||a.m.n.localeCompare(b.m.n);
+  // 依序比每一個排序欄位；沒有資料的永遠排最後，不管升冪或降冪
+  rows.sort((a,b)=>{for(const {k,d} of keys){const p=val[k](a),r=val[k](b);if(p==null||r==null){if((p==null)!==(r==null))return p==null?1:-1;continue}if(p!==r)return (p-r)*d}return tie(a,b)});
+  const ranked=keys[0].k==='cp'&&keys[0].d<0;
+  document.querySelectorAll('th[data-s]').forEach(h=>{const i=keys.findIndex(x=>x.k===h.dataset.s),on=i>=0,t=h.dataset.t||h.textContent.replace(/ [①②③④⑤⑥]?[▲▼]$/,'');h.classList.toggle('on',on);h.textContent=t+(on?' '+(keys.length>1?'①②③④⑤⑥'[i]:'')+(keys[i].d>0?'▲':'▼'):'');h.setAttribute('aria-sort',i===0?(keys[0].d>0?'ascending':'descending'):'none')});
+  $('clr').hidden=!SORTS.length;
   $('cnt2').textContent=`${rows.length} 隻`;
   $('tb').innerHTML=rows.map(({m,i,c},n)=>{const ck=CPTOP.indexOf(m.n);return `<tr class="r${ck>=0?' cpr':''}" data-i="${i}"><td class="n"><div class="nm">${ranked&&cpv(m)!=null?`<span class="rk">${n+1}</span>`:''}${m.img?`<img src="${imgSrc(m)}" alt="" loading="lazy">`:''}<span><small class="cpm">CP ${cpT(m)}</small>${esc(m.n)}${m.sus?' <span class="tag t-warn">疑似預設值</span>':''}${ck>=0?` <span class="cpb">CP榜 #${ck+1}</span>`:''}${(ck>=0||CPTAB.indexOf(m.n)>=0)?`<button type="button" class="cpi" data-n="${esc(m.n)}" title="練功 CP 值比較圖（點開看，附出處）" aria-label="CP 值比較圖">📊</button>`:''}</span></div></td><td>${m.lv==null?'暫無':m.lv}</td><td>${nz(m.hp)}</td><td>${nz(m.exp)}</td><td>${cpT(m)}</td><td>${c?p3(c.a100):(MODE==='m'||m.req==null?'暫無':p3(m.req))}</td><td>${c?`<span class="mini"><i style="width:${c.r}%"></i></span>${p3(c.r)}%`:'暫無'}</td></tr>`}).join('');
 }
@@ -241,7 +250,7 @@ document.addEventListener('click',e=>{let bx=document.getElementById('cpbox');if
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(r){pick(+r.dataset.i);document.querySelector('.grid').scrollIntoView({behavior:'smooth',block:'start'})}});
 ['lv','ac','it','lk'].forEach(id=>$(id).addEventListener('input',e=>{store(id,e.target.value);all()}));
 ['mP','mM'].forEach(id=>$(id).addEventListener('change',e=>{setMode(e.target.value);renderList();all()}));
-['q2','sort','only','near'].forEach(id=>$(id).addEventListener('input',renderTable));
+['q2','sort','only'].forEach(id=>$(id).addEventListener('input',renderTable));
 setMode(MODE);renderChips();renderList();all();
 </script>
 <script src="edward-nav.js?v=r186"></script>
