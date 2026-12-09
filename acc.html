@@ -102,13 +102,13 @@ footer{color:var(--muted);font-size:12.5px;margin:20px 0 60px}
     </div>
   </div>
   <section class="card" id="allCard">
-    <b>全部怪物（依你目前的等級與命中）</b> <span class="muted">點表頭可以同時排好幾欄：①是主要順序，②③在前一個相同時才比。同一欄再點一次反過來，點第三次取消。</span>
+    <b>全部怪物（依你目前的等級與命中）</b> <span class="muted">點表頭排序，最後點的欄位是①，之前點的退到②③（前一個相同時才比）。①再點一次反過來，點第三次取消。</span>
     <div class="ctl" style="margin-top:8px">
       <input type="search" id="q2" placeholder="篩選怪物名稱…">
-      <select id="sort"><option value="lv">依等級（同級 CP 高的在前）</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option><option value="custom" hidden>多欄排序（依表頭）</option></select>
-      <span class="bands" role="group" aria-label="和我的等級差（可複選）">等級差<label><input type="checkbox" class="band" value="0-10">±10 內</label><label><input type="checkbox" class="band" value="11-20">±11～20</label><label><input type="checkbox" class="band" value="21-30">±21～30</label></span>
+      <select id="sort" autocomplete="off"><option value="lv">依等級（同級 CP 高的在前）</option><option value="rate">命中率低的在前</option><option value="need">命中需求高的在前</option><option value="cp">CP值高的在前</option><option value="custom" hidden>多欄排序（依表頭）</option></select>
+      <span class="bands" role="group" aria-label="和我的等級差（可複選）">等級差<label><input type="checkbox" class="band" autocomplete="off" value="0-10">±10 內</label><label><input type="checkbox" class="band" autocomplete="off" value="11-20">±11～20</label><label><input type="checkbox" class="band" autocomplete="off" value="21-30">±21～30</label></span>
       <button type="button" class="clr" id="clr" hidden>清除排序</button>
-      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="only" style="width:auto;min-width:0"> 只看還打不到 100% 的</label>
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="only" autocomplete="off" style="width:auto;min-width:0"> 只看還打不到 100% 的</label>
       <span class="muted" id="cnt2"></span>
     </div>
     <div class="tw"><table><thead><tr><th>怪物</th><th data-s="lv">等級</th><th data-s="hp">血量</th><th data-s="exp">經驗</th><th data-s="cp" title="CP值＝經驗 ÷ 血量 × 1,000，越高代表每點血量換到的經驗越多">CP值</th><th data-s="need" id="hdrNeed">100% 命中需求</th><th data-s="rate">命中率</th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -221,8 +221,8 @@ function renderOut(){
 const SDEF={lv:1,hp:1,exp:-1,cp:-1,need:-1,rate:1};
 let SORTS=[];   // 空的＝預設依等級
 const syncSel=()=>{const one=SORTS.length===1&&SORTS[0];$('sort').value=!SORTS.length?'lv':one&&one.d===SDEF[one.k]&&$('sort').querySelector('option[value='+one.k+']')?one.k:'custom'};
-// 表頭：沒選→加到最後；預設方向→反過來；反過來→拿掉
-document.querySelector('#allCard thead').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s,i=SORTS.findIndex(x=>x.k===k);if(i<0)SORTS.push({k,d:SDEF[k]});else if(SORTS[i].d===SDEF[k])SORTS[i].d=-SDEF[k];else SORTS.splice(i,1);syncSel();renderTable()});
+// 表頭：最後點的欄位變①，原本的往後退。已經是①：再點反過來，第三次拿掉
+document.querySelector('#allCard thead').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s,i=SORTS.findIndex(x=>x.k===k);if(i<0)SORTS.unshift({k,d:SDEF[k]});else if(i>0)SORTS.unshift(...SORTS.splice(i,1));else if(SORTS[0].d===SDEF[k])SORTS[0].d=-SDEF[k];else SORTS.shift();syncSel();renderTable()});
 $('sort').addEventListener('input',()=>{const k=$('sort').value;if(k!=='custom')SORTS=k==='lv'?[]:[{k,d:SDEF[k]}]});
 $('clr').addEventListener('click',()=>{SORTS=[];syncSel();renderTable()});
 $('cpRank').addEventListener('click',()=>{SORTS=[{k:'cp',d:-1}];syncSel();if(!document.querySelector('.band:checked'))document.querySelector('.band').checked=true;renderTable();document.querySelector('#allCard .tw').scrollTop=0;$('allCard').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -230,9 +230,9 @@ document.querySelectorAll('.band').forEach(b=>b.addEventListener('change',()=>re
 function renderTable(){
   const lv=lvNow(),ac=acNow(),q=$('q2').value.trim().toLowerCase(),only=$('only').checked,bands=[...document.querySelectorAll('.band:checked')].map(b=>b.value.split('-').map(Number));
   let rows=D.map((m,i)=>({m,i,c:calc(m,lv,ac)})).filter(x=>(!q||x.m.n.toLowerCase().includes(q))&&(S.rg==='all'||x.m.rg.includes(S.rg))&&(!only||(x.c&&x.c.r<100))&&(!bands.length||isNaN(lv)||(x.m.lv!=null&&bands.some(([lo,hi])=>{const d=Math.abs(x.m.lv-lv);return d>=lo&&d<=hi}))));
-  const val={lv:x=>x.m.lv,hp:x=>x.m.hp,exp:x=>x.m.exp,cp:x=>cpv(x.m),need:x=>x.c?x.c.a100:null,rate:x=>x.c?x.c.r:null};
+  const val={lv:x=>x.m.lv,hp:x=>x.m.hp,exp:x=>x.m.exp,cp:x=>{const v=cpv(x.m);return v==null?null:+v.toFixed(1)},need:x=>x.c?+p3(x.c.a100):null,rate:x=>x.c?+p3(x.c.r):null};
   const keys=SORTS.length?SORTS:[{k:'lv',d:1}];
-  const cpd=x=>{const v=cpv(x.m);return v==null?-1:v},tie=(a,b)=>(keys[0].k==='lv'?cpd(b)-cpd(a):L(a.m)-L(b.m))||a.m.n.localeCompare(b.m.n);
+  const cpd=x=>{const v=val.cp(x);return v==null?-1:v},tie=(a,b)=>(keys[0].k==='lv'?cpd(b)-cpd(a):L(a.m)-L(b.m))||a.m.n.localeCompare(b.m.n);
   // 依序比每一個排序欄位；沒有資料的永遠排最後，不管升冪或降冪
   rows.sort((a,b)=>{for(const {k,d} of keys){const p=val[k](a),r=val[k](b);if(p==null||r==null){if((p==null)!==(r==null))return p==null?1:-1;continue}if(p!==r)return (p-r)*d}return tie(a,b)});
   const ranked=keys[0].k==='cp'&&keys[0].d<0;
