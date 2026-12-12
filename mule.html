@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="bg-luxury">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝福機（資料來源：瓜肉）｜阿泰爾工具箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="mule/assets/gualow-logo.png" />
+  <link rel="stylesheet" href="mule/theme.css" />
+</head>
+<body class="bg-luxury">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-aura" id="ambientAura"></div>
+  </div>
+
+  <!-- Top Navigation & Recording Utilities -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <div class="brand-emblem">
+        <span class="brand-logo-wrap">
+          <img src="mule/assets/gualow-logo.png" alt="瓜肉 GuaLow" class="brand-logo-img" />
+        </span>
+        <div>
+          <div class="brand-title">瓜肉 GuaLow <span class="brand-ver-badge" id="brandVersionBadge">v1.1.5</span></div>
+          <div class="brand-sub">楓之谷Artale整理網</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="主要模式">
+      <button class="nav-tab active" data-view="stage" title="快捷鍵 1">
+        <span class="nav-num">01</span> 祝福機推薦練成順序
+      </button>
+      <button class="nav-tab" data-view="matrix" title="快捷鍵 2">
+        <span class="nav-num">02</span> 各職業BUFF需求
+      </button>
+      <button class="nav-tab" data-view="codex" title="快捷鍵 3">
+        <span class="nav-num">03</span> 祝福技能圖鑑
+      </button>
+      <button class="nav-tab" data-view="mules" title="快捷鍵 4">
+        <span class="nav-num">04</span> 祝福機養成
+      </button>
+      <button class="nav-tab" data-view="packages" title="快捷鍵 5">
+        <span class="nav-num">05</span> 推薦禮包
+      </button>
+      <button class="nav-tab" data-view="calc" title="快捷鍵 6">
+        <span class="nav-num">06</span> DPM 計算機
+      </button>
+      <button class="nav-tab" data-view="pq" title="快捷鍵 7">
+        <span class="nav-num">07</span> 組隊任務
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="util-btn" id="toggleDpmBtn" title="切換顯示全新技能改動理論 DPM 數值">
+        <span class="util-dot"></span>
+        <span>DPM 數據</span>
+      </button>
+      <button class="util-btn" id="themeToggleBtn" title="切換黑夜版 / 白天版 (快捷鍵 T)">
+        <strong id="themeLabel">🌙 黑夜版</strong>
+      </button>
+      <button class="util-btn promo-trigger" id="promoBtn" title="顯示個人代碼推廣浮卡 (快捷鍵 P)">
+        <span>瓜肉的代碼</span>
+        <kbd>P</kbd>
+      </button>
+      <button class="util-btn primary-outline" id="cleanModeBtn" title="乾淨模式 (快捷鍵 H)">
+        <span>乾淨模式</span>
+        <kbd>H</kbd>
+      </button>
+      <div class="settings-menu-wrap" id="settingsMenuWrap">
+        <button
+          class="util-btn settings-btn"
+          id="settingsBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="settingsPopover"
+          title="設定（OBS 去背幕布等）"
+        >
+          <span aria-hidden="true">⚙️</span>
+          <span>設定</span>
+          <span class="settings-obs-dot" id="settingsObsDot" aria-hidden="true"></span>
+        </button>
+        <div class="settings-popover glass-panel hidden" id="settingsPopover" role="dialog" aria-label="網站設定">
+          <div class="settings-pop-head">
+            <span>⚙️ 網站與實況設定</span>
+            <button type="button" class="settings-pop-close" id="settingsCloseBtn" title="關閉">✕</button>
+          </div>
+          <div class="settings-pop-section">
+            <div class="settings-pop-label">
+              <span>OBS 去背幕布</span>
+              <kbd>B</kbd>
+            </div>
+            <div class="settings-obs-grid" id="obsModeGroup">
+              <button type="button" class="settings-obs-opt active" data-obs-index="0">關</button>
+              <button type="button" class="settings-obs-opt" data-obs-index="1">純黑</button>
+              <button type="button" class="settings-obs-opt" data-obs-index="2">綠幕</button>
+              <button type="button" class="settings-obs-opt" data-obs-index="3">藍幕</button>
+            </div>
+          </div>
+          <div class="settings-pop-section">
+            <div class="settings-pop-label"><span>快捷顯示控制</span></div>
+            <div class="settings-quick-row">
+              <button type="button" class="action-btn subtle" id="settingsCleanBtn">乾淨模式 (H)</button>
+              <button type="button" class="action-btn subtle" id="settingsDpmBtn">DPM 數據</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a
+        class="util-btn yt-btn"
+        href="https://www.youtube.com/@%E7%93%9C%E8%82%89GuaLow/videos"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="前往瓜肉 GuaLow YouTube 頻道看更多攻略影片"
+      >
+        <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+        </svg>
+        <span>瓜肉 YT 頻道</span>
+      </a>
+      <a
+        class="util-btn sponsor-btn"
+        href="https://payment.opay.tw/Broadcaster/Donate/D47B1B22AAE6081AF4C90734CA1A0961"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="歐付寶贊助支持瓜肉"
+      >
+        🍉 請瓜肉喝珍奶!
+      </a>
+    </div>
+  </header>
+
+  <!-- Clean Recording Mode Floating Exit Pill -->
+  <button class="clean-exit-pill" id="cleanExitPill" title="退出乾淨模式 (H)">
+    <span>乾淨模式中</span>
+    <span class="sep">•</span>
+    <span>按 <kbd>H</kbd> 顯示工具列</span>
+  </button>
+
+    <div><h1 class="gl-title">祝福機</h1></div>
+  <div class="gl-credit">
+    <strong>資料來源：瓜肉</strong>
+    <a href="https://gualow-artale.gualow.workers.dev/" target="_blank" rel="noopener noreferrer">瓜肉原站</a>
+  </div>
+  <main class="app-shell">
+    <!-- Subtle Live Visitor Stats Bar -->
+    <div class="live-stats-wrap" id="liveStatsWrap">
+      <div class="live-stats-pill" title="即時統計線上瀏覽人數與網站累積造訪人次">
+        <span class="live-dot" id="liveStatsDot" aria-hidden="true"></span>
+        <span class="live-stats-item">目前線上 <strong id="liveOnlineCount">--</strong> 人</span>
+        <span class="live-stats-sep">｜</span>
+        <span class="live-stats-item">累積造訪 <strong id="liveTotalCount">--</strong> 人次</span>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: 講解舞台 ==================== -->
+    <section class="view active" id="view-stage">
+      <!-- Job Selector Bar -->
+      <div class="selector-bar glass-panel">
+        <div class="selector-controls">
+          <div class="segmented" id="factionFilter">
+            <button class="seg-btn active" data-faction="cygnus">皇家騎士團 (5)</button>
+            <button class="seg-btn" data-faction="adventurer">冒險家 (12)</button>
+            <button class="seg-btn" data-faction="all">全職業 (17)</button>
+          </div>
+          <div class="segmented" id="stageModeSwitch">
+            <button class="seg-btn active" data-mode="blessing">帳號祝福機順序</button>
+            <button class="seg-btn" data-mode="raid">全新技能改動 突襲增傷</button>
+          </div>
+        </div>
+        <div class="job-strip" id="jobStrip" role="listbox" aria-label="選擇職業"></div>
+      </div>
+
+      <!-- Main Stage Grid -->
+      <div class="stage-grid">
+        <!-- Left: Job Spotlight Card -->
+        <aside class="spotlight-card glass-panel" id="jobSpotlightCard">
+          <div class="spotlight-aura" id="spotlightAura"></div>
+          <div class="spotlight-header">
+            <span class="faction-badge" id="spotlightFaction">皇家騎士團</span>
+            <span class="archetype-badge" id="spotlightArchetype">戰士</span>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-pedestal"></div>
+            <img id="spotlightStandImg" class="portrait-stand" src="" alt="" />
+          </div>
+
+          <div class="spotlight-identity">
+            <h2 class="job-title" id="spotlightName">聖魂劍士</h2>
+            <div class="self-tags" id="spotlightSelfTags"></div>
+          </div>
+
+          <div class="dpm-card" id="spotlightDpmBox">
+            <div class="dpm-row">
+              <div>
+                <div class="dpm-label">全新技能改動（神殿版）單體理論 DPM</div>
+                <div class="dpm-variant" id="spotlightDpmVariant">無弱聖單體</div>
+              </div>
+              <div class="dpm-score-wrap">
+                <span class="dpm-rank" id="spotlightDpmRank">#14</span>
+                <span class="dpm-value" id="spotlightDpmValue">1026.0</span>
+                <span class="dpm-unit">萬</span>
+              </div>
+            </div>
+            <div class="dpm-subrow">
+              <span>自體無外輔：<strong id="spotlightDpmBase">648.4萬</strong></span>
+              <span>操作難度：<strong id="spotlightDifficulty">1.0 ★</strong></span>
+            </div>
+            <p class="dpm-note" id="spotlightDpmNote"></p>
+            <div class="dpm-source-note">DPM數據與排名等資料-參考來源 : P大攻略</div>
+          </div>
+        </aside>
+
+        <!-- Right: Buff Sequence Timeline Stage -->
+        <section class="sequence-panel glass-panel">
+          <div class="sequence-toolbar">
+            <div class="sequence-title-group">
+              <div class="eyebrow" id="sequenceEyebrow">MULTI-CHAR BUFF PRIORITY</div>
+              <h2 class="panel-title" id="sequenceHeading">所需 BUFF 機培養順位</h2>
+            </div>
+
+            <div class="sequence-actions">
+              <label class="toggle-chip" title="置頂顯示全帳號必練祭司基石">
+                <input type="checkbox" id="pinPriestCheckbox" checked />
+                <span>置頂祭司(81等)</span>
+              </label>
+              <div class="reveal-controls">
+                <button class="action-btn" id="startRevealBtn" title="清空步驟並進入逐步講解 (Space/→ 下一步)">
+                  ▶ 逐步講解
+                </button>
+                <button class="action-btn icon-only" id="prevStepBtn" title="上一步 (←)">←</button>
+                <button class="action-btn icon-only" id="nextStepBtn" title="下一步 (→ / Space)">→</button>
+                <button class="action-btn" id="revealAllBtn" title="全部展開 (A)">全部展開</button>
+              </div>
+              <button class="action-btn subtle" id="resetOrderBtn" title="還原此職業預設順位">還原預設</button>
+            </div>
+          </div>
+
+          <!-- Pinned Account Cornerstone Banner (Priest 81) -->
+          <div class="cornerstone-banner" id="cornerstoneBanner">
+            <div class="cornerstone-left">
+              <span class="crown-badge">必練基石</span>
+              <div>
+                <div class="cornerstone-name">祭司 81等（帳號最優先雙祝福）</div>
+                <div class="cornerstone-desc">神聖祈禱（+25%~50% 經驗）與 天使祝福（+命中/迴避/雙防 20）</div>
+              </div>
+            </div>
+            <div class="cornerstone-chips">
+              <button class="cornerstone-chip" data-skill-click="holy_symbol" title="查看神聖祈禱介紹">
+                <img src="mule/assets/skills/holy_symbol.png" alt="神聖祈禱" class="skill-pixel-icon" />
+                <span>神聖祈禱</span>
+              </button>
+              <button class="cornerstone-chip" data-skill-click="bless" title="查看天使祝福介紹">
+                <img src="mule/assets/skills/bless.png" alt="天使祝福" class="skill-pixel-icon" />
+                <span>天使祝福</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sequence Timeline Canvas -->
+          <div class="timeline-stage" id="timelineStage">
+            <div class="timeline-track" id="timelineTrack"></div>
+            <div class="timeline-drop-hint" id="timelineDropHint">
+              <span>＋ 拖曳技能卡到此新增順位（拖到現有卡片上可雙技並排）</span>
+            </div>
+          </div>
+
+          <!-- Bottom Live Narration / Step Tip -->
+          <div class="narration-bar" id="narrationBar">
+            <span class="narration-badge">講解提示</span>
+            <span class="narration-text" id="narrationText">
+              點擊上方職業或按 <kbd>Space</kbd> / <kbd>→</kbd> 依序展示推薦 BUFF 機順位
+            </span>
+            <span class="narration-shortcuts">
+              <kbd>Space</kbd> 下一格 · <kbd>←</kbd> 收回 · <kbd>A</kbd> 全展 · <kbd>H</kbd> 乾淨模式
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Skill Dock (Hidden in Clean Recording Mode) -->
+      <section class="skill-dock glass-panel" id="skillDock">
+        <div class="dock-header">
+          <div class="dock-title-wrap">
+            <h3>輔助技能元件庫</h3>
+            <span class="dock-hint">點擊直接加入順位，或拖曳到上方卡片進行組合並排</span>
+          </div>
+          <div class="dock-controls">
+            <div class="segmented small" id="dockFilter">
+              <button class="seg-btn active" data-cat="script">腳本核心 (11)</button>
+              <button class="seg-btn" data-cat="blessing">祝福全集</button>
+              <button class="seg-btn" data-cat="raid_dmg">全新技能改動 突襲增傷</button>
+              <button class="seg-btn" data-cat="survival">生存 / 功能</button>
+            </div>
+            <label class="upload-icon-btn" title="選擇本地 PNG 圖片覆寫指定技能圖示">
+              <span>自訂圖示</span>
+              <select id="customIconTarget" aria-label="選擇要替換圖示的技能"></select>
+              <input type="file" id="customIconInput" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="dock-grid" id="dockGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: CP值總覽矩陣 ==================== -->
+    <section class="view" id="view-matrix">
+      <div class="matrix-toolbar glass-panel">
+        <div class="matrix-controls-left">
+          <div class="segmented" id="matrixFactionFilter">
+            <button class="seg-btn active" data-faction="cygnus">皇家騎士團 (5)</button>
+            <button class="seg-btn" data-faction="all">全職業 (17)</button>
+          </div>
+          <div class="segmented" id="matrixModeSwitch">
+            <button class="seg-btn active" data-mode="blessing">帳號祝福機矩陣</button>
+            <button class="seg-btn" data-mode="raid">全新技能改動 突襲增傷矩陣</button>
+          </div>
+        </div>
+
+        <div class="resonance-banner" id="resonanceBanner">
+          <span class="res-label">互動共鳴：</span>
+          <span class="res-text" id="resonanceText">點擊或滑過上方任一技能圖示，查看全職業覆蓋率！</span>
+        </div>
+      </div>
+
+      <div class="matrix-card glass-panel">
+        <div class="matrix-scroll">
+          <table class="matrix-table" id="matrixTable"></table>
+        </div>
+        <div class="matrix-source-note" id="matrixSourceNote">DPM數據與排名等資料-參考來源 : P大攻略</div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 實用祝福技能圖鑑 ==================== -->
+    <section class="view" id="view-codex">
+      <div class="codex-toolbar glass-panel">
+        <div>
+          <div class="eyebrow">PRACTICAL BLESSING SKILLS</div>
+          <h2 class="panel-title">實用祝福與輔助技能特寫圖鑑</h2>
+        </div>
+        <div class="segmented" id="codexFilter">
+          <button class="seg-btn active" data-filter="script">影片精選祝福技能 (11)</button>
+          <button class="seg-btn" data-filter="all">全部輔助技能</button>
+        </div>
+      </div>
+
+      <div class="codex-grid" id="codexGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: 祝福機養成指南 ==================== -->
+    <section class="view" id="view-mules">
+      <div class="selector-bar glass-panel">
+        <div class="selector-controls">
+          <div>
+            <div class="eyebrow">BUFF MULE LEVELING &amp; BUILD GUIDE</div>
+            <h2 class="panel-title">分身 BUFF 機職業養成頁面（轉職 / 點法 / 練功方式）</h2>
+          </div>
+          <div class="mule-header-right">
+            <button class="mule-pkg-jump-btn" id="goPqBtn" type="button">🧭 組隊任務效率表 →</button>
+            <button class="mule-pkg-jump-btn" id="goPackagesBtn" type="button">🎁 練等推薦禮包 →</button>
+            <div class="mule-ref-note">
+              <div>大部分參考資料 : 呆小笨祝福機養成影片</div>
+              <div class="mule-ref-sub">
+                (某些參考資訊可能較舊 歡迎進DC一起勘誤與討論：
+                <a href="https://discord.com/invite/JuhwQCM5jW" target="_blank" rel="noopener noreferrer">加入 Discord</a>)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="job-strip" id="muleStrip" role="listbox" aria-label="選擇祝福機"></div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- Left: Mule Spotlight Card -->
+        <aside class="spotlight-card glass-panel" id="muleSpotlightCard">
+          <div class="spotlight-aura"></div>
+          <div class="spotlight-header">
+            <span class="faction-badge" id="mulePriorityTag">全帳號最優先必練</span>
+            <span class="archetype-badge mule-lv-badge" id="muleTargetLevel">81等</span>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-pedestal"></div>
+            <img id="muleStandImg" class="portrait-stand" src="" alt="" />
+          </div>
+
+          <div class="spotlight-identity">
+            <div class="mule-sub-title" id="muleJobTitle">祭司</div>
+            <h2 class="job-title" id="muleTitle">祈禱機 &amp; 天助機</h2>
+          </div>
+
+          <div class="mule-provided-box">
+            <div class="mule-section-label">解鎖祝福技能（點擊看特寫）</div>
+            <div class="mule-provided-skills" id="muleProvidedSkills"></div>
+          </div>
+        </aside>
+
+        <!-- Right: Advancement, Skill Build & Leveling Guide -->
+        <section class="sequence-panel glass-panel" id="muleGuidePanel">
+          <div class="mule-guide-section">
+            <div class="mule-guide-head">
+              <div>
+                <div class="eyebrow">JOB ADVANCEMENT PATH</div>
+                <h3 class="mule-sec-title">轉職路線與目標等級</h3>
+              </div>
+            </div>
+            <div class="mule-adv-chain" id="muleAdvancement"></div>
+          </div>
+
+          <div class="mule-guide-section">
+            <div class="mule-guide-head">
+              <div>
+                <div class="eyebrow">ABILITY POINT (AP) BUILD</div>
+                <h3 class="mule-sec-title">能力值配點建議</h3>
+              </div>
+            </div>
+            <ul class="mule-build-list stat-theme" id="muleStatBuild"></ul>
+          </div>
+
+          <div class="mule-guide-section">
+            <div class="mule-guide-head">
+              <div>
+                <div class="eyebrow">SKILL POINT BUILD</div>
+                <h3 class="mule-sec-title">核心技能點法</h3>
+              </div>
+            </div>
+            <ul class="mule-build-list" id="muleSkillBuild"></ul>
+            <div class="mule-equip-bar" id="muleEquipGuide"></div>
+          </div>
+
+          <div class="mule-guide-section">
+            <div class="mule-guide-head">
+              <div>
+                <div class="eyebrow">LEVELING ROUTE</div>
+                <h3 class="mule-sec-title">分身練功方式推薦（地圖 / 組隊任務）</h3>
+              </div>
+            </div>
+            <div class="mule-leveling-grid" id="muleLeveling"></div>
+            <div class="mule-protip-bar" id="muleProTip"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Account Blessing Retention & Character Deletion Wait Footer -->
+      <div class="mule-retention-grid">
+        <div class="mule-retention-card glass-panel">
+          <div class="eyebrow">BLESSING RETENTION</div>
+          <h4 class="mule-ret-title">祝福技能永久保留規則</h4>
+          <p class="mule-ret-desc">
+            祝福技能一經解鎖便會<strong>永久保留</strong>。即使重置技能，或刪除原先解鎖該技能的角色，已解鎖的祝福技能也不會消失。
+          </p>
+        </div>
+        <div class="mule-retention-card glass-panel">
+          <div class="eyebrow">DELETION WAIT PERIOD</div>
+          <h4 class="mule-ret-title">角色刪除等待期間（刪角重練參考）</h4>
+          <div class="mule-del-pills">
+            <span>1 ~ 29 等：<strong>1 日</strong></span>
+            <span>30 ~ 69 等：<strong>3 日</strong></span>
+            <span>70 ~ 119 等：<strong>5 日</strong></span>
+            <span>120 等以上：<strong>10 日</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: 推薦禮包 ==================== -->
+    <section class="view" id="view-packages">
+      <div class="packages-toolbar glass-panel">
+        <div>
+          <div class="eyebrow">RECOMMENDED PACKAGES</div>
+          <h2 class="panel-title">新手＆分身練等推薦禮包</h2>
+        </div>
+        <div class="packages-toolbar-right">
+          <div class="segmented" id="packageFilter">
+            <button class="seg-btn active" data-pkg-filter="all">全部禮包 (6)</button>
+            <button class="seg-btn" data-pkg-filter="lv60">60 等以下 (4)</button>
+            <button class="seg-btn" data-pkg-filter="lv100plus">100~119 等以下 (2)</button>
+          </div>
+          <div class="packages-meta-note">價格單位：WC (World Coin)｜全禮包皆不可交易</div>
+        </div>
+      </div>
+
+      <div class="packages-group" id="packagesCompactWrap">
+        <div class="packages-sec-heading">精選支援禮包</div>
+        <div class="packages-grid" id="packagesCompactGrid"></div>
+      </div>
+
+      <div class="packages-group" id="packagesMilestoneWrap">
+        <div class="packages-sec-heading">等級達成箱成長禮包（分段解鎖）</div>
+        <div class="packages-grid" id="packagesMilestoneGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: DPM 計算機 ==================== -->
+    <section class="view" id="view-calc">
+      <div class="calc-toolbar glass-panel">
+        <div>
+          <div class="eyebrow">RAID DPM &amp; STAT CALCULATOR</div>
+          <h2 class="panel-title">組隊 DPM・34E 裝備模擬・扣防・實測攻速計算中心</h2>
+        </div>
+        <div class="calc-toolbar-right">
+          <div class="segmented" id="calcSubTabs">
+            <button class="seg-btn active" data-calc-tab="party">隊伍 DPM 模擬</button>
+            <button class="seg-btn" data-calc-tab="gear">34E 裝備模擬＆表攻</button>
+            <button class="seg-btn" data-calc-tab="def">扣防效益換算</button>
+            <button class="seg-btn" data-calc-tab="speed">攻速 ms ＆ 武器係數</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="calcBody"></div>
+
+      <div class="calc-source-disclaimer">
+        公式與基準來源：P大（Philip）12/06 [23:11] 試算表｜槍神隊伍基準採 200 等 34E 校準值（1,431 萬）
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: 組隊任務 (PQ) ==================== -->
+    <section class="view" id="view-pq">
+      <div class="pq-toolbar glass-panel">
+        <div class="pq-toolbar-head">
+          <div class="eyebrow">PARTY QUEST EFFICIENCY GUIDE</div>
+          <h2 class="panel-title">Artale 繁中服 組隊任務（PQ）經驗倍率與耗時效率對照</h2>
+        </div>
+
+        <div class="pq-controls">
+          <div class="pq-level-box">
+            <label for="pqLevelInput">目前等級</label>
+            <input
+              type="number"
+              id="pqLevelInput"
+              class="pq-level-input"
+              min="10"
+              max="200"
+              placeholder="例如 55"
+            />
+            <button class="pq-level-clear" id="pqLevelClear" type="button" title="清除等級篩選">清除</button>
+          </div>
+
+          <div class="segmented" id="pqTierFilter">
+            <button class="seg-btn active" data-pq-tier="all">全部 (9)</button>
+            <button class="seg-btn" data-pq-tier="early">10~35 等</button>
+            <button class="seg-btn" data-pq-tier="mid">35~71 等</button>
+            <button class="seg-btn" data-pq-tier="late">71~100+ 等</button>
+          </div>
+
+          <div class="segmented" id="pqMultSwitch">
+            <button class="seg-btn" data-pq-mult="1x">平時 1倍</button>
+            <button class="seg-btn active" data-pq-mult="3x">3倍活動</button>
+            <button class="seg-btn" data-pq-mult="4x">4倍活動</button>
+          </div>
+
+          <div class="segmented" id="pqPaceSwitch">
+            <button class="seg-btn active" data-pq-pace="fast">熟練速刷團</button>
+            <button class="seg-btn" data-pq-pace="casual">一般路人團</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pq-match-banner hidden" id="pqMatchBanner"></div>
+
+      <div class="pq-chart-card glass-panel" id="pqChartCard">
+        <div class="pq-sec-head">
+          <div>
+            <div class="eyebrow">EXP PER 10 MINUTES COMPARISON</div>
+            <h3 class="pq-sec-title">每 10 分鐘總經驗效率排行對比</h3>
+          </div>
+          <span class="pq-chart-sub" id="pqChartSub">基準：3倍活動 · 熟練速刷團（點擊長條跳轉下方詳情）</span>
+        </div>
+        <div class="pq-bar-list" id="pqBarList"></div>
+      </div>
+
+      <div class="pq-detail-panel glass-panel">
+        <div class="pq-sec-head">
+          <div>
+            <div class="eyebrow">STAGE BREAKDOWN &amp; TIPS</div>
+            <h3 class="pq-sec-title">組隊任務完整經驗拆解與實戰對照</h3>
+          </div>
+          <div class="pq-detail-actions">
+            <button class="action-btn subtle hidden" id="pqExpandAllBtn" type="button">展開全部拆解</button>
+            <div class="segmented" id="pqLayoutSwitch">
+              <button class="seg-btn active" data-pq-layout="table">完整對照表</button>
+              <button class="seg-btn" data-pq-layout="compact">📸 純淨截圖表</button>
+              <button class="seg-btn" data-pq-layout="cards">攻略卡片</button>
+            </div>
+          </div>
+        </div>
+        <div class="pq-table-wrap" id="pqTableWrap"></div>
+        <div class="pq-compact-wrap hidden" id="pqCompactWrap"></div>
+        <div class="pq-cards-grid hidden" id="pqCardsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+    <div class="gl-support">
+    <strong>支持原作者瓜肉</strong>
+    <a href="https://payment.opay.tw/Broadcaster/Donate/D47B1B22AAE6081AF4C90734CA1A0961" target="_blank" rel="noopener noreferrer">🍉 請瓜肉喝珍奶</a>
+    <button type="button" onclick="document.getElementById('promoBtn').click();event.stopPropagation()">創作者代碼 GUA77HKFQB</button>
+    <a href="https://www.youtube.com/@%E7%93%9C%E8%82%89GuaLow/videos" target="_blank" rel="noopener noreferrer">瓜肉 YT 頻道</a>
+    <a href="https://discord.com/invite/JuhwQCM5jW" target="_blank" rel="noopener noreferrer">瓜肉 Discord</a>
+    <a href="exp.html#pq">組隊任務與升級時間</a>
+  </div>
+  <footer class="site-footer" id="siteFooter">
+    <span class="site-footer-item">網頁版本：<strong id="footerVersion">v1.1.5</strong></span>
+    <span class="site-footer-sep">｜</span>
+    <span class="site-footer-item">最後更新時間：<strong id="footerUpdatedAt">2026/12/12 00:05</strong></span>
+  </footer>
+
+  <!-- Skill Spotlight Modal -->
+  <div class="modal-backdrop" id="skillModal" aria-hidden="true">
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalSkillName">
+      <button class="modal-close" id="modalCloseBtn" title="關閉 (Esc)">✕</button>
+      <div class="modal-top">
+        <div class="modal-icon-frame">
+          <img id="modalSkillIcon" class="skill-pixel-icon large" src="" alt="" />
+          <img id="modalSkillSubIcon" class="skill-pixel-icon sub-large hidden" src="" alt="" />
+        </div>
+        <div class="modal-heading">
+          <div class="modal-badges">
+            <span class="level-pill" id="modalLevelReq">37等</span>
+            <span class="provider-pill">
+              <img id="modalProviderFace" src="" alt="" />
+              <span id="modalProviderLabel">狂戰士 / 激勵機</span>
+            </span>
+          </div>
+          <h2 id="modalSkillName">激勵</h2>
+          <div class="modal-effect-hero" id="modalEffectShort">+8 AD / +10 AP</div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="modal-section-label">詳細技能效果</div>
+          <p id="modalEffectDetail"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">實戰與培養解析</div>
+          <p id="modalNotes"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">適用職業一覽</div>
+          <div class="modal-jobs-row" id="modalJobsRow"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="action-btn" id="modalPrevBtn">← 上一個技能</button>
+        <button class="action-btn" id="modalNextBtn">下一個技能 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Promo Card Overlay (Shortcut P) -->
+  <div class="promo-overlay" id="promoOverlay" aria-hidden="true">
+    <div class="promo-card glass-panel">
+      <button class="promo-close" id="promoCloseBtn" title="關閉">✕</button>
+      <div class="promo-tag">CREATOR SUPPORT CODE</div>
+      <div class="promo-creator" id="promoCreator">瓜肉GuaLow</div>
+      <div class="promo-code-box" id="promoCodeBox" title="點擊複製推薦代碼">
+        <span id="promoCodeText">GUA77HKFQB</span>
+        <span class="copy-badge" id="copyBadge">點擊複製</span>
+      </div>
+      <p class="promo-desc" id="promoDesc"></p>
+      <a
+        class="promo-yt-btn"
+        href="https://www.youtube.com/@%E7%93%9C%E8%82%89GuaLow/videos"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+        </svg>
+        <span>前往 瓜肉 GuaLow YouTube 頻道 →</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="mule/data.js"></script>
+  <script src="mule/calc.js"></script>
+  <script src="mule/app.js"></script>
+  <script src="edward-nav.js?v=r187"></script>
+</body>
+</html>
