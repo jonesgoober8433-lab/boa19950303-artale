@@ -11,11 +11,13 @@
     ,{id:'mule',name:'祝福機',href:'mule.html',match:['mule.html'],icon:''}
     ,{id:'cmd',name:'小工具',href:'cmd.html',match:['cmd.html','fx.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'}
     ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],icon:''}
+    ,{id:'archive',name:'舊版存檔',href:'archive.html',match:['archive.html'],hide:1,icon:''}
     ,{id:'start',name:'小號必去',href:'starter.html',match:['starter.html'],icon:''}
     ,{id:'fx',name:'匯率換算',href:'fx.html',match:['fx.html'],hide:1,g:'cmd',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h8l-2-2M16 14H8l2 2"/></svg>'}
   ];
   // ---- 圖示（彩色方章：每個工具一個顏色）
   var G={
+   archive:[['m','M18 28Q34 22 50 30Q66 22 82 28V72Q66 66 50 74Q34 66 18 72Z'],['d','M50 30V74M26 40q10-3 18 1M26 50q10-3 18 1M26 60q10-3 18 1M56 41q8-4 18-1M56 51q8-4 18-1M56 61q8-4 18-1']],
    sim:[['m','M50 16l5 13 9-6-2 15 15-3-7 12 13 5-14 9 4 9-17-3-1 17h-6l-1-17-17 3 4-9-14-9 13-5-7-12 15 3-2-15 9 6z'],['d','M50 30v44M50 56l-12-8M50 56l12-8']],
    map:[['m','M18 30l22-8 20 8 22-8v48l-22 8-20-8-22 8z'],['d','M40 22v48M60 30v48'],['d','M26 58q8-12 14-4t12-12']],
    acc:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M50 33a17 17 0 1 0 .01 0z'],['dot','M50 45a5 5 0 1 0 .01 0z'],['l','M50 12v12M50 76v12M12 50h12M76 50h12']],
@@ -27,7 +29,7 @@
    fx:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M35 43h27l-6-6M65 57H38l6 6']],
    start:[['m','M50 56C32 58 22 46 22 30c18 0 28 8 28 26z'],['m','M50 48C50 30 62 18 80 18c0 20-12 32-30 30z'],['d','M50 82V46'],['l','M28 82h44']]
   };
-  var PAL={mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],start:['#b8d98a','#4f7f2a']};
+  var PAL={archive:['#c9a27a','#7a4a2a'],mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],start:['#b8d98a','#4f7f2a']};
   function ICON(id){
     var c=PAL[id],gid='ni_'+id;
     var g=G[id].map(function(x){var r=x[0],d=x[1];
@@ -40,7 +42,7 @@
   TOOLS.forEach(function(t){t.icon=ICON(t.id)});window.__EDWARD_TOOLS={};TOOLS.forEach(function(t){window.__EDWARD_TOOLS[t.id]=t.icon});
   var cur=location.pathname.split('/').pop();
   // 全站搜尋
-  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=4';document.head.appendChild(sj)}
+  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=5';document.head.appendChild(sj)}
   // 側邊欄：不捲動，全部工具平均分配整個高度；螢幕矮就自動縮小圖示、再矮就只留圖示
   var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
   '#edward-rail a{flex:1 1 0;min-height:0;max-height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#86745f;font-size:11px;font-weight:700;line-height:1.2;text-align:center;border:1px solid transparent;overflow:hidden;padding:0 1px}'+
@@ -56,6 +58,7 @@
 '@media(min-width:701px){body{box-sizing:border-box!important;padding-left:76px!important;padding-right:76px!important}header.ed-host,header.tt-header,body>header,body>main,main.tt-main,.bar-in,#ed-sub,.ig-footer,#edward-updates,#edward-board,#edward-refs,.page-container,#buildNotes,body>.container,#buildTableCard{width:100%;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}header.tt-header{max-width:none!important;width:auto}}'+
   '@media(max-height:640px){#edward-rail a{font-size:10px}#edward-rail .tx{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}}'+
   '@media(max-height:520px){#edward-rail .tx{display:none}}'+
+  '@media(max-width:700px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}'+
   '@media(max-width:700px){#edward-rail{display:none}body{padding-left:0!important;padding-top:60px!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   // 手機版：導覽列不佔左邊空間，但頁面自己的左右留白要一樣（之前左邊被清成 0，內容會偏一邊）
