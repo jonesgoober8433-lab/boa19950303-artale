@@ -72,7 +72,7 @@
     }
     box.hidden = false;
     if (!window.SEARCH_INDEX && !loading) {
-      loading = true; var s = document.createElement('script'); s.src = 'search-index.js?v=1';
+      loading = true; var s = document.createElement('script'); s.src = 'search-index.js?v=2';
       s.onload = render; s.onerror = function () { loading = false; res.innerHTML = '<div class="shint">資料載入失敗，重新整理再試一次。</div>'; };
       document.head.appendChild(s);
     }
