@@ -21,7 +21,7 @@
     <script src="v1124-cygnus.js?v=r1"></script>
     <script src="v1124-notes.js?v=r2"></script>
     <script src="official-fixes.js?v=r4"></script>
-    <script src="v1124-fixes.js?v=r3"></script>
+    <script src="v1124-fixes.js?v=r5"></script>
     <script src="v1124-comments.js?v=r2"></script>
     <style>
         /* --- PC 網頁版通用樣式調整 (魔法書卷風格) --- */
@@ -384,6 +384,22 @@
             /* 與主題色協調 */
             /* padding-right: 10px; 保持原本的間距 */
             /* display: flex; align-items: center; 保持原本的flex對齊 */
+        }
+
+        /* 技能名稱後面的小標籤（資料待核對提示）：行內小膠囊，不蓋住其他內容 */
+        .skill-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            font-size: 0.68em;
+            line-height: 1.5;
+            vertical-align: middle;
+            white-space: nowrap;
+            color: #8a5a2b;
+            background: #f6e7c8;
+            border: 1px solid #e2c999;
+            border-radius: 999px;
+            cursor: help;
         }
 
         .skill-level-controls {
@@ -1236,7 +1252,7 @@
                         skillHeader.className = 'skill-header';
                         skillHeader.innerHTML = `
                             ${skill.imageUrl ? `<img src="${skill.imageUrl}" alt="${skill.name}" class="skill-icon" onerror="this.onerror=null;this.src='ui/mushroom.png';">` : ''}
-                            <div class="skill-name">${skill.name}</div>
+                            <div class="skill-name">${skill.name}${skill.tag ? `<span class="skill-tag" title="${skill.tagTip || ''}">${skill.tag}</span>` : ''}</div>
                             <div class="skill-level-controls">
                             <button onclick="decreaseSkill('${skill.id}')">-</button>
                             <input type="number" class="skill-level-input" id="${skill.id}-level" value="${currentSkillLevels[skill.id]}" min="0" max="${skill.maxLevel}" onchange="setSkillLevel('${skill.id}', this)">

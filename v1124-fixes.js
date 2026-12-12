@@ -115,3 +115,19 @@
     [['Paladin', '騎士衝擊波', /\n官網這幾項只寫了區間[^\n]*/], ['WindBreaker', '風之祈禱', /\n持續時間頁面只寫[^\n]*/]].forEach(([en, name, re]) => { const s = find(en, name); if (s) s.description = String(s.description || '').replace(re, ''); });
     ['Bowmaster', 'Marksman', 'WindBreaker'].forEach(en => { const s = find(en, '百步穿楊'); if (s) edit(s, e => e.replace(/^射程: \+?(\d+)/, '射程增加: +$1')); });
 })();
+
+// 黑暗力量 Lv30（Edward 2026-12-12 指定）：HP 55% 以上、威力 210%。
+// 來源：Artale 改版「黑暗力量 HP 低於 50% → 高於 55%、攻擊力 200% → 210%」（楓筆記 maplestw.com/skill、巴哈 sakima55 皆有記載，兩者內容相同）。
+// Lv20（HP 65%、170%）與舊表相同，不用改。Lv1~29 改版後的逐級數值查不到，維持舊表（每級 HP −1、威力 +3），待確認。
+(function fixDarkForceLv30() {
+    if (typeof allProfessionsData === 'undefined') return;
+    const key = Object.keys(allProfessionsData).find(k => k.indexOf('(DarkKnight)') >= 0); if (!key) return;
+    for (const arr of Object.values(allProfessionsData[key].skills)) for (const s of arr) {
+        if (s.name !== '黑暗力量' || !s.levels || !s.levels[30]) continue;
+        s.levels[30] = { effect: 'HP剩量: 55%, 攻擊威力: 210%', fullDescription: '自身HP高於一定百分比以上時，自行引發出潛力，增加最大攻擊的威力。等級30效果：HP剩量55%，攻擊威力210%。' };
+        // 名稱後面的小標籤＋展開說明裡的備註（Lv20~30 大致準確，Lv1~19 暫用舊表）
+        s.tag = 'Lv1～19 待核對';
+        s.tagTip = 'Lv20～30 數值大致準確；Lv1～19 改版後尚無公開資料，暫用舊表。';
+        if (String(s.description || '').indexOf('待核對') < 0) s.description = String(s.description || '') + '\n備註：Lv20～30 數值大致準確；Lv1～19 改版後尚無公開資料，暫用舊表，待核對。';
+    }
+})();
