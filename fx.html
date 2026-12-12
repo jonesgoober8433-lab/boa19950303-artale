@@ -5,11 +5,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿泰爾工具箱">
 <meta property="og:title" content="匯率換算｜阿泰爾工具箱">
-<meta property="og:description" content="幣值快速換算的小工具。">
+<meta property="og:description" content="比較哪種買法 1 元台幣換到最多楓幣。">
 <meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/fx.html">
 <meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="幣值快速換算的小工具。">
+<meta name="description" content="比較哪種買法 1 元台幣換到最多楓幣。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>匯率換算｜阿泰爾工具箱</title>
 <link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
@@ -20,59 +20,234 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans TC",
 header,main{max-width:560px;margin:0 auto;padding:0 16px}
 header{padding-top:20px}
 h1{margin:0 0 4px;font:700 26px "Noto Serif TC","Songti TC",serif;letter-spacing:.04em}
+h2{margin:0 0 8px;font:700 18px "Noto Serif TC","Songti TC",serif}
 .sub{color:var(--muted);margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.lock{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700}
-.lock input{width:20px;height:20px;accent-color:var(--accent)}
-.lock.on{color:var(--accent)}
-label.f{display:block;font-weight:700;margin:0 0 4px}
-input.n{font:600 20px/1.3 ui-monospace,Menlo,"Noto Sans TC",monospace;font-variant-numeric:tabular-nums;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);width:100%;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+input.n,select.n{font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--fg);width:100%;min-width:0;text-align:right}
+input.name{text-align:left}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}
+label.f{display:block;font-size:13px;color:var(--muted)}
 .muted{color:var(--muted);font-size:13px}
-.state{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:13.5px}
-.state.off{background:var(--field);color:var(--muted)}.state.on{background:var(--warn-bg);color:var(--warn)}
+.line{display:flex;align-items:center;gap:6px;margin:8px 0}
+.pick{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.result{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+.result.none{background:var(--field);color:var(--muted);font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.grid2 .card{margin:0;padding:10px}
+.grid2 label.f{margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.seg button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--field);color:var(--muted);border-radius:10px;padding:10px 4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+select.n{appearance:auto;text-align:left;height:41px}
+.answer{margin-top:12px;padding:12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:17px}
+.way{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.way small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.way>div{min-width:0}
+.way>span{text-align:right;white-space:nowrap;font-weight:700}
+.way.win>span{color:var(--accent)}
+[hidden]{display:none!important}
+.del{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:6px 2px;cursor:pointer;white-space:nowrap}
+.acts{display:flex;gap:8px;margin:12px 0}
+.btn{flex:1;font-family:inherit;font-size:15px;font-weight:700;border:1px solid var(--accent);border-radius:10px;padding:11px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.sub2{flex:0 0 auto;background:var(--field);color:var(--muted);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
 <header>
   <h1>匯率換算</h1>
-  <p class="sub">新台幣、WC 幣、遊戲商城幣值三者互相換算。</p>
+  <p class="sub">填好行情，最下面告訴你怎麼買最划算。</p>
 </header>
 <main>
   <section class="card">
-    <label class="lock" id="lockLbl"><input type="checkbox" id="lock"> 🔒 鎖定目前比例</label>
-    <div class="state off" id="state">沒鎖定：三格各自輸入，你打在三格的數字，就是你要的比例。</div>
+    <h2>① 儲值匯率</h2>
+    <div class="line"><input class="n" data-k="twd" data-comma inputmode="decimal" aria-label="儲值台幣"><span style="white-space:nowrap">台幣＝</span><input class="n" data-k="wc" data-comma inputmode="decimal" aria-label="拿到的 WC 幣"><span style="white-space:nowrap">WC 幣</span></div>
+    <p class="muted" id="rate"></p>
   </section>
-  <section class="card"><label class="f" for="twd">💳 新台幣（TWD）</label><input class="n" id="twd" type="text" inputmode="decimal" autocomplete="off"></section>
-  <section class="card"><label class="f" for="wc">🪙 WC 幣</label><input class="n" id="wc" type="text" inputmode="decimal" autocomplete="off"></section>
-  <section class="card"><label class="f" for="game">🛍️ 遊戲商城幣值（楓幣／點數）</label><input class="n" id="game" type="text" inputmode="decimal" autocomplete="off"></section>
-  <p class="muted">用法：先在三格打上你的比例（例如 100 元＝300 WC＝10,000,000 楓幣），再勾「鎖定目前比例」。鎖定之後改任何一格，另外兩格會照這個比例自動算出來。</p>
+
+  <h2 style="margin-top:18px">② WC 商城道具</h2>
+  <div class="grid2" id="items"></div>
+  <div class="acts"><button type="button" class="btn" id="add">＋ 新增道具</button><button type="button" class="btn sub2" id="reset">還原示例</button></div>
+
+  <section class="card">
+    <h2>③ 怎麼買最划算</h2>
+    <label class="f">現在直接買楓幣的行情</label>
+    <div class="line" style="margin-top:2px"><input class="n" data-k="meso" data-comma inputmode="decimal" aria-label="楓幣數量"><span style="white-space:nowrap">楓幣＝</span><input class="n" data-k="mtwd" data-comma inputmode="decimal" aria-label="台幣" style="max-width:68px"><span style="white-space:nowrap">台幣</span></div>
+    <div class="two">
+      <label class="f">交易手續費 %<input class="n" data-k="fee" inputmode="decimal" placeholder="0"></label>
+      <label class="f">商城拍賣手續費 %<input class="n" data-k="afee" inputmode="decimal" placeholder="0"></label>
+    </div>
+    <p class="muted" style="margin:0">交易：跟人面交楓幣時被扣。拍賣：商城道具賣掉時被扣。沒有就留空。</p>
+
+    <div class="seg"><button type="button" data-mode="mall">我要<br>商城道具</button><button type="button" data-mode="game">我要<br>遊戲道具</button><button type="button" data-mode="twd">我要<br>新台幣</button></div>
+
+    <div id="mallBox">
+      <div class="two"><label class="f">要哪一個<select class="n" id="pick"></select></label><label class="f">要幾個<input class="n" data-k="need" data-comma inputmode="decimal"></label></div>
+    </div>
+    <div id="twdBox">
+      <label class="f">我有多少楓幣<input class="n" data-k="have" data-comma inputmode="decimal"></label>
+      <label class="f" style="margin-top:8px">別人跟你收楓幣：<span id="sellBase"></span> 楓幣給你幾元<input class="n" data-k="stwd" data-comma inputmode="decimal"></label>
+      <p class="muted" style="margin:4px 0 0">留空就當作和上面的買價一樣。</p>
+    </div>
+    <div id="gameBox">
+      <label class="f">道具名稱（藥水、裝備）<input class="n name" data-k="gname" placeholder="例如：超級藥水"></label>
+      <div class="two"><label class="f">一個多少楓幣<input class="n" data-k="gprice" data-comma inputmode="decimal"></label><label class="f" id="qtyBox">要幾個<input class="n" data-k="gqty" data-comma inputmode="decimal"></label></div>
+      <label class="f">玩家用台幣賣這個道具（沒有就留空）</label>
+      <div class="line" style="margin-top:2px"><input class="n" data-k="gbatch" data-comma inputmode="decimal" aria-label="台幣賣家：幾個"><span style="white-space:nowrap">個賣</span><input class="n" data-k="gtwd" data-comma inputmode="decimal" aria-label="台幣賣家：幾元"><span style="white-space:nowrap">元</span></div>
+    </div>
+
+    <div class="answer" id="answer"></div>
+    <div id="ways"></div>
+    <p class="muted" id="note"></p>
+  </section>
+  <p class="muted">示例行情只是示範，請改成你看到的價格。商城道具要整組買。填的內容只記在這台裝置。</p>
 </main>
+
+<template id="tpl">
+  <section class="card">
+    <input class="n name" data-f="n" aria-label="道具名稱" placeholder="道具名稱">
+    <label class="f">一組幾個<input class="n" data-f="qty" data-comma inputmode="decimal"></label>
+    <label class="f">一組 WC 幣<input class="n" data-f="price" data-comma inputmode="decimal"></label>
+    <label class="f">一個賣玩家（楓幣）<input class="n" data-f="sale" data-comma inputmode="decimal"></label>
+    <p class="muted unit" style="margin:8px 0 0"></p>
+    <button type="button" class="del">✕ 刪除</button>
+  </section>
+</template>
+
 <script>
 const $=id=>document.getElementById(id);
 const num=s=>{const v=parseFloat(String(s).replace(/[,\s]/g,''));return isNaN(v)?0:v};
-const fmt=(v,d)=>{const x=d==null?Math.round(v):Math.round(v*Math.pow(10,d))/Math.pow(10,d);return x.toLocaleString('en-US',{maximumFractionDigits:d==null?0:d})};
-let base={twd:100,wc:300,game:10000000};
-$('twd').value='100';$('wc').value='300';$('game').value='10,000,000';
-function onInput(src){
-  if(!$('lock').checked){ // 沒鎖定：三格現在的數字就是比例
-    base={twd:num($('twd').value)||1,wc:num($('wc').value)||1,game:num($('game').value)||1};return}
-  const v=num($(src).value);
-  if(src==='twd'){$('wc').value=fmt(v*base.wc/base.twd,1);$('game').value=fmt(v*base.game/base.twd)}
-  else if(src==='wc'){$('twd').value=fmt(v*base.twd/base.wc,1);$('game').value=fmt(v*base.game/base.wc)}
-  else{$('twd').value=fmt(v*base.twd/base.game,1);$('wc').value=fmt(v*base.wc/base.game,1)}
+const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d});
+const W=v=>fmt(v/10000,1)+' W';
+const KEY='fx-v3',MAX=20;
+const item=(n,qty,price,sale)=>({n,qty,price,sale});
+const DEF=()=>({twd:'1,600',wc:'13,200',meso:'100,000,000',mtwd:'580',fee:'',afee:'',mode:'game',pick:0,need:'1',gname:'櫻桃派',gprice:'3,000',gqty:'3,000',have:'100,000,000',stwd:'',gbatch:'',gtwd:'',
+  items:[item('突襲券','7','1,200','4,000,000'),item('飄雪結晶','110','2,700','500,000')]});
+let st=DEF();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.items))st={...st,...d,items:d.items.slice(0,MAX)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const nameOf=(it,i)=>String(it.n).trim()||'道具 '+(i+1);
+const rate=()=>{const t=num(st.twd),w=num(st.wc);return t>0&&w>0?w/t:0};           // 1 元＝幾 WC
+const left=k=>1-Math.min(Math.max(num(st[k]),0),100)/100;                          // 扣掉手續費後剩的比例
+const mesoPer=()=>{const m=num(st.meso),t=num(st.mtwd);return m>0&&t>0?m/t*left('fee'):0}; // 直接買：1 元實拿楓幣
+const mall=it=>{const q=num(it.qty),p=num(it.price),r=rate();return q>0&&p>0&&r?{q,pack:p/r,unit:p/r/q}:null};
+
+// ways 已排好順序，第一個是最划算的
+function show(answer,ways,note){
+  $('answer').textContent=answer;$('note').textContent=note||'';
+  const box=$('ways');box.textContent='';
+  ways.forEach((w,i)=>{
+    const row=box.appendChild(document.createElement('div'));row.className='way'+(i?'':' win');
+    const l=row.appendChild(document.createElement('div')),r=row.appendChild(document.createElement('span'));
+    l.textContent=w.title;l.appendChild(document.createElement('small')).textContent=w.detail;
+    r.textContent=w.right;
+  });
 }
-['twd','wc','game'].forEach(id=>{
-  $(id).addEventListener('input',()=>onInput(id));
-  // 打字時不改寫文字（避免游標跳掉），離開欄位時才補上千分位逗號
-  $(id).addEventListener('blur',()=>{const v=num($(id).value);$(id).value=fmt(v,id==='game'?0:1)});
-});
-$('lock').addEventListener('change',()=>{
-  const on=$('lock').checked;
-  if(on)base={twd:num($('twd').value)||1,wc:num($('wc').value)||1,game:num($('game').value)||1};
-  $('lockLbl').classList.toggle('on',on);
-  $('state').className='state '+(on?'on':'off');
-  $('state').textContent=on?`已鎖定：${fmt(base.twd,1)} 元 ＝ ${fmt(base.wc,1)} WC ＝ ${fmt(base.game)} 楓幣／點數。改任何一格，另外兩格會自動換算。`:'沒鎖定：三格各自輸入，你打在三格的數字，就是你要的比例。';
-});
+const byCost=ways=>ways.sort((a,b)=>a.cost-b.cost).map(w=>({...w,right:'花 '+fmt(w.cost,1)+' 元'}));
+// 情境一：要商城道具 → 商城整組買，或買楓幣跟玩家收
+function calcMall(){
+  const i=st.pick,it=st.items[i],need=num(st.need);
+  if(!it)return show('先在上面新增商城道具。',[]);
+  const name=nameOf(it,i),m=mall(it),sale=num(it.sale),per=mesoPer(),ways=[];
+  if(!(need>0))return show('填上要幾個。',[]);
+  if(m){const packs=Math.ceil(need/m.q-1e-9),extra=packs*m.q-need,cost=packs*m.pack;
+    ways.push({key:'mall',title:'儲值換 WC，商城買',detail:'儲值 '+fmt(cost,1)+' 元換 '+fmt(packs*num(it.price))+' WC，買 '+fmt(packs)+' 組'+name+'（'+fmt(packs*m.q)+' 個'+(extra?'，比需要的多 '+fmt(extra)+' 個':'')+'）。平均一個 '+fmt(m.unit,2)+' 元。',cost})}
+  if(sale>0&&per){const cost=need*sale/per;
+    ways.push({key:'player',title:'直接買楓幣，跟玩家收',detail:'台幣 1 元換 '+W(per)+' 楓幣。花 '+fmt(cost,1)+' 元換到 '+W(need*sale)+'，再跟玩家買 '+fmt(need)+' 個'+name+'（一個 '+W(sale)+'）。',cost})}
+  const sorted=byCost(ways);
+  if(sorted.length<2)return show('儲值匯率、道具價格、楓幣行情都填好就會比較。',sorted);
+  const [a,b]=sorted,diff=b.cost-a.cost;
+  const head=diff<0.05?'兩種差不多。':(a.key==='mall'?'去商城買':'買楓幣跟玩家收')+'，省 '+fmt(diff,1)+' 元。';
+  show('要 '+fmt(need)+' 個'+name+'：'+head,sorted,
+    a.key==='player'&&m&&m.unit<sale/per?'如果整組都用得完，商城單價比較低（一個 '+fmt(m.unit,2)+' 元）。':'');
+}
+// 情境二：要遊戲道具（花楓幣）→ 楓幣怎麼來最省
+function calcGame(){
+  const qty=num(st.gqty),need=num(st.gprice)*qty,name=String(st.gname).trim()||'遊戲道具',per=mesoPer();
+  const batch=num(st.gbatch),ask=num(st.gtwd),byTwd=batch>0&&ask>0;
+  if(!(qty>0&&(need>0||byTwd)))return show('填上要幾個，再填一個多少楓幣或台幣賣價。',[]);
+  const ways=[];let top=null;
+  if(byTwd){const n=Math.ceil(qty/batch-1e-9),extra=n*batch-qty,cost=n*ask;
+    ways.push({title:'直接用台幣跟玩家買',detail:'玩家賣 '+fmt(batch)+' 個'+name+' '+fmt(ask,1)+' 元。買 '+fmt(n)+' 份共 '+fmt(n*batch)+' 個'+(extra?'（比需要的多 '+fmt(extra)+' 個）':'')+'，付 '+fmt(cost,1)+' 元。',cost})}
+  if(per&&need>0){top={title:'直接買楓幣',per};
+    ways.push({title:'直接買楓幣',detail:'跟人直接買：台幣 1 元換 '+W(per)+' 楓幣。你需要 '+W(need)+'，要付 '+fmt(need/per,1)+' 元。',cost:need/per})}
+  st.items.forEach((it,i)=>{
+    const m=mall(it),get=m?m.q*num(it.sale)*left('afee'):0;
+    if(!(get>0&&need>0))return;
+    const packs=Math.ceil(need/get-1e-9),n=nameOf(it,i),p=get/m.pack,cost=packs*m.pack,title='商城買'+n+'賣玩家';
+    ways.push({title,detail:'儲值 '+fmt(cost,1)+' 元，買 '+fmt(packs)+' 組'+n+'（'+fmt(packs*m.q)+' 個），賣給玩家換到 '+W(packs*get)+' 楓幣（比需要的多 '+W(packs*get-need)+'）。',cost});
+    if(!top||p>top.per)top={title,per:p};
+  });
+  if(!ways.length)return show('楓幣行情或商城道具填好就會算。',[]);
+  const sorted=byCost(ways);
+  show('要買 '+fmt(qty)+' 個'+name+(need>0?'（共 '+W(need)+' 楓幣）':'')+'：'+sorted[0].title+'最省，花 '+fmt(sorted[0].cost,1)+' 元。',sorted,
+    top?'買很多的話，「'+top.title+'」最划算：台幣 1 元換 '+W(top.per)+' 楓幣。':'');
+}
+// 情境三：要新台幣 → 手上楓幣能換多少；儲值買道具轉賣能拿回多少
+function calcTwd(){
+  const have=num(st.have),base=num(st.meso),sell=num(st.stwd)||num(st.mtwd);
+  if(!(base>0&&sell>0))return show('先填楓幣行情。',[]);
+  const toTwd=meso=>meso*left('fee')/base*sell;
+  const ways=[];
+  st.items.forEach((it,i)=>{
+    const m=mall(it),get=m?m.q*num(it.sale)*left('afee'):0;
+    if(!(get>0))return;
+    const n=nameOf(it,i),back=toTwd(get),gain=back-m.pack;
+    ways.push({title:'儲值買'+n+'來賣',detail:'儲值 '+fmt(m.pack,1)+' 元買 1 組'+n+'（'+fmt(m.q)+' 個），賣給玩家拿 '+W(get)+' 楓幣，再賣掉楓幣拿回 '+fmt(back,1)+' 元。',rate:back/m.pack,right:(gain>=0?'多 ':'少 ')+fmt(Math.abs(gain),1)+' 元'});
+  });
+  ways.sort((a,b)=>b.rate-a.rate);
+  let head=have>0?'你的 '+W(have)+' 楓幣，直接賣掉約可拿 '+fmt(toTwd(have),1)+' 元。':'填上你有多少楓幣。';
+  // 楓幣先跟玩家買成遊戲道具，再照台幣賣價整份賣出
+  const price=num(st.gprice),batch=num(st.gbatch),ask=num(st.gtwd),name=String(st.gname).trim()||'遊戲道具';
+  if(have>0&&price>0&&batch>0&&ask>0){
+    const n=Math.floor(have/(price*batch)+1e-9),got=n*ask,diff=got-toTwd(n*price*batch);
+    head+=n?' 改買成'+name+'用台幣賣：'+fmt(n*batch)+' 個可拿 '+fmt(got,1)+' 元，比直接賣同樣多的楓幣'+(diff>=0?'多 ':'少 ')+fmt(Math.abs(diff),1)+' 元。':' 楓幣不夠買滿一份'+name+'。';
+  }
+  const best=ways[0];
+  show(head,ways,(best?(best.rate>1?'想靠儲值換回台幣，「'+best.title+'」最好：每 100 元拿回 '+fmt(best.rate*100,1)+' 元。':'目前儲值買道具再賣，拿回的錢都比花的少。'):'')+(num(st.stwd)?'':' 這裡假設賣楓幣和買楓幣同價，收購價比較低的話請填上。'));
+}
+function calc(){
+  const r=rate();
+  $('rate').textContent=r?'1 元＝'+fmt(r,2)+' WC 幣':'兩格都填才能算商城道具。';
+  [...$('items').children].forEach((card,i)=>{
+    const m=mall(st.items[i]);
+    card.querySelector('.unit').textContent=m?'商城一個 '+fmt(m.unit,2)+' 元':'';
+  });
+  const sel=$('pick');
+  if(st.pick>=st.items.length)st.pick=0;
+  sel.textContent='';
+  st.items.forEach((it,i)=>sel.add(new Option(nameOf(it,i),i)));
+  sel.value=st.pick;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
+  $('mallBox').hidden=st.mode!=='mall';$('gameBox').hidden=st.mode==='mall';$('qtyBox').hidden=st.mode!=='game';$('twdBox').hidden=st.mode!=='twd';
+  $('sellBase').textContent=fmt(num(st.meso));
+  document.querySelector('[data-k=stwd]').placeholder=st.mtwd;
+  ({mall:calcMall,game:calcGame,twd:calcTwd}[st.mode]||calcGame)();
+}
+function bind(e,obj,k){
+  e.value=obj[k];e.autocomplete='off';
+  e.oninput=()=>{obj[k]=e.value;calc();save()};
+  // 離開欄位時補千分位逗號
+  if(e.hasAttribute('data-comma'))e.onblur=()=>{const v=num(e.value);if(e.value.trim()&&v){e.value=obj[k]=fmt(v,2);save()}};
+}
+function render(){
+  const box=$('items');box.textContent='';
+  st.items.forEach((it,i)=>{
+    const card=$('tpl').content.firstElementChild.cloneNode(true);
+    card.querySelectorAll('[data-f]').forEach(e=>bind(e,it,e.dataset.f));
+    card.querySelector('.del').onclick=()=>{if((it.n||it.price||it.sale)&&!confirm('刪掉「'+nameOf(it,i)+'」？'))return;st.items.splice(i,1);save();render()};
+    box.appendChild(card);
+  });
+  $('add').disabled=st.items.length>=MAX;
+  calc();
+}
+function fill(){document.querySelectorAll('[data-k]').forEach(e=>bind(e,st,e.dataset.k));render()}
+$('pick').onchange=()=>{st.pick=Number($('pick').value);calc();save()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;calc();save()});
+$('add').onclick=()=>{st.items.push(item('','1','',''));save();render();$('items').lastElementChild.querySelector('input').focus()};
+$('reset').onclick=()=>{if(!confirm('換回示例？你填的內容會清掉。'))return;st=DEF();try{localStorage.removeItem(KEY)}catch(e){}fill()};
+fill();
 </script>
 <script src="edward-nav.js?v=r190"></script>
 </body>
