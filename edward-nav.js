@@ -4,11 +4,10 @@
   if(location.protocol==='file:'||window.__IMG||window.__SNAPSHOT_SEARCH)return;
   var TOOLS=[
     {id:'sim',name:'技能模擬器',href:'index.html',match:['','index.html','simulator.html','official-index.html','official-simulator.html','v1124-index.html','v1124-simulator.html'],icon:'<img src="ui/title-icon.svg" alt="">'},
-    {id:'archive',name:'魔改存檔',href:'archive.html',match:['archive.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5"/><path d="M9 8h6M9 12h6"/></svg>'},
     {id:'map',name:'地圖指引',href:'map.html',match:['map.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg>'},
-    {id:'acc',name:'練功計算',href:'acc.html',match:['acc.html','exp.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'}
+    {id:'acc',name:'練功・組隊',href:'acc.html',match:['acc.html','exp.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'}
     ,{id:'magic',name:'法師裝備模擬器',href:'magic.html',match:['magic.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M15 9l2-2"/><path d="M16 3l.8 2.2L19 6l-2.2.8L16 9l-.8-2.2L13 6l2.2-.8z"/><path d="M6 5l.5 1.3L8 7l-1.5.7L6 9l-.5-1.3L4 7l1.5-.7z"/></svg>'}
-    ,{id:'exp',name:'升級時間',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
+    ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
     ,{id:'mule',name:'祝福機',href:'mule.html',match:['mule.html'],icon:''}
     ,{id:'cmd',name:'小工具',href:'cmd.html',match:['cmd.html','fx.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'}
     ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],icon:''}
@@ -18,18 +17,17 @@
   // ---- 圖示（彩色方章：每個工具一個顏色）
   var G={
    sim:[['m','M50 16l5 13 9-6-2 15 15-3-7 12 13 5-14 9 4 9-17-3-1 17h-6l-1-17-17 3 4-9-14-9 13-5-7-12 15 3-2-15 9 6z'],['d','M50 30v44M50 56l-12-8M50 56l12-8']],
-   archive:[['m','M18 28Q34 22 50 30Q66 22 82 28V72Q66 66 50 74Q34 66 18 72Z'],['d','M50 30V74M26 40q10-3 18 1M26 50q10-3 18 1M26 60q10-3 18 1M56 41q8-4 18-1M56 51q8-4 18-1M56 61q8-4 18-1']],
    map:[['m','M18 30l22-8 20 8 22-8v48l-22 8-20-8-22 8z'],['d','M40 22v48M60 30v48'],['d','M26 58q8-12 14-4t12-12']],
    acc:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M50 33a17 17 0 1 0 .01 0z'],['dot','M50 45a5 5 0 1 0 .01 0z'],['l','M50 12v12M50 76v12M12 50h12M76 50h12']],
    magic:[['m','M22 72L60 34l7 7-38 38z'],['d','M58 36l6 6'],['m','M74 18l3.5 8.5 8.5 3.5-8.5 3.5L74 42l-3.5-8.5L62 30l8.5-3.5z'],['m','M34 22l2.2 5.3 5.3 2.2-5.3 2.2L34 37l-2.2-5.3-5.3-2.2 5.3-2.2z']],
-   exp:[['m','M50 30a27 27 0 1 0 .01 0z'],['m','M43 17h14v8H43z'],['d','M50 57V42M50 57l11 7'],['l','M72 28l5-5']],
+   exp:[['m','M50 12a19 19 0 1 0 .01 0z'],['d','M50 21v11l8 5'],['m','M50 56a10 10 0 1 0 .01 0z'],['m','M32 88c0-12 8-19 18-19s18 7 18 19z'],['m','M22 58a8 8 0 1 0 .01 0z'],['m','M9 85c0-10 6-15 13-15q5 0 8 3q-5 5-6 12z'],['m','M78 58a8 8 0 1 0 .01 0z'],['m','M91 85c0-10-6-15-13-15q-5 0-8 3q5 5 6 12z']],
    cmd:[['m','M18 26h64a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z'],['d','M26 42l12 9-12 9M46 62h18']],
    mule:[['m','M50 14L60 38L86 40L66 57L72 83L50 69L28 83L34 57L14 40L40 38Z'],['dot','M50 45a7 7 0 1 0 .01 0z']],
    temple:[['m','M28 18h44v8H28z'],['m','M28 74h44v8H28z'],['m','M34 26c0 14 10 18 16 24c-6 6-16 10-16 24h32c0-14-10-18-16-24c6-6 16-10 16-24z'],['d','M42 34h16M44 70h12']],
    fx:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M35 43h27l-6-6M65 57H38l6 6']],
    start:[['m','M50 56C32 58 22 46 22 30c18 0 28 8 28 26z'],['m','M50 48C50 30 62 18 80 18c0 20-12 32-30 30z'],['d','M50 82V46'],['l','M28 82h44']]
   };
-  var PAL={mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],archive:['#c9a27a','#7a4a2a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],start:['#b8d98a','#4f7f2a']};
+  var PAL={mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],start:['#b8d98a','#4f7f2a']};
   function ICON(id){
     var c=PAL[id],gid='ni_'+id;
     var g=G[id].map(function(x){var r=x[0],d=x[1];
@@ -123,8 +121,8 @@
         if(a[1]==='回報')cur2.ask=a[2];else if(a[1]==='修正')cur2.fix=a[2];else if(a[1]==='回報時間')cur2.t1=a[2].trim();else if(a[1]==='修改時間')cur2.t2=a[2].trim();else cur2.st=/處理|進行|待/.test(a[2])?'doing':'done'});
       list=list.filter(function(x){return x.ask||x.fix}).sort(function(a,b){var ka=(a.t2||a.t1||a.date),kb=(b.t2||b.t1||b.date);return ka<kb?1:ka>kb?-1:0});
       if(!list.length)return;
-      var IDS=['sim','archive','map','acc','exp','magic','cmd','fx','temple'];
-      var NAMES={sim:'技能模擬器',archive:'魔改存檔',map:'地圖指引',acc:'命中計算',exp:'升級時間',magic:'法師裝備模擬器',cmd:'快捷指令',fx:'匯率換算',temple:'時間神殿'};
+      var IDS=['sim','map','acc','exp','magic','mule','cmd','fx','temple'];
+      var NAMES={sim:'技能模擬器',map:'地圖指引',acc:'命中計算',exp:'升級時間・組隊任務',mule:'祝福機',magic:'法師裝備模擬器',cmd:'快捷指令',fx:'匯率換算',temple:'時間神殿'};
       var curId=null;TOOLS.forEach(function(t){if(t.match.indexOf(cur)>=0)curId=t.id});if(!curId||IDS.indexOf(curId)<0)curId='sim';
       var sel=curId,showAll=false;
       var tl={};IDS.forEach(function(id){tl[id]=TOOLS.filter(function(t){return t.id===id})[0]});
@@ -196,7 +194,7 @@
 
   // ---- 合併的工具：頁內分頁（練功計算＝命中計算＋升級時間；小工具＝快捷指令＋匯率換算）
   var SUBTABS={'acc.html':'acc','exp.html':'acc','cmd.html':'cmd','fx.html':'cmd'};
-  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級時間','exp.html','exp']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx']]};
+  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級時間・組隊任務','exp.html','exp']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx']]};
   function addSubTabs(){
     var g=SUBTABS[cur];if(!g||document.getElementById('ed-sub'))return;
     var h=document.querySelector('h1');if(!h)return;var anchor=h.closest('header')||h;

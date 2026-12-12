@@ -5092,6 +5092,20 @@ body { text-wrap: pretty; }
 h1, h2, h3, .brand-title { font-family: "Noto Serif TC", "Songti TC", serif; text-wrap: balance; }
 .ambient-layer, .live-stats-wrap, #themeToggleBtn { display: none !important; }
 #view-pq, .nav-tab[data-view="pq"], .topbar-brand, .topbar-right { display: none !important; }
+.ed-host:has(> .gl-title) { padding-right: 0 !important; }
+.reveal-controls, .narration-bar { display: none !important; }
+/* 各職業 BUFF 需求：捲動時表頭（技能圖示列）固定在分頁列下面 */
+.matrix-table thead th { position: sticky; top: var(--gl-top, 0px); z-index: 20; background: #fcf6e9; box-shadow: 0 1px 0 #e8dcc3; }
+@media (min-width: 1001px) { .matrix-card, .matrix-scroll { overflow: visible !important; } }
+@media (max-width: 1000px) { .matrix-scroll { max-height: 70vh; overflow: auto; } .matrix-table thead th { top: 0; }
+  .matrix-table td:first-child, .matrix-table thead th:first-child { position: sticky; left: 0; z-index: 10; background: #fcf6e9; }
+  .matrix-table thead th:first-child { z-index: 30; } }
+@media (max-width: 600px) {
+  .matrix-job-cell { gap: 6px !important; padding: 6px !important; min-width: 0 !important; }
+  .matrix-job-cell .job-face-ring { display: none !important; }
+  .matrix-job-cell * { font-size: 12px !important; }
+  .matrix-table td:first-child, .matrix-table th:first-child { width: 104px; max-width: 104px; min-width: 104px; white-space: normal; }
+}
 .gl-title { text-align: center; margin: 12px auto 0; }
 body h1.gl-title.has-ic { justify-content: center; }
 .calc-slot-bar-top { flex-wrap: wrap; row-gap: 2px; }

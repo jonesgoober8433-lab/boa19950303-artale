@@ -1966,7 +1966,7 @@
           e.preventDefault();
           stepMule(-1);
         }
-      } else if (state.view === "stage") {
+      } else if (false) {
         if (e.code === "Space" || e.key === "ArrowRight") {
           e.preventDefault();
           revealNext();
