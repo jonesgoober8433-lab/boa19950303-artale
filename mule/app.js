@@ -331,6 +331,7 @@
   }
 
   function switchView(viewName) {
+    if (viewName === "pq") { location.href = "exp.html#pq"; return; }
     state.view = viewName;
     els.navTabs.forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.view === viewName);
