@@ -36,6 +36,9 @@ label.f{display:block;font-size:13px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
 .grid2 .card{margin:0;padding:10px}
 .grid2 label.f{margin-top:8px}
+.lock{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700}.lock.on{color:var(--accent)}
+.state{margin:6px 0 2px;padding:6px 10px;border-radius:8px;font-size:13.5px;background:var(--field);color:var(--muted)}.state.on{background:var(--warn-bg);color:var(--warn)}
+label.cell{display:block;font-weight:700;margin-top:10px}label.cell input.n{margin-top:2px;font-size:20px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
 .seg button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--field);color:var(--muted);border-radius:10px;padding:10px 4px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -60,10 +63,16 @@ select.n{appearance:auto;text-align:left;height:41px}
   <p class="sub">填好行情，最下面告訴你怎麼買最划算。</p>
 </header>
 <main>
+  <div class="seg"><button type="button" data-mode="mall">我要<br>商城道具</button><button type="button" data-mode="game">我要<br>遊戲道具</button><button type="button" data-mode="twd">我要<br>新台幣</button></div>
+
   <section class="card">
-    <h2>① 儲值匯率</h2>
-    <div class="line"><input class="n" data-k="twd" data-comma inputmode="decimal" aria-label="儲值台幣"><span style="white-space:nowrap">台幣＝</span><input class="n" data-k="wc" data-comma inputmode="decimal" aria-label="拿到的 WC 幣"><span style="white-space:nowrap">WC 幣</span></div>
-    <p class="muted" id="rate"></p>
+    <h2>① 匯率換算</h2>
+    <label class="lock" id="lockLbl"><input type="checkbox" id="lock"> 🔒 鎖定目前比例</label>
+    <div class="state" id="state"></div>
+    <label class="cell">💳 新台幣<input class="n" id="twd" data-rate="twd" inputmode="decimal" autocomplete="off"></label>
+    <label class="cell">🪙 WC 幣<input class="n" id="wc" data-rate="wc" inputmode="decimal" autocomplete="off"></label>
+    <label class="cell">🍁 楓幣<input class="n" id="meso" data-rate="meso" inputmode="decimal" autocomplete="off"></label>
+    <p class="muted" id="rate" style="margin:8px 0 0"></p>
   </section>
 
   <h2 style="margin-top:18px">② WC 商城道具</h2>
@@ -72,15 +81,11 @@ select.n{appearance:auto;text-align:left;height:41px}
 
   <section class="card">
     <h2>③ 怎麼買最划算</h2>
-    <label class="f">現在直接買楓幣的行情</label>
-    <div class="line" style="margin-top:2px"><input class="n" data-k="meso" data-comma inputmode="decimal" aria-label="楓幣數量"><span style="white-space:nowrap">楓幣＝</span><input class="n" data-k="mtwd" data-comma inputmode="decimal" aria-label="台幣" style="max-width:68px"><span style="white-space:nowrap">台幣</span></div>
     <div class="two">
       <label class="f">交易手續費 %<input class="n" data-k="fee" inputmode="decimal" placeholder="0"></label>
       <label class="f">商城拍賣手續費 %<input class="n" data-k="afee" inputmode="decimal" placeholder="0"></label>
     </div>
     <p class="muted" style="margin:0">交易：跟人面交楓幣時被扣。拍賣：商城道具賣掉時被扣。沒有就留空。</p>
-
-    <div class="seg"><button type="button" data-mode="mall">我要<br>商城道具</button><button type="button" data-mode="game">我要<br>遊戲道具</button><button type="button" data-mode="twd">我要<br>新台幣</button></div>
 
     <div id="mallBox">
       <div class="two"><label class="f">要哪一個<select class="n" id="pick"></select></label><label class="f">要幾個<input class="n" data-k="need" data-comma inputmode="decimal"></label></div>
@@ -120,17 +125,21 @@ const $=id=>document.getElementById(id);
 const num=s=>{const v=parseFloat(String(s).replace(/[,\s]/g,''));return isNaN(v)?0:v};
 const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d});
 const W=v=>fmt(v/10000,1)+' W';
-const KEY='fx-v3',MAX=20;
+const KEY='fx-v4',MAX=20;
 const item=(n,qty,price,sale)=>({n,qty,price,sale});
-const DEF=()=>({twd:'1,600',wc:'13,200',meso:'100,000,000',mtwd:'580',fee:'',afee:'',mode:'game',pick:0,need:'1',gname:'櫻桃派',gprice:'3,000',gqty:'3,000',have:'100,000,000',stwd:'',gbatch:'',gtwd:'',
+const DEF=()=>({twd:'580',wc:'4,785',meso:'100,000,000',lock:false,base:null,fee:'',afee:'',mode:'game',pick:0,need:'1',gname:'櫻桃派',gprice:'3,000',gqty:'3,000',have:'100,000,000',stwd:'',gbatch:'',gtwd:'',
   items:[item('突襲券','7','1,200','4,000,000'),item('飄雪結晶','110','2,700','500,000')]});
 let st=DEF();
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.items))st={...st,...d,items:d.items.slice(0,MAX)}}catch(e){}
+try{let d=JSON.parse(localStorage.getItem(KEY));
+  if(!d){const o=JSON.parse(localStorage.getItem('fx-v3'));   // 上一版分成兩組匯率，併成三格
+    if(o){const n=s=>parseFloat(String(s).replace(/[,\s]/g,''))||0,per=n(o.meso)/n(o.mtwd);d={...o};if(per>0&&isFinite(per)&&n(o.twd)>0)d.meso=Math.round(per*n(o.twd)).toLocaleString('en-US')}}
+  if(d&&Array.isArray(d.items))st={...st,...d,items:d.items.slice(0,MAX)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const nameOf=(it,i)=>String(it.n).trim()||'道具 '+(i+1);
-const rate=()=>{const t=num(st.twd),w=num(st.wc);return t>0&&w>0?w/t:0};           // 1 元＝幾 WC
+const ratio=()=>st.lock&&st.base?st.base:{twd:num(st.twd),wc:num(st.wc),meso:num(st.meso)};   // 鎖定時用鎖住的比例
+const rate=()=>{const {twd:t,wc:w}=ratio();return t>0&&w>0?w/t:0};                  // 1 元＝幾 WC
 const left=k=>1-Math.min(Math.max(num(st[k]),0),100)/100;                          // 扣掉手續費後剩的比例
-const mesoPer=()=>{const m=num(st.meso),t=num(st.mtwd);return m>0&&t>0?m/t*left('fee'):0}; // 直接買：1 元實拿楓幣
+const mesoPer=()=>{const {meso:m,twd:t}=ratio();return m>0&&t>0?m/t*left('fee'):0}; // 直接買：1 元實拿楓幣
 const mall=it=>{const q=num(it.qty),p=num(it.price),r=rate();return q>0&&p>0&&r?{q,pack:p/r,unit:p/r/q}:null};
 
 // ways 已排好順序，第一個是最划算的
@@ -186,7 +195,7 @@ function calcGame(){
 }
 // 情境三：要新台幣 → 手上楓幣能換多少；儲值買道具轉賣能拿回多少
 function calcTwd(){
-  const have=num(st.have),base=num(st.meso),sell=num(st.stwd)||num(st.mtwd);
+  const have=num(st.have),{meso:base,twd:buy}=ratio(),sell=num(st.stwd)||buy;
   if(!(base>0&&sell>0))return show('先填楓幣行情。',[]);
   const toTwd=meso=>meso*left('fee')/base*sell;
   const ways=[];
@@ -209,7 +218,10 @@ function calcTwd(){
 }
 function calc(){
   const r=rate();
-  $('rate').textContent=r?'1 元＝'+fmt(r,2)+' WC 幣':'兩格都填才能算商城道具。';
+  const m=ratio(),per=m.twd>0&&m.meso>0?m.meso/m.twd:0;
+  $('rate').textContent=(r?'1 元＝'+fmt(r,2)+' WC 幣':'')+(r&&per?'，':'')+(per?'1 元＝'+W(per)+' 楓幣':'')||'三格都填才能比較。';
+  $('lock').checked=st.lock;$('lockLbl').classList.toggle('on',st.lock);$('state').className='state'+(st.lock?' on':'');
+  $('state').textContent=st.lock?'已鎖定：'+fmt(m.twd,1)+' 元＝'+fmt(m.wc,1)+' WC＝'+fmt(m.meso)+' 楓幣。改任何一格，另外兩格自動換算。':'沒鎖定：打在三格的數字就是你的比例。';
   [...$('items').children].forEach((card,i)=>{
     const m=mall(st.items[i]);
     card.querySelector('.unit').textContent=m?'商城一個 '+fmt(m.unit,2)+' 元':'';
@@ -221,8 +233,8 @@ function calc(){
   sel.value=st.pick;
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
   $('mallBox').hidden=st.mode!=='mall';$('gameBox').hidden=st.mode==='mall';$('qtyBox').hidden=st.mode!=='game';$('twdBox').hidden=st.mode!=='twd';
-  $('sellBase').textContent=fmt(num(st.meso));
-  document.querySelector('[data-k=stwd]').placeholder=st.mtwd;
+  $('sellBase').textContent=fmt(ratio().meso);
+  document.querySelector('[data-k=stwd]').placeholder=fmt(ratio().twd,1);
   ({mall:calcMall,game:calcGame,twd:calcTwd}[st.mode]||calcGame)();
 }
 function bind(e,obj,k){
@@ -242,11 +254,20 @@ function render(){
   $('add').disabled=st.items.length>=MAX;
   calc();
 }
-function fill(){document.querySelectorAll('[data-k]').forEach(e=>bind(e,st,e.dataset.k));render()}
+const RK=['twd','wc','meso'],dec={twd:1,wc:1,meso:0};
+RK.forEach(k=>{const e=$(k);
+  e.oninput=()=>{st[k]=e.value;const v=num(e.value),b=st.base;
+    if(st.lock&&b&&b[k]>0)RK.filter(o=>o!==k).forEach(o=>{st[o]=e.value.trim()?fmt(v*b[o]/b[k],dec[o]):'';$(o).value=st[o]});
+    calc();save()};
+  // 打字時不改寫文字，離開欄位才補千分位逗號
+  e.onblur=()=>{const v=num(e.value);if(e.value.trim()&&v){e.value=st[k]=fmt(v,dec[k]);save()}}});
+$('lock').onchange=()=>{const r={twd:num(st.twd),wc:num(st.wc),meso:num(st.meso)};
+  st.lock=$('lock').checked&&RK.every(k=>r[k]>0);st.base=st.lock?r:null;calc();save()};
+function fill(){RK.forEach(k=>$(k).value=st[k]);document.querySelectorAll('[data-k]').forEach(e=>bind(e,st,e.dataset.k));render()}
 $('pick').onchange=()=>{st.pick=Number($('pick').value);calc();save()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;calc();save()});
 $('add').onclick=()=>{st.items.push(item('','1','',''));save();render();$('items').lastElementChild.querySelector('input').focus()};
-$('reset').onclick=()=>{if(!confirm('換回示例？你填的內容會清掉。'))return;st=DEF();try{localStorage.removeItem(KEY)}catch(e){}fill()};
+$('reset').onclick=()=>{if(!confirm('換回示例？你填的內容會清掉。'))return;st=DEF();try{localStorage.removeItem(KEY);localStorage.removeItem('fx-v3')}catch(e){}fill()};
 fill();
 </script>
 <script src="edward-nav.js?v=r193"></script>
