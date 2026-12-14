@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿泰爾工具箱">
-<meta property="og:title" content="匯率換算｜阿泰爾工具箱">
-<meta property="og:description" content="比較哪種買法 1 元台幣換到最多楓幣。">
+<meta property="og:title" content="Artale 匯率換算：台幣・WC 幣・楓幣｜阿泰爾工具箱">
+<meta property="og:description" content="Artale 阿泰爾匯率換算：台幣、WC 幣、楓幣三格互算，比較儲值買商城道具、直接買楓幣哪種划算，含手續費。免費、免登入。">
 <meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/fx.html">
 <meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="比較哪種買法 1 元台幣換到最多楓幣。">
+<meta name="description" content="Artale 阿泰爾匯率換算：台幣、WC 幣、楓幣三格互算，比較儲值買商城道具、直接買楓幣哪種划算，含手續費。免費、免登入。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>匯率換算｜阿泰爾工具箱</title>
+<title>Artale 匯率換算：台幣・WC 幣・楓幣｜阿泰爾工具箱</title>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://jonesgoober8433-lab.github.io/boa19950303-artale/fx.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Artale 匯率換算","url":"https://jonesgoober8433-lab.github.io/boa19950303-artale/fx.html","description":"Artale 阿泰爾匯率換算：台幣、WC 幣、楓幣三格互算，比較儲值買商城道具、直接買楓幣哪種划算，含手續費。免費、免登入。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"zh-Hant","isAccessibleForFree":true,"dateModified":"2026-12-15","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1 元台幣可以換多少 WC 幣？","acceptedAnswer":{"@type":"Answer","text":"用「拿到的 WC 幣 ÷ 付的台幣」計算。例如付 580 元拿到 4,785 WC 幣，1 元就是 8.25 WC 幣。每個儲值方案的比例可能不同，請填你實際看到的數字。"}},{"@type":"Question","name":"楓幣怎麼換算成台幣？","acceptedAnswer":{"@type":"Answer","text":"台幣＝楓幣數量 ×（台幣 ÷ 楓幣行情）。例如 580 元可以買到 1 億楓幣時，3,000 萬楓幣約等於 174 元。"}},{"@type":"Question","name":"儲值買商城道具賣給玩家，和直接買楓幣，哪個划算？","acceptedAnswer":{"@type":"Answer","text":"比較「花 1 元台幣最後拿到多少楓幣」。本頁會把每個商城道具（扣掉拍賣手續費後）和直接買楓幣（扣掉交易手續費後）放在一起比，需要花最少錢的排第一。"}},{"@type":"Question","name":"手續費怎麼算？","acceptedAnswer":{"@type":"Answer","text":"交易手續費是跟人面交楓幣時被扣的比例；拍賣手續費是商城道具賣掉時被扣的比例。沒有就留空。"}},{"@type":"Question","name":"填的數字會上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。換算用的數字只存在你這台裝置的瀏覽器裡。"}}]}]}</script>
 <link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
 <style>
 :root{--bg:#f5ecdb;--card:#fffaf0;--fg:#3a2f25;--muted:#86745f;--line:#e8dcc3;--accent:#a4602a;--accent-ink:#fffaf0;--soft:#f4e8cf;--field:#fdf6e6;--warn:#84560f;--warn-bg:#f6e6c4}
@@ -44,6 +47,7 @@ label.cell{display:block;font-weight:700;margin-top:10px}label.cell input.n{marg
 .seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 select.n{appearance:auto;text-align:left;height:41px}
 .answer{margin-top:12px;padding:12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:17px}
+.card h3{margin:12px 0 2px;font-size:15px}.card p{margin:6px 0}.card ul{margin:6px 0;padding-left:20px}
 .way{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
 .way small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .way>div{min-width:0}
@@ -107,6 +111,32 @@ select.n{appearance:auto;text-align:left;height:41px}
     <p class="muted" id="note"></p>
   </section>
   <p class="muted">示例行情只是示範，請改成你看到的價格。商城道具要整組買。填的內容只記在這台裝置。</p>
+
+  <section class="card">
+    <h2>匯率怎麼算</h2>
+    <p>三格是同一個價值：<b>台幣＝WC 幣＝楓幣</b>。填入你看到的行情，勾「鎖定目前比例」後改任一格，另外兩格就照比例換算。</p>
+    <ul>
+      <li>1 元換多少 WC 幣＝WC 幣 ÷ 台幣</li>
+      <li>1 元換多少楓幣＝楓幣 ÷ 台幣</li>
+      <li>商城道具一個多少元＝一組 WC 幣 ÷（1 元換的 WC 幣）÷ 一組幾個</li>
+    </ul>
+    <p>範例：580 元＝4,785 WC 幣＝1 億楓幣時，1 元＝8.25 WC 幣，也約等於 17.2 萬楓幣。</p>
+    <p class="muted">以上是示範數字，不是官方匯率。本頁為玩家自製工具。更新日期：2026-12-15。</p>
+  </section>
+
+  <section class="card">
+    <h2>常見問題</h2>
+    <h3>1 元台幣可以換多少 WC 幣？</h3>
+    <p>用「拿到的 WC 幣 ÷ 付的台幣」計算。例如付 580 元拿到 4,785 WC 幣，1 元就是 8.25 WC 幣。每個儲值方案的比例可能不同，請填你實際看到的數字。</p>
+    <h3>楓幣怎麼換算成台幣？</h3>
+    <p>台幣＝楓幣數量 ×（台幣 ÷ 楓幣行情）。例如 580 元可以買到 1 億楓幣時，3,000 萬楓幣約等於 174 元。</p>
+    <h3>儲值買商城道具賣給玩家，和直接買楓幣，哪個划算？</h3>
+    <p>比較「花 1 元台幣最後拿到多少楓幣」。本頁會把每個商城道具（扣掉拍賣手續費後）和直接買楓幣（扣掉交易手續費後）放在一起比，需要花最少錢的排第一。</p>
+    <h3>手續費怎麼算？</h3>
+    <p>交易手續費是跟人面交楓幣時被扣的比例；拍賣手續費是商城道具賣掉時被扣的比例。沒有就留空。</p>
+    <h3>填的數字會上傳嗎？</h3>
+    <p>不會。換算用的數字只存在你這台裝置的瀏覽器裡。</p>
+  </section>
 </main>
 
 <template id="tpl">
@@ -270,6 +300,6 @@ $('add').onclick=()=>{st.items.push(item('','1','',''));save();render();$('items
 $('reset').onclick=()=>{if(!confirm('換回示例？你填的內容會清掉。'))return;st=DEF();try{localStorage.removeItem(KEY);localStorage.removeItem('fx-v3')}catch(e){}fill()};
 fill();
 </script>
-<script src="edward-nav.js?v=r193"></script>
+<script src="edward-nav.js?v=r194"></script>
 </body>
 </html>

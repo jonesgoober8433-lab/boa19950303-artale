@@ -78,7 +78,7 @@
   function addPromo(){
     if(document.querySelector('.ig-footer'))return;
     var st2=document.createElement('style');st2.textContent='.ig-footer{max-width:960px;margin:36px auto 60px;padding:34px 16px 28px;text-align:center;border-top:1px solid #e8dcc3;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#86745f}.ig-footer .intro-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.35rem;font-weight:700;color:#3a2f25;letter-spacing:.08em;margin:0 0 10px}.ig-footer .intro{max-width:640px;margin:0 auto 22px;font-size:1rem}.ig-footer .intro p{margin:0 0 16px}.ig-footer .intro p+p{padding-top:16px;border-top:1px dashed #e8dcc3}.ig-footer .intro .ln{display:block;line-height:2;text-wrap:balance}.ig-footer .intro p:first-child .ln:first-child{color:#3a2f25;font-weight:700}.ig-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid #a4602a;color:#a4602a!important;background:#fffaf0;font-weight:700;font-size:1.05rem;text-decoration:none!important;transition:background .15s}.ig-pill:hover{background:#f4e8cf}.ig-pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}';document.head.appendChild(st2);
-    var f=document.createElement('footer');f.className='page-footer ig-footer';f.innerHTML='<p class="intro-title">聰明理財，輕鬆生活</p><div class="intro"><p><span class="ln">我是 Edward，本業是財務顧問。</span><span class="ln">每天做的事，就是打個阿泰爾以及幫人把關資產成長把錢算清楚、排整齊</span></p><p><span class="ln">這個模擬器是我遊戲之餘做的，免費給大家用</span><span class="ln">如果你也想把自己的財務理清楚，歡迎來找我聊</span></p></div><a class="ig-pill" href="https://www.instagram.com/boa19950303/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>boa19950303</a>';
+    var f=document.createElement('footer');f.className='page-footer ig-footer';f.innerHTML='<p class="intro-title">聰明理財，輕鬆生活</p><div class="intro"><p><span class="ln">我是 Edward，本業是財務顧問。</span><span class="ln">每天做的事，就是打個阿泰爾以及幫人把關資產成長把錢算清楚、排整齊</span></p><p><span class="ln">這個模擬器是我遊戲之餘做的，免費給大家用</span><span class="ln">如果你也想把自己的財務理清楚，歡迎來找我聊</span></p></div><a class="ig-pill" href="https://jonesgoober8433-lab.github.io/edward-blog/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span class="lb">Blog</span></a> <a class="ig-pill dc" href="https://discord.com/channels/1400350726051467285/1540052273743532122" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c2.6-.8 5.400-.8 8 0l2 2c1.500 2.800 2.200 5.500 2 9-1.500 1.200-3 1.800-4.500 2l-1-2c-1.600.4-3.400.4-5 0l-1 2c-1.500-.2-3-.8-4.500-2-.2-3.500.5-6.200 2-9z"/><path d="M9.500 12.500h.01M14.500 12.500h.01"/></svg><span class="lb">Discord</span></a>';
     document.body.insertBefore(f,nav);
   }
 
@@ -179,9 +179,9 @@
     'body h3{font-weight:700}'+
     'body h1.has-ic{display:flex;align-items:center;gap:12px}.hic{flex:0 0 auto;width:44px;height:44px;display:inline-flex}.hic svg{width:100%;height:100%;display:block}'+
     '.ed-ig{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #a4602a;color:#a4602a;background:#fffaf0;font:700 15px "Noto Sans TC","PingFang TC",system-ui,sans-serif;text-decoration:none;white-space:nowrap}.ed-ig:hover{background:#f4e8cf}.ed-ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
-    '.ed-host{position:relative}@media(min-width:701px){.ed-host{padding-right:210px!important}.ed-host>.ed-ig{position:absolute;right:16px;top:20px}}'+
-    '.ed-sim>.ed-ig{display:flex;width:fit-content;align-self:flex-end;margin:0 0 10px auto}@media(min-width:1000px){.ed-sim{position:static!important}.ed-sim>.ed-ig{position:absolute;right:20px;top:20px;margin:0}}'+
-    'body>.ed-ig{position:absolute!important;right:28px!important;top:16px!important;margin:0!important;z-index:50}@media(max-width:700px){body h1{font-size:24px}.hic{width:36px;height:36px}.ed-host>.ed-ig{display:flex;width:fit-content;margin:0 0 10px auto;padding:6px 12px;font-size:13px}}';
+    '@media(min-width:701px) and (max-width:1340px){header.topbar{padding-top:66px!important}}.ed-links{display:flex;gap:8px}.ed-host{position:relative}@media(min-width:701px){.ed-host{padding-right:240px!important}.ed-host>.ed-links{position:absolute;right:16px;top:20px}}'+
+    '.ed-sim>.ed-links{display:flex;width:fit-content;align-self:flex-end;margin:0 0 10px auto}@media(min-width:1000px){.ed-sim{position:static!important}.ed-sim>.ed-links{position:absolute;right:20px;top:20px;margin:0}}'+
+    'body>.ed-links{position:absolute!important;right:28px!important;top:16px!important;margin:0!important;z-index:50}@media(max-width:700px){body h1{font-size:24px}.hic{width:36px;height:36px}.ed-host>.ed-links{display:flex;width:fit-content;margin:0 0 10px auto;padding:6px 12px;font-size:13px}}';
     document.head.appendChild(st);
     var h=document.querySelector('h1');if(!h)return;
     var id=null;TOOLS.forEach(function(t){if(t.match.indexOf(cur)>=0)id=t.id});
@@ -189,8 +189,8 @@
     var host=h.parentElement;
     var own=document.querySelectorAll('header .ig-pill,.toolbar .ig-pill');for(var oi=0;oi<own.length;oi++)own[oi].style.display='none'; // 頁面自己的改用統一位置
     host.classList.add(id==='sim'?'ed-sim':'ed-host');
-    var a=document.createElement('a');a.className='ed-ig';a.href='https://www.instagram.com/boa19950303/';a.target='_blank';a.rel='noopener noreferrer';
-    a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>boa19950303';
+    var a=document.createElement('div');a.className='ed-links';
+    a.innerHTML='<a class="ed-ig" href="https://jonesgoober8433-lab.github.io/edward-blog/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span class="lb">Blog</span></a> <a class="ed-ig dc" href="https://discord.com/channels/1400350726051467285/1540052273743532122" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c2.6-.8 5.400-.8 8 0l2 2c1.500 2.800 2.200 5.500 2 9-1.500 1.200-3 1.800-4.500 2l-1-2c-1.600.4-3.400.4-5 0l-1 2c-1.500-.2-3-.8-4.500-2-.2-3.500.5-6.200 2-9z"/><path d="M9.500 12.500h.01M14.500 12.500h.01"/></svg><span class="lb">Discord</span></a>';
     document.body.appendChild(a);
     if(id==='sim'){var fit=function(){a.classList.remove('stack');var x=a.getBoundingClientRect(),y=h.getBoundingClientRect();if(x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top)a.classList.add('stack')};fit();window.addEventListener('resize',fit);setTimeout(fit,400)}
   }
@@ -203,7 +203,7 @@
   function addSubTabs(){
     var g=SUBTABS[cur];if(!g||document.getElementById('ed-sub'))return;
     var h=document.querySelector('h1');if(!h)return;var anchor=h.closest('header')||h;
-    var st=document.createElement('style');st.textContent='#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}}';document.head.appendChild(st);
+    var st=document.createElement('style');st.textContent='@media(min-width:701px) and (max-width:1180px){body #ed-sub{margin-top:66px}}#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}}';document.head.appendChild(st);
     var d=document.createElement('div');d.id='ed-sub';
     d.innerHTML=SUBGROUPS[g].map(function(t){var tl=TOOLS.filter(function(x){return x.id===t[2]})[0];var ic=tl?tl.icon.split('ni_'+t[2]).join('nt_'+t[2]):'';return '<a href="'+t[1]+'" class="'+(t[1]===cur?'on':'')+'"><span class="si">'+ic+'</span>'+t[0]+'</a>'}).join('');
     anchor.parentNode.insertBefore(d,anchor);
@@ -299,15 +299,15 @@
      '#ed-top{position:fixed;left:0;right:0;top:0;height:52px;z-index:10000;background:#f5ecdb;border-bottom:1px solid #e8dcc3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}'+
      '#ed-menu{display:inline-flex;align-items:center;gap:8px;max-width:62%;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#3a2f25;font:700 14px "Noto Sans TC",system-ui,sans-serif;cursor:pointer}'+
      '#ed-menu .mi{width:28px;height:28px;display:inline-flex;flex:0 0 auto}#ed-menu .mi svg,#ed-menu .mi img{width:100%;height:100%;display:block}#ed-menu .mt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ed-menu .ch{width:14px;height:14px;fill:none;stroke:#a4602a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}#ed-menu[aria-expanded=true] .ch{transform:rotate(180deg)}'+
-     '#ed-top .edig{align-self:center;margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#a4602a;font:700 12.5px "Noto Sans TC",system-ui,sans-serif;text-decoration:none;white-space:nowrap}#ed-top .edig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
+     '#ed-top .edig{align-self:center;margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#a4602a;font:700 12.5px "Noto Sans TC",system-ui,sans-serif;text-decoration:none;white-space:nowrap}#ed-top .edig.dc .lb{display:none}#ed-top .edig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
      '#ed-menu-list{position:fixed;left:10px;top:58px;z-index:10001;width:min(300px,calc(100vw - 20px));max-height:calc(100vh - 70px);overflow:auto;background:#fffaf0;border:1px solid #e8dcc3;border-radius:16px;padding:6px;box-shadow:0 12px 30px rgba(58,47,37,.28)}#ed-menu-list.open{display:block}'+
      '#ed-menu-list a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#3a2f25;font:700 15px "Noto Sans TC",system-ui,sans-serif}#ed-menu-list a.on{background:#f4e8cf;color:#a4602a}#ed-menu-list .mi{width:32px;height:32px;display:inline-flex;flex:0 0 auto}#ed-menu-list .mi svg,#ed-menu-list .mi img{width:100%;height:100%;display:block}'+
-     '.ed-ig,header .ig-pill,.toolbar .ig-pill{display:none!important}.bar{top:52px!important}}';
+     '.ed-links,.ed-ig,header .ig-pill,.toolbar .ig-pill{display:none!important}.bar{top:52px!important}}';
     document.head.appendChild(s);
     var cur2=TOOLS.filter(function(x){return x.id===id})[0];
     var bar=document.createElement('div');bar.id='ed-top';
     bar.innerHTML='<button type="button" id="ed-menu" aria-expanded="false" aria-haspopup="true" aria-controls="ed-menu-list"><span class="mi">'+(cur2?cur2.icon.split('ni_'+cur2.id).join('nt_'+cur2.id):'')+'</span><span class="mt">'+name+'</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
-     '<a class="edig" href="https://www.instagram.com/boa19950303/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>boa19950303</a>';
+     '<a class="edig" href="https://jonesgoober8433-lab.github.io/edward-blog/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span class="lb">Blog</span></a> <a class="edig dc" href="https://discord.com/channels/1400350726051467285/1540052273743532122" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c2.6-.8 5.400-.8 8 0l2 2c1.500 2.800 2.200 5.500 2 9-1.500 1.200-3 1.800-4.500 2l-1-2c-1.600.4-3.400.4-5 0l-1 2c-1.500-.2-3-.8-4.500-2-.2-3.500.5-6.200 2-9z"/><path d="M9.500 12.500h.01M14.500 12.500h.01"/></svg><span class="lb">Discord</span></a>';
     var list=document.createElement('div');list.id='ed-menu-list';list.setAttribute('role','menu');
     list.innerHTML=TOOLS.filter(function(x){return !x.hide}).map(function(x){return '<a role="menuitem" href="'+x.href+'" class="'+(x.id===id?'on':'')+'"><span class="mi">'+x.icon.split('ni_'+x.id).join('nm_'+x.id)+'</span>'+x.name+'</a>'}).join('');
     document.body.appendChild(bar);document.body.appendChild(list);
@@ -321,15 +321,16 @@
   if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
 })();
 
-// ---- Instagram 按鈕發亮（右上角、手機頂列、頁尾共用）
+// ---- Blog 與 Discord 按鈕發亮（右上角、手機頂列、頁尾共用）
 (function(){
-  if(document.getElementById('ed-ig-glow'))return;
-  var s=document.createElement('style');s.id='ed-ig-glow';
-  s.textContent='@keyframes edIgGlow{0%,100%{box-shadow:0 0 0 0 rgba(214,41,118,0),0 0 8px 1px rgba(245,133,41,.35)}50%{box-shadow:0 0 0 4px rgba(214,41,118,.12),0 0 18px 4px rgba(214,41,118,.5),0 0 26px 6px rgba(245,133,41,.35)}}'+
-  '@keyframes edIgShine{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px rgba(214,41,118,.7))}}'+
-  '.ed-ig,.edig,.ig-pill{border-color:#d62976!important;animation:edIgGlow 2.6s ease-in-out infinite;transition:transform .15s}'+
-  '.ed-ig svg,.edig svg,.ig-pill svg{animation:edIgShine 2.6s ease-in-out infinite}'+
-  '.ed-ig:hover,.edig:hover,.ig-pill:hover{transform:translateY(-1px);box-shadow:0 0 0 4px rgba(214,41,118,.18),0 0 24px 6px rgba(214,41,118,.6),0 0 32px 8px rgba(245,133,41,.4)!important;animation:none}'+
-  '@media(prefers-reduced-motion:reduce){.ed-ig,.edig,.ig-pill,.ed-ig svg,.edig svg,.ig-pill svg{animation:none}.ed-ig,.edig,.ig-pill{box-shadow:0 0 14px 3px rgba(214,41,118,.4)}}';
+  if(document.getElementById('ed-link-glow'))return;
+  var s=document.createElement('style');s.id='ed-link-glow';
+  var all='.ed-ig,.edig,.ig-pill',dc='.ed-ig.dc,.edig.dc,.ig-pill.dc';
+  s.textContent='@keyframes edGlow{0%,100%{box-shadow:0 0 8px 1px rgba(224,128,58,.3)}50%{box-shadow:0 0 0 4px rgba(224,128,58,.12),0 0 18px 4px rgba(224,128,58,.5)}}'+
+  '@keyframes edGlowDc{0%,100%{box-shadow:0 0 8px 1px rgba(88,101,242,.3)}50%{box-shadow:0 0 0 4px rgba(88,101,242,.12),0 0 18px 4px rgba(88,101,242,.5)}}'+
+  all+'{border-color:#d9822b!important;animation:edGlow 2.6s ease-in-out infinite;transition:transform .15s}'+
+  dc+'{border-color:#5865f2!important;color:#4752c4!important;animation-name:edGlowDc}'+
+  '.ed-ig:hover,.edig:hover,.ig-pill:hover{transform:translateY(-1px);animation:none}'+
+  '@media(prefers-reduced-motion:reduce){'+all+'{animation:none}}';
   document.head.appendChild(s);
 })();

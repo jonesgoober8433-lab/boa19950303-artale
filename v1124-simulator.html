@@ -1042,7 +1042,7 @@
             <p><span class="ln">這個模擬器是我遊戲之餘做的，免費給大家用</span>
                 <span class="ln">如果你也想把自己的財務理清楚，歡迎來找我聊</span></p>
         </div>
-        <a class="ig-pill" href="https://www.instagram.com/boa19950303/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>boa19950303</a>
+        <a class="ig-pill" href="https://jonesgoober8433-lab.github.io/edward-blog/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span class="lb">Blog</span></a> <a class="ig-pill dc" href="https://discord.com/channels/1400350726051467285/1540052273743532122" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c2.6-.8 5.400-.8 8 0l2 2c1.500 2.800 2.200 5.500 2 9-1.500 1.200-3 1.800-4.500 2l-1-2c-1.600.4-3.400.4-5 0l-1 2c-1.500-.2-3-.8-4.500-2-.2-3.500.5-6.200 2-9z"/><path d="M9.500 12.500h.01M14.500 12.500h.01"/></svg><span class="lb">Discord</span></a>
     </footer>
 
     <button id="backToTopBtn" title="回到頂部">▲</button>
@@ -1699,16 +1699,10 @@
             m.cols.forEach((c, i) => c.list.forEach((sk, j) => { imgs.push(new Promise(res => { const im = new Image(), u = (window.__IMG && window.__IMG[sk.img]) || sk.img || ''; if (!u) { res([null, i, j, sk]); return; } const to = setTimeout(() => res([null, i, j, sk]), 5000); im.onload = () => { clearTimeout(to); res([im, i, j, sk]); }; im.onerror = () => { clearTimeout(to); res([null, i, j, sk]); }; if (/^https?:/i.test(u) && u.indexOf(location.origin) !== 0) im.crossOrigin = 'anonymous'; im.src = u; })); }));
             return Promise.all(imgs).then(arr => {
                 arr.forEach(([im, i, j, sk]) => { const x = X0 + i * CW + 8, y = Y0 + RH * 3 + 6 + j * RH; if (im) g.drawImage(im, x, y + 3, 26, 26); g.font = '16px ' + font; g.textAlign = 'left'; g.fillStyle = '#222'; g.fillText(sk.name + ' ' + sk.lv, x + 34, y + RH / 2); });
-                {   // 右下角：Instagram 標誌與帳號
-                    const right = X0 + n * CW, cy = Y0 + RH * 3 + RH * maxRows + 12 + 24, sz = 22;
+                {   // 右下角：Blog 網址
+                    const right = X0 + n * CW, cy = Y0 + RH * 3 + RH * maxRows + 12 + 24;
                     g.font = '700 17px ' + font; g.textAlign = 'right'; g.textBaseline = 'middle';
-                    const tw = g.measureText('boa19950303').width, lx = right - tw - 8 - sz, ly = cy - sz / 2;
-                    const gr = g.createLinearGradient(lx, ly + sz, lx + sz, ly); gr.addColorStop(0, '#ffa63d'); gr.addColorStop(1, '#f07a12');
-                    g.strokeStyle = gr; g.lineWidth = 2; g.beginPath();
-                    if (g.roundRect) g.roundRect(lx + 1, ly + 1, sz - 2, sz - 2, 6); else g.rect(lx + 1, ly + 1, sz - 2, sz - 2);
-                    g.stroke(); g.beginPath(); g.arc(lx + sz / 2, ly + sz / 2, sz * 0.23, 0, Math.PI * 2); g.stroke();
-                    g.fillStyle = gr; g.beginPath(); g.arc(lx + sz * 0.77, ly + sz * 0.23, 1.6, 0, Math.PI * 2); g.fill();
-                    g.fillStyle = '#a4602a'; g.fillText('boa19950303', right, cy); g.textBaseline = 'middle';
+                    g.fillStyle = '#a4602a'; g.fillText('jonesgoober8433-lab.github.io/edward-blog', right, cy); g.textBaseline = 'middle';
                 }
                 if (noteLines.length) {   // 配點思路
                     const ny = Y0 + RH * 3 + RH * maxRows + 12 + 44 + 4, bw = CW * n;
@@ -2477,7 +2471,7 @@
         setupBackToTopButton();
     </script>
 <script src="skill-demos.js?v=r3"></script>
-<script src="edward-nav.js?v=r193"></script>
+<script src="edward-nav.js?v=r194"></script>
 <style>
 .sim-refs{width:100%;max-width:1080px;margin:0 auto 36px;padding:18px 16px 8px;box-sizing:border-box;border-top:1px solid #e8dcc3;color:#86745f;font:13.5px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 .sim-refs h2{margin:0 0 6px;padding:0;border:0;text-align:left;font:700 17px "Noto Serif TC","Songti TC",serif;color:#3a2f25;letter-spacing:.06em}
