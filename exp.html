@@ -54,8 +54,8 @@ tbody tr:hover{background:var(--soft);cursor:pointer}
 tbody tr.me{background:#fdebd9;outline:2px solid #e0803a;outline-offset:-2px;font-weight:700}
 tbody td.l{font-weight:700;color:var(--accent)}
 .src{color:var(--muted);font-size:12.5px;margin:8px 0}
-.combo{display:flex;gap:8px}.combo input{flex:0 0 38%;min-width:0}.combo select{flex:1 1 0;min-width:0}
-.mrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mrow input{width:90px}.mrow button{padding:2px 10px;font-size:13px}.mrow button.on{background:var(--accent);color:var(--accent-ink)}
+.combo{position:relative}.combo input{padding-right:48px}.combo::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}.combo select{position:absolute;right:0;top:0;width:44px;height:100%;opacity:0;cursor:pointer}.combo select:focus-visible{opacity:1}
+.mrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mrow button{padding:2px 10px;font-size:13px}.mrow button.on{background:var(--accent);color:var(--accent-ink)}
 .rk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;width:100%;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--fg);font-weight:400;padding:8px 12px;margin:6px 0}
 .rk.sel{border-color:var(--accent);background:var(--soft)}.rk:not(.fit){opacity:.62}.rk small{display:block;color:var(--muted);font-size:12px}
 .rk .rn{font-weight:700}.rk .rv{grid-column:3;text-align:right;font-weight:700;color:var(--accent)}.rk em{grid-column:2;font-style:normal;font-size:12px;background:var(--good-bg);color:var(--good);border-radius:999px;padding:2px 10px}
@@ -72,8 +72,9 @@ tbody td.l{font-weight:700;color:var(--accent)}
 </header>
 <main>
   <section class="card">
-    <div class="in">
-      <div><label for="lvIn">你的等級（可直接輸入，也可從右邊選）</label><div class="combo"><input id="lvIn" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 100"><select id="lv" aria-label="選擇你的等級"></select></div></div>
+    <div class="in3">
+      <div><label for="lvIn">你的等級</label><div class="combo"><input id="lvIn" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 100"><select id="lv" aria-label="選擇你的等級"></select></div></div>
+      <div><label for="tlvIn">想到的目標等級</label><div class="combo"><input id="tlvIn" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 120"><select id="tlv" aria-label="選擇目標等級"></select></div></div>
       <div><label for="pct">目前經驗進度 %（選填，沒填當 0%）</label><input id="pct" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
     </div>
     <div class="tabs" role="tablist"><button type="button" class="tab" data-m="a">⚔️ 練功（每段時間拿多少經驗）</button><button type="button" class="tab" data-m="b">🎯 組隊任務（一場一場算）</button></div>
@@ -87,16 +88,13 @@ tbody td.l{font-weight:700;color:var(--accent)}
     <div id="modeB" hidden>
       <div class="in">
         <div><label for="pq">組隊任務</label><select id="pq"></select></div>
-        <div><label for="mult">經驗倍率（活動期間可自己輸入，也可按右邊 1x～4x，預設 1 倍）</label><div class="mrow"><input id="mult" type="text" inputmode="decimal" autocomplete="off" placeholder="1"><span class="muted">倍</span><button type="button" data-m="1">1x</button><button type="button" data-m="2">2x</button><button type="button" data-m="3">3x</button><button type="button" data-m="4">4x</button></div></div>
+        <div><label for="mult">經驗倍率（活動期間可改）</label><div class="combo"><input id="mult" type="text" inputmode="decimal" autocomplete="off" placeholder="1"><select id="multSel" aria-label="選擇經驗倍率"><option value="1">1 倍</option><option value="2">2 倍</option><option value="3">3 倍</option><option value="4">4 倍</option></select></div></div>
       </div>
       <div class="mrow" id="pace" style="margin-top:10px"><span class="muted">隊伍速度</span><button type="button" data-p="casual">路人團</button><button type="button" data-p="fast">熟練團</button></div>
       <div class="pqinfo" id="pqinfo"></div>
       <div class="in3" style="margin-top:10px">
         <div><label for="pmin">你實際一場多久（分鐘）</label><input id="pmin" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 25"></div>
         <div><label for="pexp">一場獲得經驗（沒活動時的基本值）</label><input id="pexp" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 300000"></div>
-        <div><label for="tlvIn">想到的目標等級（可直接輸入，也可從右邊選）</label><div class="combo"><input id="tlvIn" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 120"><select id="tlv" aria-label="選擇目標等級"></select></div></div>
-      </div>
-      <div class="in" style="margin-top:10px">
         <div><label for="pn">預計跑幾場（選填，算跑完會到幾級）</label><input id="pn" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 20"></div>
       </div>
     </div>
@@ -142,9 +140,10 @@ const PQS=((window.ARTALE_DATA||{}).PARTY_QUESTS||[]).map(q=>({...q,id:PQMAP[q.i
 PQS.push({id:'custom',name:'自行輸入'});
 let MODE=location.hash==='#pq'?'b':load('mode','a'),PACE=load('pace','casual');
 const estMin=p=>p&&p.fast?mid(PACE==='fast'?p.fast:p.casual):0;
+function num0(v){return parseFloat(v)>0?String(parseFloat(v)):'1'}
 $('lv').innerHTML=T.slice(0,199).map(r=>`<option value="${r[0]}">${r[0]} 級</option>`).join('');
 $('lv').value=load('lv','100');
-$('pq').innerHTML=PQS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');$('pq').value=load('pq','custom');if(!PQS.find(p=>p.id===$('pq').value))$('pq').value='custom';$('mult').value=load('mult','1');
+$('pq').innerHTML=PQS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');$('pq').value=load('pq','custom');if(!PQS.find(p=>p.id===$('pq').value))$('pq').value='custom';$('mult').value=num0(load('mult','1'));$('multSel').value=$('mult').value;
 ['pct','tmin','e10','pn'].forEach(id=>$(id).value=load(id,id==='tmin'?'10':''));
 function pqKey(k){return k+'_'+$('pq').value}
 function loadPQ(){const p=PQS.find(x=>x.id===$('pq').value);
@@ -165,15 +164,16 @@ function state(){
 // ---- 結果
 function syncIn(){if(document.activeElement!==$('lvIn'))$('lvIn').value=$('lv').value;if(document.activeElement!==$('tlvIn'))$('tlvIn').value=$('tlv').value}
 function calc(){syncIn();
-  const s=state(),L=s.L;let h='',col={t:'升級所需時間',f:null};
+  const s=state(),L=s.L,T2=+$('tlv').value;let h='',col={t:'升級所需時間',f:null};
   if(MODE==='a'){
     const mins=num($('tmin').value),e=num($('e10').value),ok=mins>0&&e>0,N=mins>0?mins:10;
     $('e10Lbl').textContent=`每 ${fx(N,2)} 分鐘獲得的經驗`;
     h=`<div class="res"><div><small>${L} 級升到 ${L+1} 級所需經驗</small><b>${nf(need(L))}</b></div><div><small>還差多少經驗${s.pct?`（已 ${s.pct}%）`:''}</small><b>${nf(s.remain)}</b></div>`;
-    if(ok){const blocks=s.remain/e;h+=`<div><small>每 ${fx(N,2)} 分鐘 ${nf(e)} 經驗（約每小時 ${nf(e*60/N)}），需要</small><b>${fx(blocks,blocks<10?2:1)} 個 ${fx(N,2)} 分鐘</b></div><div class="big"><small>預估升級時間</small><b>${fmtTime(blocks*N)}</b></div></div>`;col.f=n=>fmtTime(n/e*N);col.t=`每 ${fx(N,2)} 分鐘 ${nf(e)} 經驗，升級需要`}
+    if(ok){const blocks=s.remain/e;h+=`<div><small>每 ${fx(N,2)} 分鐘 ${nf(e)} 經驗（約每小時 ${nf(e*60/N)}），需要</small><b>${fx(blocks,blocks<10?2:1)} 個 ${fx(N,2)} 分鐘</b></div><div class="big"><small>預估升級時間</small><b>${fmtTime(blocks*N)}</b></div></div>`;col.f=n=>fmtTime(n/e*N);col.t=`每 ${fx(N,2)} 分鐘 ${nf(e)} 經驗，升級需要`;
+      const toT=cum(T2)-s.abs,k=toT/e;h+=`<div class="blk"><h3>到目標 ${T2} 級</h3><div class="res r3"><div><small>需要總經驗</small><b>${nf(toT)}</b></div><div><small>需要幾個 ${fx(N,2)} 分鐘</small><b>${fx(k,k<10?2:1)} 個</b></div><div class="big"><small>總時間</small><b>${fmtTime(k*N)}</b></div></div></div>`}
     else{h+=`<div><small>每 ${fx(N,2)} 分鐘獲得的經驗</small><b>—</b></div><div class="big"><small>預估升級時間</small><b>—</b></div></div><div class="notice">請輸入「時間」和「獲得的經驗」，才能算出要練多久。</div>`;col.t='升級所需時間（先輸入上面的經驗）'}
   }else{
-    const mult=num($('mult').value)>0?num($('mult').value):1,base=num($('pexp').value),e=base>0?base*mult:null,pq0=PQS.find(x=>x.id===$('pq').value),estM=estMin(pq0),mins=num($('pmin').value)>0?num($('pmin').value):estM,ok=mins>0&&e>0,T2=+$('tlv').value,n=num($('pn').value);
+    const mult=num($('mult').value)>0?num($('mult').value):1,base=num($('pexp').value),e=base>0?base*mult:null,pq0=PQS.find(x=>x.id===$('pq').value),estM=estMin(pq0),mins=num($('pmin').value)>0?num($('pmin').value):estM,ok=mins>0&&e>0,n=num($('pn').value);
     const pq=PQS.find(p=>p.id===$('pq').value);
     renderPQ(pq,L,mult);
     h=`<div class="res r3"><div><small>${L} 級升到 ${L+1} 級所需經驗</small><b>${nf(need(L))}</b></div><div><small>還差多少經驗${s.pct?`（已 ${s.pct}%）`:''}</small><b>${nf(s.remain)}</b></div><div><small>一場${mult!==1&&base>0?`（${nf(base)} × ${fx(mult,2)} 倍）`:''}</small><b>${ok?`${nf(e)} 經驗／${fx(mins,2)} 分`:'—'}</b></div></div>`;
@@ -214,9 +214,11 @@ document.querySelectorAll('#pace button').forEach(b=>b.addEventListener('click',
   $('pmin').value='';store(pqKey('pmin'),'');loadPQ();calc()}));
 $('rank').addEventListener('click',e=>{const r=e.target.closest('[data-pq]');if(!r)return;$('pq').value=r.dataset.pq;store('pq',r.dataset.pq);loadPQ();calc();$('pq').scrollIntoView({block:'center',behavior:'smooth'})});
 $('pq').addEventListener('change',()=>{store('pq',$('pq').value);loadPQ();calc()});
-function setMult(v){$('mult').value=v;store('mult',v);document.querySelectorAll('.mrow button').forEach(b=>b.classList.toggle('on',+b.dataset.m===+v));calc()}
-$('mult').addEventListener('input',()=>{store('mult',$('mult').value);document.querySelectorAll('.mrow button').forEach(b=>b.classList.toggle('on',+b.dataset.m===num($('mult').value)));calc()});
-document.querySelectorAll('.mrow button').forEach(b=>b.addEventListener('click',()=>setMult(b.dataset.m)));
+$('mult').addEventListener('input',()=>{store('mult',$('mult').value);$('multSel').value=String(num($('mult').value));calc()});
+$('multSel').addEventListener('change',()=>{$('mult').value=$('multSel').value;store('mult',$('mult').value);calc()});
+$('mult').addEventListener('blur',()=>{$('mult').value=num0($('mult').value);$('multSel').value=$('mult').value;store('mult',$('mult').value);calc()});
+/* 點進數字欄位就整個反白，直接打新數字，不會卡在原本的數字或 0 後面 */
+['lvIn','tlvIn','pct','tmin','e10','mult','pmin','pexp','pn'].forEach(id=>['focus','click'].forEach(ev=>$(id).addEventListener(ev,()=>setTimeout(()=>{if(document.activeElement===$(id))$(id).select()},0))));
 $('lv').addEventListener('change',()=>{store('lv',$('lv').value);fillTarget();store('tlv',$('tlv').value);calc()});
 $('tlv').addEventListener('change',()=>{store('tlv',$('tlv').value);calc()});
 /* 等級可以輸入也可以選：打字時有效數字就即時計算，不改寫你打的字；離開欄位才整理 */
@@ -229,7 +231,6 @@ $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-l]');if(
 function goMe(){const tr=document.querySelector('#tb tr.me');if(tr)$('tw').scrollTop=tr.offsetTop-$('tw').clientHeight/2+tr.clientHeight/2}
 $('goMe').onclick=goMe;
 $('glCode').onclick=()=>navigator.clipboard.writeText('GUA77HKFQB').then(()=>{$('glCode').textContent='已複製 GUA77HKFQB'});
-document.querySelectorAll('.mrow button').forEach(b=>b.classList.toggle('on',+b.dataset.m===num($('mult').value)));
 setMode(MODE);goMe();
 </script>
 <script src="edward-nav.js?v=r193"></script>
