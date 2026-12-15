@@ -57,6 +57,7 @@ tbody tr.ext td{font-weight:700}
 .gpick button{font:inherit;font-weight:700;min-width:52px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer}
 .gpick button.on{background:var(--accent);color:var(--accent-ink)}
 .gpick input{width:84px;text-align:center;font-weight:700}
+.gnum{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.nb{white-space:nowrap}.answer .sub2,.res small{text-wrap:balance}
 .answer{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--accent);font-size:17px;line-height:1.7}
 .answer b{color:var(--accent);font-size:1.15em}.answer .sub2{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
 .hist{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:14px;border-bottom:1px solid var(--line)}
@@ -90,7 +91,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:70
 
   <section class="card" id="top">
     <div class="mode" role="tablist" aria-label="你現在的狀態"><button type="button" data-mode="fresh" class="on">從頭開始</button><button type="button" data-mode="mid">衝到一半了</button></div>
-    <div class="goal"><label for="N">想成功幾次？</label><div class="gpick"><button type="button" data-n="10">10</button><button type="button" data-n="15">15</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button><input id="N" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="自己輸入目標成功次數"><span class="muted">次</span></div></div>
+    <div class="goal"><label for="N">想成功幾次？</label><div class="gpick"><button type="button" data-n="10">10</button><button type="button" data-n="15">15</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button><span class="gnum"><input id="N" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="自己輸入目標成功次數"><span class="muted">次</span></span></div></div>
     <div id="midBox" class="in3" hidden>
       <div><label for="S0">目前已成功幾次</label><input id="S0" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
       <div><label for="R0">目前成功率</label><select id="R0"></select></div>
@@ -277,7 +278,7 @@ function calc(){
   const lo2=S0,hi2=Math.min(30,S0+K),pGoal=S0>=N?1:ge[N],mx=Math.max(...xa),mode=xa.indexOf(mx);
   let cc=0;const q=x=>{cc=0;for(let n=0;n<=30;n++){cc+=xa[n];if(cc>=x-1e-12)return n}return 30};
   $('answer').innerHTML=S0>=N?'你已經達到目標了。':
-    (S0>0?`你已成功 ${S0} 次、目前成功率 ${r0}%、剩 ${K} 次挑戰：`:`用 ${K} 次挑戰，`)+`有 <b>${pGoal>=0.9995?'100%':pGoal<=0?'0%':fmtP(pGoal)}</b> 的機率成功 <b>${N} 次以上</b>${S0>0?`（還要再成功 ${need} 次）`:''}。<span class="sub2">平均會成功 ${meanSucc.toFixed(1)} 次。最倒楣（剩下全失敗）${fmtP(xa[lo2])}，最幸運（全成功）${fmtP(xa[hi2])}。</span>`;
+    (S0>0?`你已成功 ${S0} 次、目前成功率 ${r0}%、剩 ${K} 次挑戰：`:`用 ${K} 次挑戰，`)+`有 <b>${pGoal>=0.9995?'100%':pGoal<=0?'0%':fmtP(pGoal)}</b> 的機率成功 <b>${N} 次以上</b>${S0>0?`（還要再成功 ${need} 次）`:''}。<span class="sub2">平均會成功 ${meanSucc.toFixed(1)} 次。最倒楣（剩下全失敗）<span class="nb">${fmtP(xa[lo2])}</span>，最幸運（全成功）<span class="nb">${fmtP(xa[hi2])}</span>。</span>`;
   $('hist').innerHTML=Array.from({length:31},(_,n)=>{const h=xa[n]>0?Math.max(2,xa[n]/mx*100):0;return `<i class="${n>=N?'hit':''}${n===N?' me':''}" style="height:${h}%" title="成功 ${n} 次：${fmtP(xa[n])}"></i>`}).join('');
   $('histcap').innerHTML=`<div class="hax">${Array.from({length:31},(_,n)=>`<span>${n%5===0?n:''}</span>`).join('')}</div><div style="margin-top:4px">橫軸＝總共成功幾次，柱子越高越容易發生。<b style="color:var(--accent)">橘色</b>＝達到目標（成功 ≥ ${N} 次）的部分。</div>`;
   $('sum').innerHTML=`<div><small>平均會成功</small><b>${meanSucc.toFixed(1)} 次</b></div><div><small>最可能的結果</small><b>${mode} 次</b></div><div><small>8 成機會落在</small><b>${q(0.1)}～${q(0.9)} 次</b></div><div><small>平均要幾次挑戰達到目標</small><b>${S0>=N?'0':ex.toFixed(1)} 次</b></div>`;
@@ -352,7 +353,7 @@ function renderStrat(){
   const cr=rows[0];
   $('pout').innerHTML=`<div class="res"><div class="big"><small>每一輪能衝到 ${cur.target} 次成功</small><b>${fmtP(cr.e.Pw)}</b></div><div><small>平均要重來幾輪才成功</small><b>${nfmt(cr.eps)} 輪</b></div><div><small>平均用掉石頭</small><b>${nfmt(cr.stones)} 顆</b></div><div><small>平均重置次數／重置費</small><b>${nfmt(cr.rs)} 次／${nfmt(cr.cost/10000)} 萬</b></div></div>
   <p class="muted" style="margin:8px 0 4px">用你手上的 ${B.toLocaleString('en-US')} 顆石頭，在用完之前達標的機率：<b>${fmtP(cr.ok)}</b>。</p>
-  <div class="tw" style="max-height:none;margin-top:8px"><table><thead><tr><th style="text-align:left">打法</th><th>每輪達標</th><th>每輪用幾次</th><th>平均石頭</th><th>平均重置</th><th>重置費（萬楓幣）</th><th>石頭夠用機率</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?'hit':''}"><td style="text-align:left;white-space:normal">${r.name}</td><td>${fmtP(r.e.Pw)}</td><td>${nfmt(r.e.att)}</td><td>${nfmt(r.stones)}</td><td>${nfmt(r.rs)}</td><td>${nfmt(r.cost/10000)}</td><td>${fmtP(r.ok)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tw" style="max-height:none;margin-top:8px"><table><thead><tr><th style="text-align:left">打法</th><th>每輪達標</th><th>每輪用幾次</th><th>平均石頭</th><th>平均重置</th><th>重置費（萬楓幣）</th><th>石頭夠用機率</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?'hit':''}"><td style="text-align:left;white-space:normal;text-wrap:balance;min-width:7em">${r.name}</td><td>${fmtP(r.e.Pw)}</td><td>${nfmt(r.e.att)}</td><td>${nfmt(r.stones)}</td><td>${nfmt(r.rs)}</td><td>${nfmt(r.cost/10000)}</td><td>${fmtP(r.ok)}</td></tr>`).join('')}</tbody></table></div>
   <h2 style="margin:14px 0 6px;font-size:16px">照著這樣做</h2><ol style="margin:0;padding-left:20px">${cur.first?'<li>第 1 次強化就失敗 → 直接按「全部重置」。</li>':''}<li>每 5 次檢查一次成功數：${CPK.filter(k=>cur.cp[k]!=null).map(k=>`第 ${k} 次要有 ${cur.cp[k]}`).join('、')}；低於就重置。</li>${cur.relief?`<li>檢查的那一刻，如果「下一次成功率」是 50% 或 60%，門檻少 ${cur.dec}（例如第 5 次只要 ${(cur.cp[5]||0)-cur.dec}）。</li>`:''}<li>成功數到 ${cur.target} 就停手，不用把 30 次用完。</li></ol>
   <p class="muted" style="margin:8px 0 0">${cr.e.Pw>0?`重點：這套打法每一輪很少成功（${fmtP(cr.e.Pw)}），靠的是「壞手氣早早收手」。它省的是石頭，付出的是重置費。`:'這組設定幾乎不可能達標，請調整。'}</p>`;
 }
@@ -366,6 +367,6 @@ $('rules').addEventListener('change',e=>{const s=e.target.closest('select');if(!
 $('reset').onclick=()=>{RULE=DEF();renderRules();calc();renderStrat()};
 renderRules();setTab('b');setMode('fresh');renderStrat();renderStrat();
 </script>
-<script src="edward-nav.js?v=r195"></script>
+<script src="edward-nav.js?v=r199"></script>
 </body>
 </html>

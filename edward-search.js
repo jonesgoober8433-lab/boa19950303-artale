@@ -5,7 +5,7 @@
   var css = '#ed-sbtn{position:fixed;left:14px;bottom:18px;z-index:9998;width:52px;height:52px;border-radius:50%;border:1px solid #8a4e1e;background:#a4602a;color:#fffaf0;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(74,52,38,.28);cursor:pointer;padding:0;margin:0}' +
     '#ed-sbtn svg{width:24px;height:24px;flex:none}@media(max-width:700px){#ed-sbtn{display:flex}' +
     // 手機：放在最上面那一列，不浮在內容上
-    '#ed-top #ed-sbtn{position:static;flex:none;width:34px;height:34px;margin-left:auto;box-shadow:none}#ed-top #ed-sbtn svg{width:18px;height:18px}#ed-top{gap:6px!important}#ed-top .edig{padding:6px 9px!important;font-size:12px!important}}' +
+    '#ed-top #ed-sbtn{position:static;flex:none;width:34px;height:34px;margin-left:auto;box-shadow:none}#ed-top #ed-sbtn svg{width:18px;height:18px}#ed-top{gap:6px!important}#ed-top .edig{padding:5px 8px!important;font-size:11.5px!important;gap:4px!important}#ed-top .edig svg{width:14px!important;height:14px!important}}' +
     '#edward-rail a.ed-srail .ic{background:#a4602a;color:#fffaf0;border-radius:11px}#edward-rail a.ed-srail .ic svg{width:60%;height:60%}' +
     '#ed-search{position:fixed;inset:0;z-index:10050;background:rgba(58,47,37,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 14px 14px;box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}' +
     '#ed-search[hidden]{display:none}#ed-search .sbox{width:100%;max-width:620px;max-height:80vh;display:flex;flex-direction:column;background:#fffaf0;border:1px solid #e8dcc3;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(58,47,37,.3)}' +

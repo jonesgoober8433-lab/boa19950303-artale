@@ -490,11 +490,12 @@
         </div>
         <div class="packages-toolbar-right">
           <div class="segmented" id="packageFilter">
-            <button class="seg-btn active" data-pkg-filter="all">全部禮包 (6)</button>
+            <button class="seg-btn active" data-pkg-filter="all">全部禮包 (9)</button>
             <button class="seg-btn" data-pkg-filter="lv60">60 等以下 (4)</button>
             <button class="seg-btn" data-pkg-filter="lv100plus">100~119 等以下 (2)</button>
+            <button class="seg-btn" data-pkg-filter="open">無等級上限 (3)</button>
           </div>
-          <div class="packages-meta-note">價格單位：WC (World Coin)｜全禮包皆不可交易</div>
+          <div class="packages-meta-note">價格單位：WC (World Coin)｜全禮包皆不可交易<br>12/15 官方公告：新增 3 個禮包；「每週突襲重置獎勵通行證」已結束販售（已購者可用到 2027/1/5 維護前）</div>
         </div>
       </div>
 
@@ -693,15 +694,15 @@
     </div>
   </div>
 
-  <script src="mule/data.js"></script>
-  <script src="mule/calc.js"></script>
-  <script src="mule/app.js"></script>
+  <script src="mule/data.js?v=20261215"></script>
+  <script src="mule/calc.js?v=20261215"></script>
+  <script src="mule/app.js?v=20261215"></script>
   <script>
     // 量分頁列高度，讓凍結的表頭剛好貼在它下面
     (function () { var bar = document.getElementById("topbar");
       function set() { var pos = getComputedStyle(bar).position; document.documentElement.style.setProperty("--gl-top", (pos === "sticky" || pos === "fixed" ? bar.offsetHeight : 0) + "px"); }
       set(); addEventListener("resize", set); if (window.ResizeObserver) new ResizeObserver(set).observe(bar); })();
   </script>
-  <script src="edward-nav.js?v=r195"></script>
+  <script src="edward-nav.js?v=r199"></script>
 </body>
 </html>

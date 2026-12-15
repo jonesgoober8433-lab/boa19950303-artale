@@ -4,16 +4,16 @@
   if(location.protocol==='file:'||window.__IMG||window.__SNAPSHOT_SEARCH)return;
   var TOOLS=[
     {id:'sim',name:'技能模擬器',href:'index.html',match:['','index.html','simulator.html','official-index.html','official-simulator.html','v1124-index.html','v1124-simulator.html'],icon:'<img src="ui/title-icon.svg" alt="">'},
-    {id:'map',name:'地圖指引',href:'map.html',match:['map.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg>'},
-    {id:'acc',name:'練功・組隊',href:'acc.html',match:['acc.html','exp.html','sanyao.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'}
-    ,{id:'magic',name:'法師裝備模擬器',href:'magic.html',match:['magic.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M15 9l2-2"/><path d="M16 3l.8 2.2L19 6l-2.2.8L16 9l-.8-2.2L13 6l2.2-.8z"/><path d="M6 5l.5 1.3L8 7l-1.5.7L6 9l-.5-1.3L4 7l1.5-.7z"/></svg>'}
-    ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
-    ,{id:'sanyao',name:'三曜淬鍊',href:'sanyao.html',match:['sanyao.html'],hide:1,g:'acc',icon:''}
+    ,{id:'sanyao',name:'三曜淬鍊',href:'sanyao.html',match:['sanyao.html'],icon:''}
+    ,{id:'acc',name:'練功・組隊',href:'acc.html',match:['acc.html','exp.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'}
     ,{id:'mule',name:'祝福機',href:'mule.html',match:['mule.html'],icon:''}
+    ,{id:'map',name:'地圖指引',href:'map.html',match:['map.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg>'},
+    ,{id:'magic',name:'法師裝備模擬器',href:'magic.html',match:['magic.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M15 9l2-2"/><path d="M16 3l.8 2.2L19 6l-2.2.8L16 9l-.8-2.2L13 6l2.2-.8z"/><path d="M6 5l.5 1.3L8 7l-1.5.7L6 9l-.5-1.3L4 7l1.5-.7z"/></svg>'}
     ,{id:'cmd',name:'小工具',href:'cmd.html',match:['cmd.html','fx.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'}
-    ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],icon:''}
-    ,{id:'archive',name:'舊版存檔',href:'archive.html',match:['archive.html'],hide:1,icon:''}
     ,{id:'start',name:'小號必去',href:'starter.html',match:['starter.html'],icon:''}
+    ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
+    ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],hide:1,icon:''}
+    ,{id:'archive',name:'舊版存檔',href:'archive.html',match:['archive.html'],hide:1,icon:''}
     ,{id:'fx',name:'匯率換算',href:'fx.html',match:['fx.html'],hide:1,g:'cmd',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h8l-2-2M16 14H8l2 2"/></svg>'}
   ];
   // ---- 圖示（彩色方章：每個工具一個顏色）
@@ -44,7 +44,7 @@
   TOOLS.forEach(function(t){t.icon=ICON(t.id)});window.__EDWARD_TOOLS={};TOOLS.forEach(function(t){window.__EDWARD_TOOLS[t.id]=t.icon});
   var cur=location.pathname.split('/').pop();
   // 全站搜尋
-  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=9';document.head.appendChild(sj)}
+  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=10';document.head.appendChild(sj)}
   // 側邊欄：不捲動，全部工具平均分配整個高度；螢幕矮就自動縮小圖示、再矮就只留圖示
   var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
   '#edward-rail a{flex:1 1 0;min-height:0;max-height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#86745f;font-size:11px;font-weight:700;line-height:1.2;text-align:center;border:1px solid transparent;overflow:hidden;padding:0 1px}'+
@@ -175,7 +175,8 @@
   function addChrome(){
     if(document.getElementById('edward-chrome'))return;
     var st=document.createElement('style');st.id='edward-chrome';
-    st.textContent='body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}button,input,select,textarea{font-family:inherit}'+
+    st.textContent='h1,h2,h3,h4,label,summary,button,.tab,.res small,.sub,.answer,#ed-sub a{text-wrap:balance}p,li,.muted,div,td{text-wrap:pretty}body{line-break:strict}'+
+    'body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}button,input,select,textarea{font-family:inherit}'+
     'body h1{font:700 28px/1.25 "Noto Serif TC","Songti TC",serif;letter-spacing:.04em;color:#3a2f25;margin:0 0 6px}'+
     'body h2{font:700 20px/1.35 "Noto Serif TC","Songti TC",serif;color:#3a2f25}'+
     'body h3{font-weight:700}'+
@@ -200,14 +201,14 @@
 
 
   // ---- 合併的工具：頁內分頁（練功計算＝命中計算＋升級時間；小工具＝快捷指令＋匯率換算）
-  var SUBTABS={'acc.html':'acc','exp.html':'acc','sanyao.html':'acc','cmd.html':'cmd','fx.html':'cmd'};
-  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級時間・組隊任務','exp.html','exp'],['三曜淬鍊','sanyao.html','sanyao']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx']]};
+  var SUBTABS={'acc.html':'acc','exp.html':'acc','cmd.html':'cmd','fx.html':'cmd'};
+  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級時間・組隊任務','exp.html','exp']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx']]};
   function addSubTabs(){
     var g=SUBTABS[cur];if(!g||document.getElementById('ed-sub'))return;
     var h=document.querySelector('h1');if(!h)return;var anchor=h.closest('header')||h;
-    var st=document.createElement('style');st.textContent='@media(min-width:701px) and (max-width:1180px){body #ed-sub{margin-top:66px}}#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}}';document.head.appendChild(st);
+    var st=document.createElement('style');st.textContent='@media(min-width:701px) and (max-width:1180px){body #ed-sub{margin-top:66px}}#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .sl{white-space:nowrap}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}}';document.head.appendChild(st);
     var d=document.createElement('div');d.id='ed-sub';
-    d.innerHTML=SUBGROUPS[g].map(function(t){var tl=TOOLS.filter(function(x){return x.id===t[2]})[0];var ic=tl?tl.icon.split('ni_'+t[2]).join('nt_'+t[2]):'';return '<a href="'+t[1]+'" class="'+(t[1]===cur?'on':'')+'"><span class="si">'+ic+'</span>'+t[0]+'</a>'}).join('');
+    d.innerHTML=SUBGROUPS[g].map(function(t){var tl=TOOLS.filter(function(x){return x.id===t[2]})[0];var ic=tl?tl.icon.split('ni_'+t[2]).join('nt_'+t[2]):'';return '<a href="'+t[1]+'" class="'+(t[1]===cur?'on':'')+'"><span class="si">'+ic+'</span><span class="st">'+t[0].split('・').map(function(s,i,a){return '<span class="sl">'+s+(i<a.length-1?'・':'')+'</span>'}).join('')+'</span></a>'}).join('');
     anchor.parentNode.insertBefore(d,anchor);
   }
 
@@ -299,16 +300,18 @@
     var s=document.createElement('style');
     s.textContent='#ed-top,#ed-menu-list{display:none}@media(max-width:700px){'+
      '#ed-top{position:fixed;left:0;right:0;top:0;height:52px;z-index:10000;background:#f5ecdb;border-bottom:1px solid #e8dcc3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}'+
-     '#ed-menu{display:inline-flex;align-items:center;gap:8px;max-width:62%;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#3a2f25;font:700 14px "Noto Sans TC",system-ui,sans-serif;cursor:pointer}'+
+     '#ed-menu{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:none;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#3a2f25;font:700 14px "Noto Sans TC",system-ui,sans-serif;cursor:pointer}'+
      '#ed-menu .mi{width:28px;height:28px;display:inline-flex;flex:0 0 auto}#ed-menu .mi svg,#ed-menu .mi img{width:100%;height:100%;display:block}#ed-menu .mt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ed-menu .ch{width:14px;height:14px;fill:none;stroke:#a4602a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}#ed-menu[aria-expanded=true] .ch{transform:rotate(180deg)}'+
-     '#ed-top .edig{align-self:center;margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#a4602a;font:700 12.5px "Noto Sans TC",system-ui,sans-serif;text-decoration:none;white-space:nowrap}#ed-top .edig.dc .lb{display:none}#ed-top .edig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
+     '#ed-top .edig{align-self:center;margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid #a4602a;background:#fffaf0;color:#a4602a;font:700 12.5px "Noto Sans TC",system-ui,sans-serif;text-decoration:none;white-space:nowrap}#ed-top .edig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
      '#ed-menu-list{position:fixed;left:10px;top:58px;z-index:10001;width:min(300px,calc(100vw - 20px));max-height:calc(100vh - 70px);overflow:auto;background:#fffaf0;border:1px solid #e8dcc3;border-radius:16px;padding:6px;box-shadow:0 12px 30px rgba(58,47,37,.28)}#ed-menu-list.open{display:block}'+
      '#ed-menu-list a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#3a2f25;font:700 15px "Noto Sans TC",system-ui,sans-serif}#ed-menu-list a.on{background:#f4e8cf;color:#a4602a}#ed-menu-list .mi{width:32px;height:32px;display:inline-flex;flex:0 0 auto}#ed-menu-list .mi svg,#ed-menu-list .mi img{width:100%;height:100%;display:block}'+
-     '.ed-links,.ed-ig,header .ig-pill,.toolbar .ig-pill{display:none!important}.bar{top:52px!important}}';
+     '.ed-links,.ed-ig,header .ig-pill,.toolbar .ig-pill{display:none!important}.bar{top:52px!important}}'+
+     '@media(max-width:379px){#ed-top .edig.dc .lb{display:none}}';
     document.head.appendChild(s);
+    var SHORTN={'法師裝備模擬器':'法師裝備','技能模擬器':'技能模擬'};
     var cur2=TOOLS.filter(function(x){return x.id===id})[0];
     var bar=document.createElement('div');bar.id='ed-top';
-    bar.innerHTML='<button type="button" id="ed-menu" aria-expanded="false" aria-haspopup="true" aria-controls="ed-menu-list"><span class="mi">'+(cur2?cur2.icon.split('ni_'+cur2.id).join('nt_'+cur2.id):'')+'</span><span class="mt">'+name+'</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+    bar.innerHTML='<button type="button" id="ed-menu" aria-expanded="false" aria-haspopup="true" aria-controls="ed-menu-list"><span class="mi">'+(cur2?cur2.icon.split('ni_'+cur2.id).join('nt_'+cur2.id):'')+'</span><span class="mt">'+(SHORTN[name]||name)+'</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
      '<a class="edig" href="https://jonesgoober8433-lab.github.io/edward-blog/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span class="lb">Blog</span></a> <a class="edig dc" href="https://discord.com/channels/1400350726051467285/1540052273743532122" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c2.6-.8 5.400-.8 8 0l2 2c1.500 2.800 2.200 5.500 2 9-1.500 1.200-3 1.800-4.500 2l-1-2c-1.600.4-3.400.4-5 0l-1 2c-1.500-.2-3-.8-4.500-2-.2-3.500.5-6.200 2-9z"/><path d="M9.500 12.500h.01M14.500 12.500h.01"/></svg><span class="lb">Discord</span></a>';
     var list=document.createElement('div');list.id='ed-menu-list';list.setAttribute('role','menu');
     list.innerHTML=TOOLS.filter(function(x){return !x.hide}).map(function(x){return '<a role="menuitem" href="'+x.href+'" class="'+(x.id===id?'on':'')+'"><span class="mi">'+x.icon.split('ni_'+x.id).join('nm_'+x.id)+'</span>'+x.name+'</a>'}).join('');

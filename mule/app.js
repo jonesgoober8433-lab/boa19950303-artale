@@ -847,6 +847,7 @@
               <span class="pkg-badge tag-gold">${escapeHTML(pkg.tag)}</span>
               <span class="pkg-badge tag-lv">${escapeHTML(pkg.levelLimit)}</span>
               <span class="pkg-badge">限購 ${pkg.buyLimit} 次</span>
+              ${pkg.isNew ? '<span class="pkg-badge tag-new">12/15 新增</span>' : ""}
             </div>
             <h3 class="pkg-title">${escapeHTML(pkg.name)}</h3>
           </div>
@@ -858,6 +859,7 @@
           <ul class="pkg-items-list">${itemsHTML}</ul>
         </div>
 
+        ${pkg.salePeriod ? `<div class="pkg-period">⏱ 販售期間：${escapeHTML(pkg.salePeriod)}</div>` : ""}
         ${totalHTML}
         ${milestonesHTML}
 
@@ -865,6 +867,7 @@
           <span>💡 ${escapeHTML(pkg.summary)}</span>
           <span class="pkg-remark-pill">不可交易</span>
         </div>
+        ${pkg.source ? `<div class="pkg-source">資料：<a href="${escapeHTML(pkg.source.url)}" target="_blank" rel="noopener">${escapeHTML(pkg.source.label)}</a>（官方公告）</div>` : ""}
       </article>
     `;
   }
