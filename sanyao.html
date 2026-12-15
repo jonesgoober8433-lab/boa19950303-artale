@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="阿泰爾工具箱">
+<meta property="og:title" content="Artale 三曜淬鍊計算機：成功率怎麼跳、幾次能達標｜阿泰爾工具箱">
+<meta property="og:description" content="Artale 三曜淬鍊成功率計算機：30 次共用挑戰、成功率 30%～70% 怎麼變動，算出你想成功幾次、用幾次挑戰能達標的機率。免費、免登入。">
+<meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/sanyao.html">
+<meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Artale 三曜淬鍊成功率計算機：30 次共用挑戰、成功率 30%～70% 怎麼變動，算出你想成功幾次、用幾次挑戰能達標的機率。免費、免登入。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artale 三曜淬鍊計算機：成功率怎麼跳、幾次能達標｜阿泰爾工具箱</title>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://jonesgoober8433-lab.github.io/boa19950303-artale/sanyao.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Artale 三曜淬鍊計算機","url":"https://jonesgoober8433-lab.github.io/boa19950303-artale/sanyao.html","description":"Artale 三曜淬鍊成功率計算機：30 次共用挑戰、成功率 30%～70% 怎麼變動，算出你想成功幾次、用幾次挑戰能達標的機率。免費、免登入。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"zh-Hant","isAccessibleForFree":true,"dateModified":"2026-12-15","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三曜淬鍊的成功率是怎麼跳動的？","acceptedAnswer":{"@type":"Answer","text":"成功率有 30%、40%、50%、60%、70% 五階。強化成功時成功率不變；強化失敗時成功率加 10%；用掉 70% 的那一次之後，不論成功或失敗，下一次都回到 30%。三種星曜共用同一條成功率。"}},{"@type":"Question","name":"三曜淬鍊有幾次挑戰機會？","acceptedAnswer":{"@type":"Answer","text":"30 次，三種星曜（攻擊、防禦、生命）共用，每次強化消耗 1 次。每種星曜最多強化到 10 次，所以三種加起來最多 30 次成功。"}},{"@type":"Question","name":"30 次挑戰全部用完，成功 10 次的機率有多高？","acceptedAnswer":{"@type":"Answer","text":"從 30% 成功率開始、用滿 30 次，成功 10 次以上的機率約 97.6%，平均約需要 20.6 次挑戰才能達到 10 次成功。實際數字會隨你的起點（已成功幾次、目前成功率）改變，可以在上方自行輸入。"}},{"@type":"Question","name":"這個計算機的規則準確嗎？","acceptedAnswer":{"@type":"Answer","text":"規則是依玩家提供的兩組遊戲截圖、共 37 次成功率變化整理出來的，全部符合。「在 70% 時強化失敗」只看過遊戲預告（下一次 30%），沒有實際測到。這不是官方資料，實際請以遊戲為準。"}}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="阿泰爾工具箱">
+<style>
+:root{--bg:#f5ecdb;--card:#fffaf0;--fg:#3a2f25;--muted:#86745f;--line:#e8dcc3;--accent:#a4602a;--accent-ink:#fffaf0;--soft:#f4e8cf;--field:#fdf6e6;--good:#4d7a36;--good-bg:#e6efd9;--warn:#84560f;--warn-bg:#f6e6c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header,main{max-width:960px;margin:0 auto;padding:0 16px}header{padding-top:20px}main{padding-bottom:60px}
+h1{margin:0 0 4px;font:700 26px "Noto Serif TC","Songti TC",serif;letter-spacing:.04em}
+h2{margin:0 0 8px;font:700 18px "Noto Serif TC",serif}
+.sub{color:var(--muted);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 2px}
+input,select{font:inherit;font-size:16px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--fg);width:100%}
+.in{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.in{grid-template-columns:repeat(2,1fr)}}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+@media(max-width:700px){.res{grid-template-columns:repeat(2,1fr)}}
+.res div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.res small{color:var(--muted);display:block;font-size:12.5px}.res b{font-size:20px;font-variant-numeric:tabular-nums}
+.res .big{background:var(--soft);border-color:var(--accent)}.res .big b{color:var(--accent);font-size:23px}
+.muted{color:var(--muted);font-size:13px}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:10px}
+.tw{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:var(--soft);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line);z-index:1;white-space:nowrap}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.l,th.l{text-align:center;width:64px;font-weight:700;color:var(--accent)}
+tbody tr:nth-child(even){background:#fdf6e6}
+tbody tr.off{opacity:.38}
+tbody tr.hit td{background:var(--good-bg)}
+.bar{display:inline-block;width:90px;height:8px;background:var(--line);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px;text-align:left}
+.bar i{display:block;height:100%;background:var(--accent)}
+td.barc{text-align:left}
+.rules td,.rules th{text-align:center}
+.rules select{width:auto;padding:4px 8px}
+.btn{font:inherit;font-weight:700;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:4px 16px;cursor:pointer}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:700}
+.tabs{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.tab{border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--accent);color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>三曜淬鍊計算機</h1>
+  <p class="sub">30 次共用挑戰，成功率會一路變動。填目標，看用幾次挑戰能達到、機率多高。</p>
+</header>
+<main>
+
+  <section class="card">
+    <div class="in">
+      <div><label for="N">想成功幾次（目標）</label><input id="N" type="text" inputmode="numeric" autocomplete="off" value="10"></div>
+      <div><label for="S0">目前已成功幾次</label><input id="S0" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+      <div><label for="R0">目前成功率</label><select id="R0"></select></div>
+      <div><label for="K">剩餘挑戰次數（最多 30）</label><input id="K" type="text" inputmode="numeric" autocomplete="off" value="30"></div>
+    </div>
+    <p class="muted" style="margin:8px 0 0">單一星曜最多 10 次成功；三種星曜加起來最多 30 次。三種星曜共用同一條機率，這裡就是這樣算（兩組截圖都符合）。</p>
+    <div id="sum" class="res" style="margin-top:12px"></div>
+    <div id="warn"></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" role="tablist"><button type="button" class="tab" data-t="a">表一：用幾次挑戰能達標</button><button type="button" class="tab" data-t="b">表二：用完次數能成功幾次</button></div>
+    <div id="ta"><p class="muted" style="margin:0 0 8px">第 1～30 次挑戰，各自「剛好在這一次達標」與「到這一次為止累積達標」的機率。超過你剩餘次數的列會變淡。</p>
+      <div class="tw"><table><thead><tr><th class="l">第幾次</th><th>剛好這次達標</th><th>累積達標機率</th><th></th></tr></thead><tbody id="ba"></tbody></table></div></div>
+    <div id="tb" hidden><p class="muted" style="margin:0 0 8px">把剩餘次數全部用完，「總成功次數至少 N 次」的機率（N＝1～30）。綠色列＝你設定的目標。</p>
+      <div class="tw"><table><thead><tr><th class="l">至少成功</th><th>機率</th><th></th></tr></thead><tbody id="bb"></tbody></table></div></div>
+  </section>
+
+  <details class="card"><summary style="font:700 18px 'Noto Serif TC',serif">機率規則（進階，可自己修改）</summary>
+    <p class="muted" style="margin:0 0 8px">依兩組截圖整理：成功率有 30%～70% 五階。強化「成功」時成功率不變；「失敗」時成功率 +10%；用掉 70% 那一次之後，不論成功或失敗，下一次都回到 30%。三種星曜共用同一條（第二組換按防禦星曜時，成功率接著走）。如果之後的截圖發現不同，直接改這張表，上面的結果會馬上重算。</p>
+    <table class="rules"><thead><tr><th>目前成功率</th><th>成功後，下一次</th><th>失敗後，下一次</th></tr></thead><tbody id="rules"></tbody></table>
+    <p style="margin:10px 0 0"><button type="button" class="btn" id="reset">還原成截圖整理的規則</button></p>
+    <details><summary>這組規則是怎麼來的（20 張截圖逐張核對）</summary>
+      <p class="muted" id="logsum" style="margin-bottom:4px"></p><p class="muted">每一列：（該星曜）已成功數／剩餘次數／目前成功率。第二組最後一步是改按防禦星曜，成功率仍照同一條規則接著走。</p>
+      <table class="rules" style="font-size:13px"><thead><tr><th>#</th><th>畫面</th><th>發生什麼</th></tr></thead><tbody id="log"></tbody></table>
+    </details>
+  </details>
+  <section class="card">
+    <h2>三曜淬鍊怎麼算</h2>
+    <p>成功率只會停在 30%～70% 這五階：<b>失敗往上加 10%，成功不動，用掉 70% 那一次後回到 30%</b>。所以連續成功會一直停在原本那一階，要靠失敗墊高成功率。</p>
+    <p>本計算機把這條規則一次一次往下推，算出每一次挑戰後「剛好達標」與「累積達標」的機率。</p>
+    <p class="muted">非官方工具，數字依玩家截圖整理，實際請以遊戲為準。更新日期：2026-12-15。</p>
+  </section>
+  <section class="card">
+    <h2>常見問題</h2>
+    <h3 style="margin:12px 0 2px;font-size:15px">三曜淬鍊的成功率是怎麼跳動的？</h3>
+    <p style="margin:4px 0">成功率有 30%、40%、50%、60%、70% 五階。強化成功時成功率不變；強化失敗時成功率加 10%；用掉 70% 的那一次之後，不論成功或失敗，下一次都回到 30%。三種星曜共用同一條成功率。</p>
+    <h3 style="margin:12px 0 2px;font-size:15px">三曜淬鍊有幾次挑戰機會？</h3>
+    <p style="margin:4px 0">30 次，三種星曜（攻擊、防禦、生命）共用，每次強化消耗 1 次。每種星曜最多強化到 10 次，所以三種加起來最多 30 次成功。</p>
+    <h3 style="margin:12px 0 2px;font-size:15px">30 次挑戰全部用完，成功 10 次的機率有多高？</h3>
+    <p style="margin:4px 0">從 30% 成功率開始、用滿 30 次，成功 10 次以上的機率約 97.6%，平均約需要 20.6 次挑戰才能達到 10 次成功。實際數字會隨你的起點（已成功幾次、目前成功率）改變，可以在上方自行輸入。</p>
+    <h3 style="margin:12px 0 2px;font-size:15px">這個計算機的規則準確嗎？</h3>
+    <p style="margin:4px 0">規則是依玩家提供的兩組遊戲截圖、共 37 次成功率變化整理出來的，全部符合。「在 70% 時強化失敗」只看過遊戲預告（下一次 30%），沒有實際測到。這不是官方資料，實際請以遊戲為準。</p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pct=v=>v>=0.9995?'100%':v<=0&&!v?'0%':(v*100).toFixed(v<0.01&&v>0?2:1)+'%';
+const RATES=[30,40,50,60,70];
+const DEF=()=>({30:[30,40],40:[40,50],50:[50,60],60:[60,70],70:[30,30]});   // 成功後／失敗後的下一個成功率
+let RULE=DEF();
+// ---- 第一組截圖（攻擊星曜）：[已成功, 剩餘次數, 成功率]
+const SETS=[
+ {name:'第一組（攻擊星曜）',shots:[[0,30,30],[1,29,30],[2,28,30],[2,27,40],[3,26,40],[3,25,50],[3,24,60],[3,23,70],[4,22,30],[4,21,40],[4,20,50],[4,19,60],[5,18,60],[6,17,60],[7,16,60],[7,15,70],[8,14,30],[9,13,30],[9,12,40]]},
+ {name:'第二組（攻擊星曜衝到 10/10，再換防禦星曜）',shots:[[0,30,30],[0,29,40],[0,28,50],[1,27,50],[2,26,50],[2,25,60],[3,24,60],[4,23,60],[5,22,60],[6,21,60],[6,20,70],[7,19,30],[8,18,30],[8,17,40],[8,16,50],[9,15,50],[9,14,60],[10,13,60],[10,12,70],[11,11,30]]}
+];
+function renderLog(){
+  let bad=0,n=0;const rows=[];
+  SETS.forEach((S,si)=>{
+    rows.push(`<tr><td colspan="3" style="text-align:left"><b>${S.name}</b></td></tr>`);
+    for(let i=1;i<S.shots.length;i++){
+      const a=S.shots[i-1],b=S.shots[i];
+      // 第二組最後一步（19→20）換按防禦星曜，攻擊星曜數字沒變，所以特別標成成功
+      const succ=(si==1&&i==19)?true:b[0]>a[0];
+      const pred=RULE[a[2]]?RULE[a[2]][succ?0:1]:null;
+      n++;if(pred!==b[2])bad++;
+      rows.push(`<tr><td>${i}→${i+1}</td><td>${a.join('／')} → ${b.join('／')}</td><td>${succ?'成功':'失敗'}，成功率 ${a[2]}% → ${b[2]}% ${pred===b[2]?'✓':'<b style="color:#a8392b">與規則不符</b>'}</td></tr>`);
+    }
+  });
+  $('log').innerHTML=rows.join('');
+  $('logsum').textContent=`共 ${n} 次變化，${n-bad} 次符合規則${bad?`，${bad} 次不符`:'，全部符合'}。`;
+}
+function renderRules(){
+  const opt=(v,sel)=>RATES.map(r=>`<option value="${r}"${r===sel?' selected':''}>${r}%</option>`).join('');
+  $('rules').innerHTML=RATES.map(r=>`<tr><td><b>${r}%</b></td><td><select data-r="${r}" data-k="0">${opt(0,RULE[r][0])}</select></td><td><select data-r="${r}" data-k="1">${opt(0,RULE[r][1])}</select></td></tr>`).join('');
+}
+$('R0').innerHTML=RATES.map(r=>`<option value="${r}">${r}%</option>`).join('');
+// ---- 計算：狀態＝(已成功數, 成功率)，每次挑戰依規則走一步
+function run(s0,r0,need,K,horizon){
+  // A：第一次達到 need 次成功的時間分布（吸收態）
+  const reach=new Array(horizon+1).fill(0);
+  let cur=new Map();cur.set(r0,new Map([[0,1]]));                       // 成功率 -> (額外成功數 -> 機率)
+  let done=0;
+  if(need<=0){reach[0]=1;done=1}
+  else for(let k=1;k<=horizon;k++){
+    const nxt=new Map();
+    for(const [r,m] of cur)for(const [j,p] of m){
+      const ps=r/100;
+      for(const ok of [1,0]){
+        const q=p*(ok?ps:1-ps),nr=RULE[r][ok?0:1],nj=j+ok;
+        if(nj>=need){reach[k]+=q;continue}
+        let mm=nxt.get(nr);if(!mm){mm=new Map();nxt.set(nr,mm)}
+        mm.set(nj,(mm.get(nj)||0)+q);
+      }
+    }
+    cur=nxt;done+=reach[k];
+    if(1-done<1e-9)break;
+  }
+  // B：用完 K 次的成功次數分布（不吸收）
+  let c2=new Map();c2.set(r0,new Array(K+1).fill(0));c2.get(r0)[0]=1;
+  for(let k=1;k<=K;k++){
+    const n2=new Map();
+    for(const [r,arr] of c2){
+      const ps=r/100;
+      for(let j=0;j<=k-1;j++){const p=arr[j];if(!p)continue;
+        for(const ok of [1,0]){
+          const nr=RULE[r][ok?0:1];let a=n2.get(nr);if(!a){a=new Array(K+1).fill(0);n2.set(nr,a)}
+          a[j+ok]+=p*(ok?ps:1-ps);
+        }}
+    }
+    c2=n2;
+  }
+  const dist=new Array(K+1).fill(0);for(const arr of c2.values())arr.forEach((p,j)=>dist[j]+=p);
+  return {reach,dist};
+}
+function int(el,lo,hi,def){const v=parseInt(String(el.value).replace(/[^\d]/g,''),10);return isNaN(v)?def:Math.min(hi,Math.max(lo,v))}
+let TAB='a';
+function calc(){
+  const N=int($('N'),1,30,10),S0=int($('S0'),0,30,0),K=int($('K'),1,30,30),r0=+$('R0').value;
+  const need=N-S0,H=400,{reach,dist}=run(S0,r0,need,K,H);
+  let cum=0;const cumA=[0];for(let k=1;k<=30;k++){cum+=reach[k]||0;cumA[k]=cum}
+  const within=cumA[Math.min(K,30)];
+  // 平均要幾次：用長期（H 次）的時間分布；沒算完的尾巴忽略（機率已 <1e-9）
+  let ex=0,tot=0,med=null,c=0;for(let k=1;k<=H;k++){ex+=k*(reach[k]||0);tot+=reach[k]||0;c+=reach[k]||0;if(med==null&&c>=0.5)med=k}
+  const meanSucc=dist.reduce((a,p,j)=>a+p*j,0)+S0;
+  const warn=[];
+  if(S0>=N)warn.push('已經達到目標了。');
+  if(N>10&&N<=30)warn.push('目標超過 10：單一星曜最多 10 次，這個目標需要把成功分散到不同星曜。');
+  if(S0+K<N)warn.push(`剩餘 ${K} 次挑戰，就算每次都成功也只能到 ${S0+K} 次，達不到目標。`);
+  $('warn').innerHTML=warn.map(w=>`<div class="notice">${w}</div>`).join('');
+  $('sum').innerHTML=`<div class="big"><small>用完 ${K} 次，達標機率</small><b>${S0>=N?'100%':pct(within)}</b></div>`+
+   `<div><small>用完 ${K} 次，平均會成功</small><b>${meanSucc.toFixed(1)} 次</b></div>`+
+   `<div><small>平均要幾次挑戰達標</small><b>${S0>=N?'0':ex.toFixed(1)} 次</b></div>`+
+   `<div><small>有一半機會達標的次數</small><b>${S0>=N?'0':(med==null?'—':med+' 次')}</b></div>`;
+  $('ba').innerHTML=Array.from({length:30},(_,i)=>{const k=i+1,h=reach[k]||0,cu=S0>=N?1:cumA[k];
+    return `<tr class="${k>K?'off':''}"><td class="l">${k}</td><td>${S0>=N?'—':pct(h)}</td><td>${pct(cu)}</td><td class="barc"><span class="bar"><i style="width:${cu*100}%"></i></span></td></tr>`}).join('');
+  // 表二：總成功數 ≥ n（含已成功的 S0）
+  const ge=new Array(32).fill(0);
+  for(let n=1;n<=30;n++){let p=0;for(let j=0;j<=K;j++)if(S0+j>=n)p+=dist[j];ge[n]=p}
+  $('bb').innerHTML=Array.from({length:30},(_,i)=>{const n=i+1,p=ge[n];
+    return `<tr class="${n===N?'hit':''}"><td class="l">${n}</td><td>${pct(p)}</td><td class="barc"><span class="bar"><i style="width:${p*100}%"></i></span></td></tr>`}).join('');
+  renderLog();
+}
+function setTab(t){TAB=t;$('ta').hidden=t!=='a';$('tb').hidden=t!=='b';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+['N','S0','K'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('focus',()=>setTimeout(()=>$(id).select(),0));$(id).addEventListener('click',()=>setTimeout(()=>$(id).select(),0))});
+$('R0').addEventListener('change',calc);
+$('rules').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;RULE[s.dataset.r][+s.dataset.k]=+s.value;calc()});
+$('reset').onclick=()=>{RULE=DEF();renderRules();calc()};
+renderRules();setTab('a');calc();
+</script>
+<script src="edward-nav.js?v=r195"></script>
+</body>
+</html>
