@@ -80,6 +80,35 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:70
 .tabs{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;white-space:nowrap;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;cursor:pointer}
 .tab.on{background:var(--accent);color:var(--accent-ink)}
+.ic{width:1.2em;height:1.2em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c0{--c:#c0392b}.c1{--c:#2f6fb0}.c2{--c:#3f8a4a}
+#liveBox{margin-top:12px}
+.stars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stc{font:inherit;border:2px solid var(--line);border-top:5px solid var(--c);background:var(--field);border-radius:12px;padding:8px 6px;cursor:pointer;color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:2px}
+.stc .ic{color:var(--c);width:1.4em;height:1.4em}
+.stc b{font-size:15px}
+.stc .lvn{font:700 22px/1.1 "Noto Serif TC",serif;font-variant-numeric:tabular-nums}
+.stc .mini{display:block;width:80%;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.stc .mini i{display:block;height:100%;background:var(--c)}
+.stc.on{border-color:var(--accent);border-top-color:var(--c);background:var(--soft)}
+.stc:disabled{opacity:.45;cursor:not-allowed}
+.lvnext{margin-top:10px;text-align:center;font-size:17px}
+.lvnext b{color:var(--accent);font:700 22px "Noto Serif TC",serif}
+.lvnext .sub2{display:block;font-size:13px;color:var(--muted)}
+.liveacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.act{font:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:12px;cursor:pointer;border:2px solid;touch-action:manipulation}
+.act.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.act.no{background:#f6dcd6;color:#a8392b;border-color:#a8392b}
+.act:disabled{opacity:.4;cursor:not-allowed}
+.lvmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lvmeta select{width:auto;padding:4px 8px}
+@media(max-width:700px){
+  .mode button{padding:7px 12px}
+  body.live main{padding-bottom:110px}
+  body.live #backToTopBtn{display:none!important}
+  body.live .liveacts{position:fixed;left:0;right:0;bottom:0;margin:0;padding:22px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(245,236,219,0),var(--bg) 30%);z-index:20}
+  .act{padding:16px 6px;font-size:19px;box-shadow:0 2px 8px rgba(58,47,37,.18)}
+}
 </style>
 </head>
 <body>
@@ -88,14 +117,26 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:70
   <p class="sub">30 次共用挑戰，成功率會一路變動。填目標，看用幾次挑戰能達到、機率多高。</p>
 </header>
 <main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i0" viewBox="0 0 24 24"><path d="M4 20 19 5M15 4h5v5M6.5 13.5l4 4M3.5 20.5l2-2"/></symbol><symbol id="i1" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol><symbol id="i2" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol></svg>
 
   <section class="card" id="top">
-    <div class="mode" role="tablist" aria-label="你現在的狀態"><button type="button" data-mode="fresh" class="on">從頭開始</button><button type="button" data-mode="mid">衝到一半了</button></div>
+    <div class="mode" role="tablist" aria-label="你現在的狀態"><button type="button" data-mode="fresh" class="on">從頭開始</button><button type="button" data-mode="mid">衝到一半了</button><button type="button" data-mode="live">邊玩邊記</button></div>
     <div class="goal"><label for="N">想成功幾次？</label><div class="gpick"><button type="button" data-n="10">10</button><button type="button" data-n="15">15</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button><span class="gnum"><input id="N" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="自己輸入目標成功次數"><span class="muted">次</span></span></div></div>
     <div id="midBox" class="in3" hidden>
       <div><label for="S0">目前已成功幾次</label><input id="S0" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
       <div><label for="R0">目前成功率</label><select id="R0"></select></div>
       <div><label for="K">剩餘挑戰次數</label><input id="K" type="text" inputmode="numeric" autocomplete="off" value="30"></div>
+    </div>
+    <div id="liveBox" hidden>
+      <p class="muted" style="margin:0 0 8px">邊玩邊記：照著遊戲按「強化成功／失敗」，下面的機率會跟著你的進度更新。單色 +10 ＝ 目標 10 次，雙色 +10 ＝ 目標 20 次。進度只存在這個瀏覽器。</p>
+      <div class="stars" id="lvStars"></div>
+      <div class="lvnext" id="lvNext"></div>
+      <div class="liveacts"><button type="button" class="act ok" id="lvOk">✓ 強化成功</button><button type="button" class="act no" id="lvNo">× 強化失敗</button></div>
+      <p class="muted" id="lvRate" style="margin:6px 0 0;text-align:center"></p>
+      <div id="lvAdv"></div>
+      <div class="lvmeta"><button type="button" class="btn" id="lvUndo">↶ 復原上一步</button><button type="button" class="btn" id="lvReset">↻ 全部重置</button><label style="display:inline-flex;gap:6px;align-items:center;margin:0">遊戲顯示的成功率<select id="lvR"></select></label></div>
+      <p class="muted" id="lvInfo" style="margin:8px 0 0"></p>
+      <p class="muted" style="margin:4px 0 0"><button type="button" class="btn" id="lvClear" style="padding:2px 12px;font-size:13px">清除全部紀錄</button></p>
     </div>
     <div id="answer" class="answer"></div>
     <div id="warn"></div>
@@ -244,12 +285,14 @@ function run(s0,r0,need,K,horizon){
 }
 function int(el,lo,hi,def){const v=parseInt(String(el.value).replace(/[^\d]/g,''),10);return isNaN(v)?def:Math.min(hi,Math.max(lo,v))}
 let TAB='b',MODE='fresh';
-function setMode(m){MODE=m;$('midBox').hidden=m!=='mid';document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-  if(m==='fresh'){$('S0').value='0';$('K').value='30';$('R0').value='30'}calc()}
+function setMode(m){MODE=m;$('midBox').hidden=m!=='mid';$('liveBox').hidden=m!=='live';document.body.classList.toggle('live',m==='live');document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  if(m==='fresh'){$('S0').value='0';$('K').value='30';$('R0').value='30'}
+  if(m==='live')liveEnter();
+  calc()}
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll('.gpick button').forEach(b=>b.onclick=()=>{$('N').value=b.dataset.n;calc()});
 function calc(){
-  const N=int($('N'),1,30,10),S0=int($('S0'),0,30,0),K=int($('K'),1,30,30),r0=+$('R0').value;
+  const N=int($('N'),1,30,10),S0=int($('S0'),0,30,0),K=int($('K'),0,30,30),r0=+$('R0').value;
   const need=N-S0,H=400,{reach,dist}=run(S0,r0,need,K,H);
   let cum=0;const cumA=[0];for(let k=1;k<=30;k++){cum+=reach[k]||0;cumA[k]=cum}
   const within=cumA[Math.min(K,30)];
@@ -285,6 +328,7 @@ function calc(){
   document.querySelectorAll('.gpick button').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));
   renderStats(S0,K,dist,N);
   renderLog();
+  if(MODE==='live')liveRender();
 }
 const STARS={
  atk:{name:'攻擊星曜',st:[{命中率:1},{移動速度:1},{攻擊力:1,魔法攻擊力:2},{移動速度:1},{命中率:1},{攻擊力:1,魔法攻擊力:2},{命中率:1},{攻擊力:1,魔法攻擊力:2},{命中率:1},{攻擊力:1,魔法攻擊力:2,物理防禦力:10,魔法防禦力:10}],tot:{攻擊力:4,魔法攻擊力:8,物理防禦力:10,魔法防禦力:10,移動速度:2,命中率:4}},
@@ -356,6 +400,7 @@ function renderStrat(){
   <div class="tw" style="max-height:none;margin-top:8px"><table><thead><tr><th style="text-align:left">打法</th><th>每輪達標</th><th>每輪用幾次</th><th>平均石頭</th><th>平均重置</th><th>重置費（萬楓幣）</th><th>石頭夠用機率</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?'hit':''}"><td style="text-align:left;white-space:normal;text-wrap:balance;min-width:7em">${r.name}</td><td>${fmtP(r.e.Pw)}</td><td>${nfmt(r.e.att)}</td><td>${nfmt(r.stones)}</td><td>${nfmt(r.rs)}</td><td>${nfmt(r.cost/10000)}</td><td>${fmtP(r.ok)}</td></tr>`).join('')}</tbody></table></div>
   <h2 style="margin:14px 0 6px;font-size:16px">照著這樣做</h2><ol style="margin:0;padding-left:20px">${cur.first?'<li>第 1 次強化就失敗 → 直接按「全部重置」。</li>':''}<li>每 5 次檢查一次成功數：${CPK.filter(k=>cur.cp[k]!=null).map(k=>`第 ${k} 次要有 ${cur.cp[k]}`).join('、')}；低於就重置。</li>${cur.relief?`<li>檢查的那一刻，如果「下一次成功率」是 50% 或 60%，門檻少 ${cur.dec}（例如第 5 次只要 ${(cur.cp[5]||0)-cur.dec}）。</li>`:''}<li>成功數到 ${cur.target} 就停手，不用把 30 次用完。</li></ol>
   <p class="muted" style="margin:8px 0 0">${cr.e.Pw>0?`重點：這套打法每一輪很少成功（${fmtP(cr.e.Pw)}），靠的是「壞手氣早早收手」。它省的是石頭，付出的是重置費。`:'這組設定幾乎不可能達標，請調整。'}</p>`;
+  if(MODE==='live')liveRender();
 }
 ['PT','PR','PB','PF'].forEach(id=>{$(id).addEventListener('input',renderStrat);$(id).addEventListener('focus',()=>setTimeout(()=>$(id).select(),0));$(id).addEventListener('click',()=>setTimeout(()=>$(id).select(),0))});
 ['P1','PH'].forEach(id=>$(id).addEventListener('change',renderStrat));CPK.forEach(k=>{$('cp'+k).addEventListener('input',renderStrat);$('cp'+k).addEventListener('focus',()=>setTimeout(()=>$('cp'+k).select(),0))});
@@ -365,6 +410,62 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 $('R0').addEventListener('change',calc);$('ORD').addEventListener('change',calc);
 $('rules').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;RULE[s.dataset.r][+s.dataset.k]=+s.value;calc();renderStrat()});
 $('reset').onclick=()=>{RULE=DEF();renderRules();calc();renderStrat()};
+// ===== 邊玩邊記：每按一次成功／失敗，上面的機率就跟著進度更新 =====
+const SN=['攻擊','防禦','生命'],SKS=['atk','def','hp'],LKEY='sanyao_live_v1';
+const ico=i=>`<svg class="ic" aria-hidden="true"><use href="#i${i}"/></svg>`;
+const freshL=()=>({lv:[0,0,0],K:30,r:30,stones:0,resets:0,pick:null,last:null,H:[]});
+let L=freshL();
+const lsum=()=>L.lv[0]+L.lv[1]+L.lv[2];
+const lsave=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
+function lload(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j&&Array.isArray(j.lv)&&j.lv.length===3&&j.lv.every(v=>v>=0&&v<=10)&&RATES.includes(j.r)&&j.K>=0&&j.K<=30)return j}catch(e){}return null}
+const ordIdx=()=>ORDERS[+$('ORD').value||0].map(k=>SKS.indexOf(k));
+function nextStar(){if(L.pick!=null&&L.lv[L.pick]<10)return L.pick;for(const i of ordIdx())if(L.lv[i]<10)return i;return -1}
+function liveEnter(){
+  const j=lload();
+  if(j&&(j.stones>0||j.resets>0||j.lv.some(v=>v>0)||j.K<30)){L=Object.assign(freshL(),j);L.pick=null}
+  else{const S0=int($('S0'),0,30,0),lv=alloc(S0,ORDERS[+$('ORD').value||0]);
+    L=Object.assign(freshL(),{lv:SKS.map(k=>lv[k]),K:int($('K'),0,30,30),r:+$('R0').value})}
+  $('lvR').innerHTML=RATES.map(r=>`<option value="${r}">${r}%</option>`).join('');
+  liveSync();
+}
+function liveSync(){$('S0').value=lsum();$('K').value=L.K;$('R0').value=L.r}
+const lsnap=()=>JSON.stringify({lv:L.lv,K:L.K,r:L.r,stones:L.stones,resets:L.resets,last:L.last});
+function lpush(){L.H.push(lsnap());if(L.H.length>80)L.H.shift()}
+function lrecord(ok){const i=nextStar();if(i<0||L.K<=0||lsum()>=30)return;lpush();
+  if(ok)L.lv[i]++;L.r=RULE[L.r][ok?0:1];L.K--;L.stones++;L.last={ok};L.pick=null;lsave();liveSync();calc()}
+function lundo(){const s=L.H.pop();if(!s)return;Object.assign(L,JSON.parse(s));L.pick=null;lsave();liveSync();calc()}
+function lreset(){lpush();L.lv=[0,0,0];L.K=30;L.r=30;L.resets++;L.last=null;L.pick=null;lsave();liveSync();calc()}
+function lclear(){if(!confirm('清除所有紀錄（成功數、已用石頭、重置次數）重新開始？'))return;L=freshL();lsave();liveSync();calc()}
+// 坊間攻略的重置建議：用「省石頭攻略」分頁目前的設定判斷
+function liveAdvice(N){
+  const pol=curPol(),S=lsum(),k=30-L.K,nr=L.r;
+  if(S>=N)return {t:'ok',m:`已達成目標（成功 ${S} 次），可以停手了。`};
+  if(L.K<=0)return {t:'bad',m:'這一輪 30 次用完了，沒達標。想再試就按「全部重置」。'};
+  if(k===1&&L.last&&!L.last.ok&&pol.first)return {t:'bad',m:'坊間攻略：第 1 次就失敗 → 直接「全部重置」。'};
+  const cps=CPK.filter(c=>pol.cp[c]!=null);
+  if(cps.includes(k)&&k===30-L.K){
+    const thr=pol.cp[k]-(pol.relief&&(nr===50||nr===60)?pol.dec:0);
+    return S<thr?{t:'bad',m:`坊間攻略：第 ${k} 次檢查點，要有 ${thr} 次成功，你只有 ${S} 次 → 建議「全部重置」。`}:{t:'ok',m:`坊間攻略：第 ${k} 次檢查點，要有 ${thr} 次成功，你有 ${S} 次，繼續。`};
+  }
+  const nx=cps.find(c=>c>k);
+  return nx?{t:'info',m:`坊間攻略：下一個檢查點是第 ${nx} 次，要有 ${pol.cp[nx]} 次成功（下一次成功率 50%／60% 時少 ${pol.dec}）。`}:null;
+}
+function liveRender(){
+  const N=int($('N'),1,30,10),S=lsum(),k=30-L.K,i=nextStar(),done=S>=N,over=L.K<=0;
+  $('lvStars').innerHTML=[0,1,2].map(j=>`<button type="button" class="stc c${j}${j===i?' on':''}" data-i="${j}" ${L.lv[j]>=10?'disabled':''}>${ico(j)}<b>${SN[j]}</b><span class="lvn">+${L.lv[j]}</span><span class="mini"><i style="width:${L.lv[j]*10}%"></i></span></button>`).join('');
+  $('lvNext').innerHTML=done?'<b>已達成目標</b>':over?'<b>這一輪 30 次用完了</b>':i<0?'<b>三顆都 +10</b>':`這次點 <b>${ico(i)}${SN[i]}星曜</b><span class="sub2">先衝哪一顆不影響機率，預設照「能力值」分頁的順序；也可以點上面別顆。</span>`;
+  $('lvOk').disabled=$('lvNo').disabled=done||over||i<0;
+  $('lvUndo').disabled=!L.H.length;
+  const r=L.r;
+  $('lvRate').textContent=over?'':`現在成功率 ${r}%。記成功→下次 ${RULE[r][0]}%；記失敗→下次 ${RULE[r][1]}%。`;
+  $('lvR').value=r;
+  const a=liveAdvice(N);
+  $('lvAdv').innerHTML=a?`<div class="notice"${a.t==='bad'?' style="background:#f6dcd6;color:#a8392b"':a.t==='ok'?' style="background:var(--good-bg);color:var(--good)"':''}>${a.m}</div>`:'';
+  $('lvInfo').textContent=`本輪已強化 ${k} 次・累計用掉石頭 ${L.stones} 顆・重置 ${L.resets} 次。`;
+}
+$('lvStars').addEventListener('click',e=>{const b=e.target.closest('.stc');if(!b||b.disabled)return;L.pick=+b.dataset.i;liveRender()});
+$('lvOk').onclick=()=>lrecord(true);$('lvNo').onclick=()=>lrecord(false);$('lvUndo').onclick=lundo;$('lvReset').onclick=lreset;$('lvClear').onclick=lclear;
+$('lvR').addEventListener('change',()=>{L.r=+$('lvR').value;lsave();liveSync();calc()});
 renderRules();setTab('b');setMode('fresh');renderStrat();renderStrat();
 </script>
 <script src="edward-nav.js?v=r200"></script>
