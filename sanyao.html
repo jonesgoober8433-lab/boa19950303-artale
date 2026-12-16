@@ -35,6 +35,7 @@ input,select{font:inherit;font-size:16px;background:var(--field);border:1px soli
 @media(max-width:700px){.res{grid-template-columns:repeat(2,1fr)}}
 .res div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .res small{color:var(--muted);display:block;font-size:12.5px}.res b{font-size:20px;font-variant-numeric:tabular-nums}
+.rd{color:#c0392b;font-weight:700;font-variant-numeric:tabular-nums}
 .res .big{background:var(--soft);border-color:var(--accent)}.res .big b{color:var(--accent);font-size:23px}
 .muted{color:var(--muted);font-size:13px}
 .notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:10px}
@@ -321,7 +322,7 @@ function calc(){
   const lo2=S0,hi2=Math.min(30,S0+K),pGoal=S0>=N?1:ge[N],mx=Math.max(...xa),mode=xa.indexOf(mx);
   let cc=0;const q=x=>{cc=0;for(let n=0;n<=30;n++){cc+=xa[n];if(cc>=x-1e-12)return n}return 30};
   $('answer').innerHTML=S0>=N?'你已經達到目標了。':
-    (S0>0?`你已成功 ${S0} 次、目前成功率 ${r0}%、剩 ${K} 次挑戰：`:`用 ${K} 次挑戰，`)+`有 <b>${pGoal>=0.9995?'100%':pGoal<=0?'0%':fmtP(pGoal)}</b> 的機率成功 <b>${N} 次以上</b>${S0>0?`（還要再成功 ${need} 次）`:''}。<span class="sub2">平均會成功 ${meanSucc.toFixed(1)} 次。最倒楣（剩下全失敗）<span class="nb">${fmtP(xa[lo2])}</span>，最幸運（全成功）<span class="nb">${fmtP(xa[hi2])}</span>。</span>`;
+    (S0>0?`你已成功 <span class="rd">${S0}</span> 次、目前成功率 <span class="rd">${r0}%</span>、剩 <span class="rd">${K}</span> 次挑戰：`:`用 ${K} 次挑戰，`)+`有 <b>${pGoal>=0.9995?'100%':pGoal<=0?'0%':fmtP(pGoal)}</b> 的機率成功 <b>${N} 次以上</b>${S0>0?`（還要再成功 ${need} 次）`:''}。<span class="sub2">平均會成功 ${meanSucc.toFixed(1)} 次。最倒楣（剩下全失敗）<span class="nb">${fmtP(xa[lo2])}</span>，最幸運（全成功）<span class="nb">${fmtP(xa[hi2])}</span>。</span>`;
   $('hist').innerHTML=Array.from({length:31},(_,n)=>{const h=xa[n]>0?Math.max(2,xa[n]/mx*100):0;return `<i class="${n>=N?'hit':''}${n===N?' me':''}" style="height:${h}%" title="成功 ${n} 次：${fmtP(xa[n])}"></i>`}).join('');
   $('histcap').innerHTML=`<div class="hax">${Array.from({length:31},(_,n)=>`<span>${n%5===0?n:''}</span>`).join('')}</div><div style="margin-top:4px">橫軸＝總共成功幾次，柱子越高越容易發生。<b style="color:var(--accent)">橘色</b>＝達到目標（成功 ≥ ${N} 次）的部分。</div>`;
   $('sum').innerHTML=`<div><small>平均會成功</small><b>${meanSucc.toFixed(1)} 次</b></div><div><small>最可能的結果</small><b>${mode} 次</b></div><div><small>8 成機會落在</small><b>${q(0.1)}～${q(0.9)} 次</b></div><div><small>平均要幾次挑戰達到目標</small><b>${S0>=N?'0':ex.toFixed(1)} 次</b></div>`;
@@ -432,7 +433,7 @@ function liveSync(){$('S0').value=lsum();$('K').value=L.K;$('R0').value=L.r}
 const lsnap=()=>JSON.stringify({lv:L.lv,K:L.K,r:L.r,stones:L.stones,resets:L.resets,last:L.last});
 function lpush(){L.H.push(lsnap());if(L.H.length>80)L.H.shift()}
 function lrecord(ok){const i=nextStar();if(i<0||L.K<=0||lsum()>=30)return;lpush();
-  if(ok)L.lv[i]++;L.r=RULE[L.r][ok?0:1];L.K--;L.stones++;L.last={ok};L.pick=null;lsave();liveSync();calc()}
+  if(ok)L.lv[i]++;L.r=RULE[L.r][ok?0:1];L.K--;L.stones++;L.last={ok};lsave();liveSync();calc()}
 function lundo(){const s=L.H.pop();if(!s)return;Object.assign(L,JSON.parse(s));L.pick=null;lsave();liveSync();calc()}
 function lreset(){lpush();L.lv=[0,0,0];L.K=30;L.r=30;L.resets++;L.last=null;L.pick=null;lsave();liveSync();calc()}
 function lclear(){if(!confirm('清除所有紀錄（成功數、已用石頭、重置次數）重新開始？'))return;L=freshL();lsave();liveSync();calc()}
