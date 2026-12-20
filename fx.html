@@ -253,7 +253,8 @@ function calc(){
   const m=ratio(),per=m.twd>0&&m.meso>0?m.meso/m.twd:0;
   $('rate').textContent=(r?'1 元＝'+fmt(r,2)+' WC 幣':'')+(r&&per?'，':'')+(per?'1 元＝'+W(per)+' 楓幣':'')||'三格都填才能比較。';
   $('lock').checked=st.lock;$('lockLbl').classList.toggle('on',st.lock);$('state').className='state'+(st.lock?' on':'');
-  $('state').textContent=st.lock?'已鎖定：'+fmt(m.twd,1)+' 元＝'+fmt(m.wc,1)+' WC＝'+fmt(m.meso)+' 楓幣。改任何一格，另外兩格自動換算。':'沒鎖定：打在三格的數字就是你的比例。';
+  const LN={twd:[' 元',1],wc:[' WC',1],meso:[' 楓幣',0]},on=RK.filter(k=>m[k]>0),off=RK.filter(k=>!(m[k]>0));
+  $('state').textContent=st.lock?'已鎖定：'+on.map(k=>fmt(m[k],LN[k][1])+LN[k][0]).join('＝')+'。'+(off.length?'改其中一格，另一格自動換算（'+off.map(k=>LN[k][0].trim()).join('、')+' 沒填，不換算）。':'改任何一格，另外兩格自動換算。'):lockWarn?'至少要有兩格填了大於 0 的數字，才能鎖定比例。':'沒鎖定：打在三格的數字就是你的比例。';
   [...$('items').children].forEach((card,i)=>{
     const m=mall(st.items[i]);
     card.querySelector('.unit').textContent=m?'商城一個 '+fmt(m.unit,2)+' 元':'';
@@ -289,12 +290,14 @@ function render(){
 const RK=['twd','wc','meso'],dec={twd:1,wc:1,meso:0};
 RK.forEach(k=>{const e=$(k);
   e.oninput=()=>{st[k]=e.value;const v=num(e.value),b=st.base;
-    if(st.lock&&b&&b[k]>0)RK.filter(o=>o!==k).forEach(o=>{st[o]=e.value.trim()?fmt(v*b[o]/b[k],dec[o]):'';$(o).value=st[o]});
+    if(st.lock&&b&&b[k]>0)RK.filter(o=>o!==k&&b[o]>0).forEach(o=>{st[o]=e.value.trim()?fmt(v*b[o]/b[k],dec[o]):'';$(o).value=st[o]});
     calc();save()};
   // 打字時不改寫文字，離開欄位才補千分位逗號
   e.onblur=()=>{const v=num(e.value);if(e.value.trim()&&v){e.value=st[k]=fmt(v,dec[k]);save()}}});
 $('lock').onchange=()=>{const r={twd:num(st.twd),wc:num(st.wc),meso:num(st.meso)};
-  st.lock=$('lock').checked&&RK.every(k=>r[k]>0);st.base=st.lock?r:null;calc();save()};
+  const ok=RK.filter(k=>r[k]>0).length>=2;lockWarn=$('lock').checked&&!ok;
+  st.lock=$('lock').checked&&ok;st.base=st.lock?r:null;calc();save()};
+var lockWarn=false;
 function fill(){RK.forEach(k=>$(k).value=st[k]);document.querySelectorAll('[data-k]').forEach(e=>bind(e,st,e.dataset.k));render()}
 $('pick').onchange=()=>{st.pick=Number($('pick').value);calc();save()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;calc();save()});
