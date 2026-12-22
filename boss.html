@@ -5,11 +5,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿泰爾工具箱">
 <meta property="og:title" content="突襲王攻略：困難炎魔｜阿泰爾工具箱">
-<meta property="og:description" content="Artale 困難殘暴炎魔 12 人突襲：魅惑是哪隻手、拍手與火狗怎麼躲，每個時間都能點開看直播片段。">
+<meta property="og:description" content="Artale 困難殘暴炎魔 12 人突襲：打火狗、燒怨念邪念、抓 10 秒僵直輸出，每個時間都能點開看直播片段。">
 <meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/boss.html">
 <meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Artale 困難殘暴炎魔 12 人突襲：魅惑是哪隻手、拍手與火狗怎麼躲，每個時間都能點開看直播片段。">
+<meta name="description" content="Artale 困難殘暴炎魔 12 人突襲：打火狗、燒怨念邪念、抓 10 秒僵直輸出，每個時間都能點開看直播片段。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>突襲王攻略：困難炎魔｜阿泰爾工具箱</title>
 <link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
@@ -35,21 +35,111 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 .y{color:var(--good);font-weight:700}.q{color:var(--warn);font-weight:700}.n{color:var(--bad);font-weight:700}
 @media(max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:minmax(0,1fr);gap:20px}.g img{height:170px;object-fit:cover}.card{padding:14px}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}a.t{padding:5px 12px}}
+.lead{font-size:18px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.jump a{padding:5px 14px;border-radius:999px;background:var(--soft);color:var(--fg);font-size:15px;text-decoration:none}.jump a:hover,.jump a:focus-visible{background:var(--accent);color:var(--accent-ink)}
+section{scroll-margin-top:12px}.nb{white-space:nowrap}.swipe{display:none}
+.key{background:#3a2f25;color:#fff6e4;border-color:#3a2f25}.key h2{font-size:24px;color:#ffd98a!important}.key .m{color:#d9c7a6}.key a.t{background:transparent;color:#ffd98a;border-color:#ffd98a}.key a.t:hover,.key a.t:focus-visible{background:#ffd98a;color:#3a2f25}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.flow li{margin:0;padding:14px;border-radius:12px;background:#51412f}.flow li:last-child{background:#a8392b}
+.flow b{display:block;font-size:20px;line-height:1.4;margin-bottom:4px}.flow i{display:block;font-style:normal;font-size:14px;color:#ffd98a}.flow li:last-child i{color:#ffe9c2}.flow p{margin:0 0 6px}
+.map{overflow-x:auto}.map svg{min-width:760px}
+.risk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.risk>div{grid-column:span 2}.risk>div:nth-child(n+4){grid-column:span 3}.risk>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fffdf7}.risk h3{font-size:19px;color:var(--bad)}.risk img{height:170px;object-fit:cover;margin-bottom:10px}.risk p{margin:0 0 8px}
+.do{padding:8px 12px;border-radius:8px;background:var(--soft);font-weight:700}
+.num{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;color:var(--accent);white-space:nowrap}
+summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}details[open] summary{margin-bottom:10px}
+@media(max-width:900px){.risk>div,.risk>div:nth-child(n+4){grid-column:span 6}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){section{scroll-margin-top:64px}.swipe{display:block}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:12px 14px}.key h2{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>突襲王攻略</h1>
-  <p class="sub">困難殘暴炎魔（12 人）。內容只取自菇喜、Yuri、瓜肉的拓荒直播，更新到 12/22 14:57，三隊都還沒打倒炎魔。</p>
+  <h1>突襲王攻略：困難殘暴炎魔</h1>
+  <p class="lead">12 人、限時 30 分鐘、全隊 5 次死亡次數。</p>
+  <p class="sub">內容只取自菇喜、Yuri、瓜肉的拓荒直播，更新到 12/22 14:57，三隊都還沒打倒炎魔。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
+  <nav class="jump" aria-label="本頁目錄"><a href="#flow">通關流程</a><a href="#map">站位</a><a href="#risk">會滅團的事</a><a href="#time">計時</a><a href="#team">分工</a><a href="#hand">2 手顏色</a><a href="#skill">其他技能</a></nav>
 </header>
 <main>
+<section class="card key" id="flow">
+  <h2><span class="nb">通關主軸：</span><span class="nb">湊滿兩邊，</span><span class="nb">抓 10 秒僵直</span></h2>
+  <p>平常打手傷害低，牠還會補血。真正的輸出時間，是怨念和邪念都燒滿後的僵直。整場就是重複這 4 步：</p>
+  <ol class="flow">
+    <li><i>第 1 步</i><b>打掉火狗</b><p>貼著打約 1 分鐘會死，左側結界跟著消失。</p><a class="t" data-t="J29:06"></a><a class="t" data-t="J25:51"></a></li>
+    <li><i>第 2 步</i><b>兩邊各收 20 個</b><p>左祭壇收怨念，右祭壇收邪念。</p><a class="t" data-t="J29:01"></a></li>
+    <li><i>第 3 步</i><b>先燒一邊，等全隊</b><p>帶到同側的火山燒。最後一邊等大家站好再燒。</p><a class="t" data-t="I28:13"></a></li>
+    <li><i>第 4 步</i><b>僵直 10 秒，全力打</b><p>手變成獸頭就是開始，大招和增益都留到這時。</p><a class="t" data-t="I28:03"></a><a class="t" data-t="J25:42"></a><a class="t" data-t="K26:00"></a></li>
+  </ol>
+  <p><strong>火狗死後 2 分鐘會跳出提示，再 10 秒復活。</strong>看到提示就離開左側，回到第 1 步。</p>
+  <p class="m">還沒有隊伍通關，這是目前三隊直播裡最有效的打法。</p>
+</section>
+
 <section class="card two">
+  <img src="boss-img/stun.jpg" alt="炎魔僵直時，手變成張嘴的獸頭">
   <div>
-    <h2>魅惑是 2 手，亮紫圈</h2>
-    <p>2 手在畫面左側，由下往上數第 2 隻。紫圈亮起約 1 秒後中招：不能控制方向、不能喝水，角色會自動往左走，直接走進火狗。</p>
-    <p>兩隊直播共拍到 7 次，7 次都是這隻手。</p>
-    <p class="m">時間是副本的剩餘時間。點一下會打開 YouTube，從該時間前 3 秒開始播。</p>
+    <h2>僵直長這樣</h2>
+    <p>遊戲會顯示「殘暴炎魔失去力量，暫時陷入僵直狀態」。瓜肉第一次僵直時，同一處的傷害從每下約 3 千～9 千，變成約 1 萬～2.5 萬。</p>
+    <p>逐秒看過一次：前 10 秒沒看到牠放新技能，第 11 秒手就恢復。</p>
+    <p><strong>同一場可以再來一次，但不保證成功。</strong>瓜肉在 18:27 第二次僵直 <a class="t" data-t="K18:27"></a>；23:15 也湊滿兩邊，卻沒有發生 <a class="t" data-t="K23:15"></a>，原因還不確定。</p>
+    <p class="m">瓜肉的筆記寫增傷 1.5 倍，確切倍率還沒核對。</p>
   </div>
+</section>
+
+<section class="card" id="map">
+  <h2>站位：綠色區站著打</h2>
+  <p class="m swipe">圖可以左右滑動</p>
+  <div class="map"><svg viewBox="0 0 1000 330" role="img" aria-label="場地圖，由左到右：左祭壇與左火山、火狗、左石頭、炎魔、NPC 阿們、右石頭、岩漿缺口、右火山與右祭壇">
+<rect width="1000" height="330" rx="12" fill="#f4e8cf"/>
+<rect x="0" y="0" width="205" height="250" fill="#e9b9a6"/><rect x="258" y="196" width="92" height="54" fill="#b9d7a2"/><rect x="350" y="196" width="318" height="54" fill="#efc7bb"/><rect x="668" y="196" width="100" height="54" fill="#b9d7a2"/>
+<path d="M0 250h835v24H0zM895 250h105v24H895z" fill="#5a4630"/><path d="M835 262h60v68h-60z" fill="#d9541e"/>
+<path d="M28 92h84v12H28zM888 92h84v12h-84z" fill="#5a4630"/><path d="M46 92l6-34h36l6 34zM906 92l6-34h36l6 34z" fill="#8a5a00"/>
+<path d="M50 250l28-52h26l28 52zM905 250l24-52h22l24 52z" fill="#7a3a22"/><circle cx="91" cy="190" r="12" fill="#f07a1e"/><circle cx="940" cy="190" r="12" fill="#f07a1e"/>
+<ellipse cx="225" cy="222" rx="34" ry="28" fill="#6b3b2a"/><circle cx="238" cy="214" r="4" fill="#ffd98a"/>
+<path d="M340 250l8-44 22-22 18 66zM765 250l18-66 22 22 8 44z" fill="#c9a673"/>
+<path d="M455 250l12-110h66l12 110z" fill="#b8a27f" stroke="#5a4630" stroke-width="4"/><path d="M460 140a40 40 0 0 1 80 0z" fill="#f0b429"/><g stroke="#a08a6a" stroke-width="16" stroke-linecap="round"><path d="M465 175l-48-18M462 210l-52 4M535 175l48-18M538 210l52 4"/></g>
+<circle cx="655" cy="215" r="11" fill="#2c5f9e"/><path d="M643 250l6-26h12l6 26z" fill="#2c5f9e"/>
+<g font-size="20" font-weight="700" text-anchor="middle" fill="#3a2f25"><text x="70" y="45">左祭壇</text><text x="930" y="45">右祭壇</text><text x="82" y="134">收怨念</text><text x="930" y="134">收邪念</text><text x="225" y="182">火狗</text><text x="365" y="174">石頭</text><text x="500" y="88">炎魔</text><text x="642" y="190">阿們</text><text x="790" y="174">石頭</text></g>
+<g font-size="19" font-weight="700" text-anchor="middle"><text x="102" y="302" fill="#a8392b">火狗活著：禁入</text><text x="304" y="302" fill="#4d7a36">近戰站這</text><text x="509" y="302" fill="#a8392b">這段會中魅惑</text><text x="718" y="302" fill="#4d7a36">遠程站這</text><text x="865" y="314" fill="#fffaf0">岩漿</text><text x="948" y="302" fill="#3a2f25">右火山</text></g></svg></div>
+  <p style="margin-top:12px"><strong>近戰：</strong>站在火狗和左邊石頭之間，貼著火狗。瓜肉站了 5 分多鐘沒中魅惑 <a class="t" data-t="H24:08"></a><a class="t" data-t="H18:28"></a></p>
+  <p><strong>遠程：</strong>站在 NPC 阿們的右邊。瓜肉站了約 90 秒沒中 <a class="t" data-t="H27:31"></a>，站到阿們身上就中了 <a class="t" data-t="H28:02"></a></p>
+  <p><strong>左邊石頭是界線：</strong>貼著石頭 1 分多鐘沒中 <a class="t" data-t="H16:34"></a>，往右多走一小步就中 <a class="t" data-t="H15:07"></a><a class="t" data-t="H13:16"></a></p>
+  <p class="m">綠色區只能躲魅惑，封印、中毒、落雷、火柱還是會打到。圖是示意，不是實際比例。</p>
+</section>
+
+<section class="card" id="risk">
+  <h2>會滅團的 5 件事</h2>
+  <p>全隊共用 5 次死亡次數，用完就會被送出場 <a class="t" data-t="G21:44"></a></p>
+  <div class="risk">
+    <div><img src="boss-img/dog.jpg" alt="玩家在火狗旁被打 99,999"><h3>火狗結界，一下 99,999</h3><p>貼著打，牠只會把人往上震。離遠了，地上出現粉紅線，會把人敲進結界。</p><p class="do">貼著打，不退開，不踩進結界</p><p>貼著打好幾分鐘沒死：<a class="t" data-t="D25:37"></a><a class="t" data-t="D22:57"></a><a class="t" data-t="H24:08"></a></p></div>
+    <div><img src="boss-img/clap.jpg" alt="炎魔合掌，粉紅光束往兩側橫掃"><h3>拍手，每 60 秒一次</h3><p>約 2 秒前，王兩側出現橘紅色警示線，接著合掌橫掃。</p><p class="do">記下第一次的秒數，之後每分鐘提前 3 秒喊</p><p><a class="t" data-t="C28:54"></a><a class="t" data-t="C27:54"></a><a class="t" data-t="H28:14"></a><a class="t" data-t="H27:14"></a><a class="t" data-t="H26:14"></a></p></div>
+    <div><img src="boss-img/seduce.jpg" alt="2 手亮紫圈"><h3>魅惑，自動走進火狗</h3><p>2 手亮紫圈約 1 秒後中招，不能控制方向、不能喝水，約 4～11 秒後被火狗打死。煙霧彈擋不住 <a class="t" data-t="K25:22"></a></p><p class="do">2 手放完第 3 次，就站到綠色區</p><p><a class="t" data-t="G28:06"></a><a class="t" data-t="G23:20"></a><a class="t" data-t="G21:44"></a><a class="t" data-t="H27:51"></a><a class="t" data-t="H24:20"></a></p></div>
+    <div><h3>火狗突然復活</h3><p>死後 2 分鐘，遊戲顯示「地獄獵犬將在10秒後再次甦醒」。瓜肉 14:21 那場剛好同時中魅惑，隊友走進復活的火狗，那場就結束了。</p><p class="do">看到提示，立刻離開左側</p><p><a class="t" data-t="J27:05"></a><a class="t" data-t="J23:50"></a></p></div>
+    <div><h3>祭壇太久沒清</h3><p>祭壇數字會自己增加，越高被打越痛。瓜肉 4 分鐘沒清，被一下打掉 18,036 <a class="t" data-t="H13:18"></a></p><p>打手也會一直 MISS。燒掉 26 個邪念後 2 秒，傷害就恢復到每下約 2 萬 <a class="t" data-t="K23:17"></a></p><p class="do">右側祭壇固定派人清</p></div>
+  </div>
+</section>
+
+<section class="card" id="time">
+  <h2>要計時的 5 件事</h2>
+  <table><thead><tr><th>事件</th><th>間隔</th><th>怎麼喊</th></tr></thead><tbody>
+  <tr><td>拍手</td><td class="num">60 秒</td><td>提前 3 秒喊「拍手」</td></tr>
+  <tr><td>2 手放技能</td><td class="num">約 10 秒</td><td>邊放邊數，數到 3 就喊「站位」，第 4 次是魅惑</td></tr>
+  <tr><td>火狗復活</td><td class="num">2 分 10 秒</td><td>從火狗死掉開始算，2 分鐘時喊「離開左邊」</td></tr>
+  <tr><td>幫手補血</td><td class="num">約 20 秒</td><td>看到粉紅色法陣就喊</td></tr>
+  <tr><td>僵直</td><td class="num">10 秒</td><td>手變獸頭時喊「打」</td></tr>
+  </tbody></table>
+</section>
+
+<section class="card" id="team">
+  <h2>12 人怎麼分工</h2>
+  <table><thead><tr><th>位置</th><th>做什麼</th></tr></thead><tbody>
+  <tr><td>左側組</td><td>近戰貼著打火狗，打死後上左祭壇收怨念</td></tr>
+  <tr><td>右側組</td><td>固定清右祭壇的邪念。守祭壇的魔精靈會輪流免疫物理和魔法，物理、魔法各派一人。途中有岩漿缺口，瓜肉的整理表寫掉下去會扣約 15,000</td></tr>
+  <tr><td>輸出組</td><td>站在阿們右邊打手，僵直時全力輸出</td></tr>
+  <tr><td>主教</td><td>2 手亮深青圈後先停補，等不死狀態結束</td></tr>
+  <tr><td>報時</td><td>一人專門喊上面 5 個時間</td></tr>
+  </tbody></table>
+  <p class="m" style="margin-top:10px">這是依直播整理的建議，還沒有通關隊伍驗證。人數請依隊伍火力調整。</p>
+</section>
+
+<section class="card" id="hand">
+  <div class="two">
+    <div><h2>看懂 2 手的顏色</h2><p>2 手在畫面左側，由下往上數第 2 隻。圈的顏色決定全隊會中什麼。</p><p><strong>每放 3 次，第 4 次就是魅惑。</strong>完整看到的兩輪都符合：菇喜 <a class="t" data-t="C29:49"></a>　瓜肉 <a class="t" data-t="H25:04"></a><a class="t" data-t="H24:53"></a><a class="t" data-t="H24:40"></a><a class="t" data-t="H24:30"></a></p><p class="m">前三種的順序不固定。最上面的 4 手和 8 手也會亮洋紅圈，別認錯 <a class="t" data-t="C29:37"></a><a class="t" data-t="C28:55"></a><a class="t" data-t="C27:59"></a></p></div>
   <svg viewBox="0 0 520 350" role="img" aria-label="炎魔手部編號圖：左側由下往上是 1 到 4 手，右側由下往上是 5 到 8 手，魅惑是 2 手">
     <g id="arms" fill="#a08a6a" stroke="#5a4630" stroke-width="4"></g>
     <path d="M190 100a70 70 0 0 1 140 0z" fill="#f0b429" stroke="#8a5a00" stroke-width="4"/>
@@ -58,52 +148,18 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
     <path d="M212 185h96l-8 18-10-12-10 14-10-14-10 14-10-14-10 14-10-14-10 12z" fill="#fff1d6"/><rect x="232" y="230" width="56" height="80" rx="6" fill="#5d6b4c" stroke="#d8cfb4" stroke-width="6"/>
     <g id="lab" font-size="20" font-weight="700" text-anchor="middle" fill="#fffaf0"></g>
   </svg>
-</section>
-
-<section class="card two">
-  <img src="boss-img/safe.jpg" alt="玩家站在 NPC 阿們右邊、石頭左邊">
-  <div>
-    <h2>躲魅惑：兩個安全位置</h2>
-    <p><strong>右邊：</strong>站到藍帽 NPC 阿們的右邊。瓜肉站了約 90 秒，2 手的四種狀態一次都沒中 <a class="t" data-t="H27:31"></a>，站在阿們身上那次就中了 <a class="t" data-t="H28:02"></a></p>
-    <p><strong>左邊：</strong>貼著火狗打。瓜肉站了 5 分多鐘，同樣一次都沒中 <a class="t" data-t="H24:08"></a><a class="t" data-t="H18:28"></a>。左邊石頭是界線：貼著石頭站了 1 分多鐘沒中 <a class="t" data-t="H16:34"></a>，往右多走一小步就中了 <a class="t" data-t="H15:07"></a><a class="t" data-t="H13:16"></a></p>
-    <p>菇喜站在右邊石頭的右側，也沒有中。</p>
-    <p><strong>煙霧彈擋不住魅惑。</strong>瓜肉站在煙霧裡照樣中，約 4 秒後被火狗打 80,000 <a class="t" data-t="K25:22"></a></p>
-    <p class="m">封印、中毒、落雷、火柱在這兩處還是會打到。</p>
   </div>
-</section>
-
-<section class="card two">
-  <img src="boss-img/stun.jpg" alt="炎魔僵直時，手變成張嘴的獸頭">
-  <div>
-    <h2>輸出時機：兩邊都燒滿 20，炎魔會僵直</h2>
-    <p>左邊火山燒怨念、右邊火山燒邪念，兩種都到 20/20，遊戲會顯示「殘暴炎魔失去力量，暫時陷入僵直狀態」，手也會變成張嘴的獸頭。</p>
-    <p>瓜肉三場都成功 <a class="t" data-t="I28:03"></a><a class="t" data-t="J25:42"></a><a class="t" data-t="K26:00"></a>。第一次僵直時，同一處的傷害從每下約 3 千～9 千，變成約 1 萬～2.5 萬。</p>
-    <p><strong>時間很短，約 10 秒。</strong>這段期間沒看到牠放新技能，第 11 秒手就恢復。兩邊先各收集 20 個以上再燒最後一邊，全隊站好位置等訊息出現。</p>
-    <p><strong>同一場可以再僵直一次，但不是每次都成功。</strong>瓜肉 14:43 那場在 18:27 又成功 <a class="t" data-t="K18:27"></a>；中間 23:15 也顯示兩邊 20/20，卻沒有僵直 <a class="t" data-t="K23:15"></a>。原因還不確定。</p>
-    <p class="m">瓜肉的筆記寫增傷 1.5 倍，確切倍率還沒核對。</p>
-  </div>
-</section>
-
-<section class="card">
-  <h2>2 手的顏色，決定你會中什麼</h2>
+  <div style="margin-top:20px">
   <div class="g">
     <div><img src="boss-img/seduce.jpg" alt="2 手亮紫圈"><h3><i class="dot" style="background:#a24fe0"></i>紫圈：魅惑</h3><p>自動往左走，不能喝水</p><p class="m">菇喜 <a class="t" data-t="C29:23"></a><a class="t" data-t="C28:40"></a><a class="t" data-t="C27:51"></a></p><p class="m">瓜肉 <a class="t" data-t="G28:56"></a><a class="t" data-t="G28:14"></a><a class="t" data-t="G23:29"></a><a class="t" data-t="G21:51"></a></p></div>
     <div><img src="boss-img/weak.jpg" alt="2 手亮黃圈"><h3><i class="dot" style="background:#e3b62c"></i>黃圈：虛弱</h3><p>短時間不能跳</p><p class="m">菇喜 <a class="t" data-t="C29:41"></a></p><p class="m">瓜肉 <a class="t" data-t="G27:42"></a></p></div>
     <div><img src="boss-img/dark.jpg" alt="2 手亮綠圈"><h3><i class="dot" style="background:#2fae55"></i>綠圈：黑暗</h3><p>命中率下降</p><p class="m">菇喜 <a class="t" data-t="C29:49"></a><a class="t" data-t="C28:48"></a><a class="t" data-t="C28:01"></a></p></div>
     <div><img src="boss-img/undead.jpg" alt="2 手亮深青圈"><h3><i class="dot" style="background:#138f8a"></i>深青圈：不死</h3><p>被補血會受傷，主教先停補</p><p class="m">菇喜 <a class="t" data-t="C29:33"></a></p><p class="m">瓜肉 <a class="t" data-t="G28:40"></a></p></div>
   </div>
-  <p><strong>每放 3 次，第 4 次就是魅惑。</strong>完整看到的兩輪都符合：菇喜 <a class="t" data-t="C29:49"></a>　瓜肉第二場 <a class="t" data-t="H25:04"></a><a class="t" data-t="H24:53"></a><a class="t" data-t="H24:40"></a><a class="t" data-t="H24:30"></a></p>
-  <p><strong>最上面的 4 手和 8 手也會亮洋紅圈，別認錯。</strong>這三次亮起後，菇喜和 Yuri 都沒有中魅惑：菇喜 <a class="t" data-t="C29:37"></a><a class="t" data-t="C28:55"></a><a class="t" data-t="C27:59"></a></p>
-  <p class="m">前三種的順序不固定，大約每 10 秒放一次。</p>
+  </div>
 </section>
 
-<section class="card">
-  <h2>會直接死人的</h2>
-  <div class="two"><img src="boss-img/dog.jpg" alt="玩家在火狗旁死亡，旁邊掉出邪念球"><div><h3>魅惑接火狗</h3><p>火狗在左側，一擊看過 80,000 和 99,999。瓜肉兩場共 5 次中魅惑後往左走，約 7～11 秒就被打死。</p><p>第一場 <a class="t" data-t="G28:06"></a><a class="t" data-t="G23:20"></a><a class="t" data-t="G21:44"></a>　第二場 <a class="t" data-t="H27:51"></a><a class="t" data-t="H24:20"></a></p><p><strong>想打火狗就要貼著打。</strong>牠有兩招：貼著時只把人往上震；離遠了，地上會出現粉紅線，把人敲進結界。踩進結界被打就是 99,999。兩隊都貼著打了好幾分鐘沒死：菇喜第二場 <a class="t" data-t="D25:37"></a><a class="t" data-t="D22:57"></a>　瓜肉第二場 <a class="t" data-t="H24:08"></a></p><p><strong>火狗打得死，死了結界就消失。</strong>瓜肉 14:21 那場打掉兩次，各花約 1 分鐘 <a class="t" data-t="J29:06"></a><a class="t" data-t="J25:51"></a>。左側祭壇這時才能安心上去。</p><p><strong>約 2 分鐘後會復活。</strong>遊戲會提前 10 秒顯示「地獄獵犬將在10秒後再次甦醒」，兩次都準 <a class="t" data-t="J27:05"></a><a class="t" data-t="J23:50"></a>。第二次剛好遇上魅惑，隊友走進復活的火狗，那場就結束了。</p><p><strong>應對：</strong>不打火狗的人，魅惑前先走到阿們右邊。火狗死後記下時間，1 分 50 秒後離開左側。</p></div></div>
-  <div class="two"><img src="boss-img/clap.jpg" alt="炎魔合掌，粉紅光束往兩側橫掃"><div><h3>拍手</h3><p>約 2 秒前，王兩側會出現橘紅色警示線，菇喜隊說兩隻手也會先變紅，接著合掌橫掃。每次剛好隔 60 秒，瓜肉第二場連續三次都準。</p><p>菇喜 <a class="t" data-t="C28:54"></a><a class="t" data-t="C27:54"></a>　瓜肉第二場 <a class="t" data-t="H28:14"></a><a class="t" data-t="H27:14"></a><a class="t" data-t="H26:14"></a></p><p><strong>應對：</strong>記下第一次拍手的秒數，之後每分鐘提前 3 秒看警示線。</p></div></div>
-</section>
-
-<section class="card">
+<section class="card" id="skill">
   <h2>其他技能</h2>
   <table><thead><tr><th>技能</th><th>看到什麼</th><th>怎麼辦</th><th>看片段</th></tr></thead><tbody>
   <tr><td>中毒</td><td>每跳 1,000，會傳染隊友。發作時附近常有橘褐色霧氣</td><td>中毒的人離開人群</td><td>菇喜 <a class="t" data-t="C29:37"></a></td></tr>
@@ -117,28 +173,24 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
   </tbody></table>
 </section>
 
-<section class="card">
-  <h2>邪念與怨念</h2>
+<section class="card" id="altar">
+  <h2>祭壇與收集細節</h2>
   <ul>
-    <li>身上的數量顯示在畫面左側。帶到火山會自動焚燒：左邊燒怨念、右邊燒邪念，各要 20 個。</li>
-    <li>祭壇上的數字會自己往上加，清空後約 6 秒加 1，之後變慢。菇喜隊說數字越高，你被打越痛、打王傷害也越低。瓜肉 4 分鐘沒清，被一下打掉 18,036 <a class="t" data-t="H13:18"></a>，所以要有人固定去清。</li>
-    <li><strong>打手一直 MISS，先去燒邪念。</strong>瓜肉隊原本全部 MISS，燒掉 26 個邪念後 2 秒，傷害就恢復到每下約 2 萬 <a class="t" data-t="K23:17"></a></li>
-    <li>瓜肉一次拿 25 個，燒滿 20/20 <a class="t" data-t="H25:26"></a>；8 分鐘後又燒了 38 個 <a class="t" data-t="H17:21"></a>，可以重複清。</li>
-    <li>只燒滿一邊沒有僵直，要兩邊都 20/20。</li>
-    <li>祭壇旁的魔精靈會輪流免疫物理和魔法，瓜肉隊建議物理、魔法各派一人。</li>
-    <li>死掉會把身上的掉在原地，可以撿回來 <a class="t" data-t="G26:04"></a> 帶很多時先去燒，別靠近火狗。</li>
-    <li>怨念在左側祭壇，位在火狗後面，先打掉火狗再上去收集 <a class="t" data-t="J29:01"></a></li>
-    <li>右上角 DEATH count 用完會被送出場 <a class="t" data-t="G21:44"></a></li>
+    <li>身上的數量顯示在畫面左側，帶到火山會自動焚燒，各要 20 個。</li>
+    <li>可以一次拿超過 20 個。瓜肉一次燒過 25 個 <a class="t" data-t="H25:26"></a>，8 分鐘後又燒了 38 個 <a class="t" data-t="H17:21"></a></li>
+    <li>祭壇數字清空後約 6 秒加 1，之後變慢。</li>
+    <li>只燒滿一邊不會僵直。</li>
+    <li>死掉會把身上的掉在原地，可以撿回來 <a class="t" data-t="G26:04"></a>。帶很多時先去燒，別靠近火狗。</li>
   </ul>
 </section>
 
 <section class="card">
-  <h2>目前建議打法</h2>
-  <ol><li>開場先派人貼著火狗打，打死後記下時間，2 分鐘後會復活。</li><li>火狗死後，一組去左側祭壇收怨念，另一組去右側收邪念。</li><li>兩邊都滿 20 個再燒，全隊抓住約 10 秒的僵直輸出。</li><li>一人專門數 2 手放了幾次。第 3 次放完，其他人走到阿們右邊。</li><li>深青圈出現後，主教先停補，等不死狀態結束。</li><li>一人記下第一次拍手的秒數，之後每分鐘提前喊。</li></ol>
+  <h2>還沒確定的事</h2>
+  <ul><li>補血和封印各是幾手</li><li>把手打掉後，那隻手的技能會不會停</li><li>拍手能不能跳起來躲</li><li>為什麼有一次湊滿兩邊卻沒僵直</li><li>打倒第一階段之後會怎樣</li></ul>
 </section>
 
-<section class="card">
-  <h2>流傳說法查證</h2>
+<section class="card"><details>
+  <summary>流傳說法查證（點開看）</summary>
   <table><thead><tr><th>說法</th><th>結果</th><th>直播看到的</th></tr></thead><tbody>
   <tr><td>2 手第 4 次會放魅惑</td><td class="y">符合</td><td>完整看到的兩輪都是第 4 次</td></tr>
   <tr><td>有活屍</td><td class="y">符合</td><td>遊戲訊息叫「不死狀態」</td></tr>
@@ -152,7 +204,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
   <tr><td>冰柱傷害 1,300</td><td class="n">還沒看到</td><td>目前只看到 734</td></tr>
   <tr><td>拍手可跳躲、煙霧彈擋不住</td><td class="n">還沒看到</td><td>沒有拍到有人這樣試</td></tr>
   </tbody></table>
-</section>
+</details></section>
 <p class="m">直播來源：<a href="https://www.youtube.com/watch?v=c_HU8MADZyU" target="_blank" rel="noopener noreferrer">菇喜 GoodC</a>、<a href="https://www.youtube.com/watch?v=GOAEFKiBQ3M" target="_blank" rel="noopener noreferrer">Yuri</a>、<a href="https://www.youtube.com/watch?v=EFx1Hb6ZHBk" target="_blank" rel="noopener noreferrer">瓜肉 GuaLow</a>。畫面版權屬於原直播主與遊戲公司。</p>
 </main>
 <script>
