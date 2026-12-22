@@ -43,18 +43,19 @@ section{scroll-margin-top:12px}.nb{white-space:nowrap}.swipe{display:none}
 .map{overflow-x:auto}.map svg{min-width:760px}
 .risk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.risk>div{grid-column:span 2}.risk>div:nth-child(n+4){grid-column:span 3}.risk>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fffdf7}.risk h3{font-size:19px;color:var(--bad)}.risk img{height:170px;object-fit:cover;margin-bottom:10px}.risk p{margin:0 0 8px}
 .do{padding:8px 12px;border-radius:8px;background:var(--soft);font-weight:700}
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.lineup>div{padding:12px 14px;border-radius:12px;background:var(--soft)}.lineup h3{color:var(--accent)}.lineup p{margin:0;font-weight:700}
 .num{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;color:var(--accent);white-space:nowrap}
 summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}details[open] summary{margin-bottom:10px}
 @media(max-width:900px){.risk>div,.risk>div:nth-child(n+4){grid-column:span 6}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){section{scroll-margin-top:64px}.swipe{display:block}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:12px 14px}.key h2{font-size:22px}}
+@media(max-width:700px){section{scroll-margin-top:64px}.swipe{display:block}.flow,.lineup{grid-template-columns:minmax(0,1fr)}.flow li{padding:12px 14px}.key h2{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
   <h1>突襲王攻略：困難殘暴炎魔</h1>
-  <p class="lead">Lv.175 以上、12 人、限時 30 分鐘、全隊 5 次死亡次數。</p>
-  <p class="sub">內容只取自菇喜、Yuri、瓜肉的拓荒直播，更新到 12/22 15:05，三隊都還沒打倒炎魔。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
-  <nav class="jump" aria-label="本頁目錄"><a href="#flow">通關流程</a><a href="#enter">入場條件</a><a href="#map">站位</a><a href="#risk">會滅團的事</a><a href="#time">計時</a><a href="#team">分工</a><a href="#hand">2 手顏色</a><a href="#skill">其他技能</a></nav>
+  <p class="lead">Lv.175 以上、12 人、限時 30 分鐘、全隊共用死亡次數。</p>
+  <p class="sub">除了「玩家站位參考」，內容都取自菇喜、Yuri、瓜肉的拓荒直播，更新到 12/22 15:05，三隊都還沒打倒炎魔。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
+  <nav class="jump" aria-label="本頁目錄"><a href="#flow">通關流程</a><a href="#enter">入場條件</a><a href="#map">站位</a><a href="#risk">會滅團的事</a><a href="#time">計時</a><a href="#team">分工</a><a href="#lineup">站位參考</a><a href="#hand">2 手顏色</a><a href="#skill">其他技能</a></nav>
 </header>
 <main>
 <section class="card key" id="flow">
@@ -115,10 +116,10 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
 
 <section class="card" id="risk">
   <h2>會滅團的 5 件事</h2>
-  <p>全隊共用 5 次死亡次數，用完就會被送出場 <a class="t" data-t="G21:44"></a></p>
+  <p>全隊共用死亡次數，用完就會被送出場。瓜肉那幾場開場是 5 次 <a class="t" data-t="G21:44"></a></p>
   <div class="risk">
     <div><img src="boss-img/dog.jpg" alt="玩家在火狗旁被打 99,999"><h3>火狗結界，一下 99,999</h3><p>貼著打，牠只會把人往上震。離遠了，地上出現粉紅線，會把人敲進結界。</p><p class="do">貼著打，不退開，不踩進結界</p><p>貼著打好幾分鐘沒死：<a class="t" data-t="D25:37"></a><a class="t" data-t="D22:57"></a><a class="t" data-t="H24:08"></a></p></div>
-    <div><img src="boss-img/clap.jpg" alt="炎魔合掌，粉紅光束往兩側橫掃"><h3>拍手，每 60 秒一次</h3><p>約 2 秒前，王兩側出現橘紅色警示線，接著合掌橫掃。</p><p class="do">記下第一次的秒數，之後每分鐘提前 3 秒喊</p><p><a class="t" data-t="C28:54"></a><a class="t" data-t="C27:54"></a><a class="t" data-t="H28:14"></a><a class="t" data-t="H27:14"></a><a class="t" data-t="H26:14"></a></p></div>
+    <div><img src="boss-img/clap.jpg" alt="炎魔合掌，粉紅光束往兩側橫掃"><h3>拍手，每 60 秒一次</h3><p>約 2 秒前，王兩側出現橘紅色警示線，接著合掌橫掃。</p><p class="do">記下第一次的秒數，之後每分鐘提前 5 秒喊</p><p><a class="t" data-t="C28:54"></a><a class="t" data-t="C27:54"></a><a class="t" data-t="H28:14"></a><a class="t" data-t="H27:14"></a><a class="t" data-t="H26:14"></a></p></div>
     <div><img src="boss-img/seduce.jpg" alt="2 手亮紫圈"><h3>魅惑，自動走進火狗</h3><p>2 手亮紫圈約 1 秒後中招，不能控制方向、不能喝水，約 4～11 秒後被火狗打死。煙霧彈擋不住 <a class="t" data-t="K25:22"></a></p><p class="do">2 手放完第 3 次，就站到綠色區</p><p><a class="t" data-t="G28:06"></a><a class="t" data-t="G23:20"></a><a class="t" data-t="G21:44"></a><a class="t" data-t="H27:51"></a><a class="t" data-t="H24:20"></a></p></div>
     <div><h3>火狗突然復活</h3><p>死後 2 分鐘，遊戲顯示「地獄獵犬將在10秒後再次甦醒」。瓜肉 14:21 那場剛好同時中魅惑，隊友走進復活的火狗，那場就結束了。</p><p class="do">看到提示，立刻離開左側</p><p><a class="t" data-t="J27:05"></a><a class="t" data-t="J23:50"></a></p></div>
     <div><h3>祭壇太久沒清</h3><p>祭壇數字會自己增加，越高被打越痛。瓜肉 4 分鐘沒清，被一下打掉 18,036 <a class="t" data-t="H13:18"></a></p><p>打手也會一直 MISS。燒掉 26 個邪念後 2 秒，傷害就恢復到每下約 2 萬 <a class="t" data-t="K23:17"></a></p><p class="do">右側祭壇固定派人清</p></div>
@@ -128,7 +129,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
 <section class="card" id="time">
   <h2>要計時的 5 件事</h2>
   <table><thead><tr><th>事件</th><th>間隔</th><th>怎麼喊</th></tr></thead><tbody>
-  <tr><td>拍手</td><td class="num">60 秒</td><td>提前 3 秒喊「拍手」</td></tr>
+  <tr><td>拍手</td><td class="num">60 秒</td><td>提前 5 秒喊「拍手」</td></tr>
   <tr><td>2 手放技能</td><td class="num">約 10 秒</td><td>邊放邊數，數到 3 就喊「站位」，第 4 次是魅惑</td></tr>
   <tr><td>火狗復活</td><td class="num">2 分 10 秒</td><td>從火狗死掉開始算，2 分鐘時喊「離開左邊」</td></tr>
   <tr><td>幫手補血</td><td class="num">約 20 秒</td><td>看到粉紅色法陣就喊</td></tr>
@@ -146,6 +147,21 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <tr><td>報時</td><td>一人專門喊上面 5 個時間</td></tr>
   </tbody></table>
   <p class="m" style="margin-top:10px">這是依直播整理的建議，還沒有通關隊伍驗證。人數請依隊伍火力調整。</p>
+</section>
+
+<section class="card" id="lineup">
+  <h2>玩家站位參考（還沒驗證）</h2>
+  <p>這區由 Discord 玩家提供，不是從直播整理的，可以當成排隊伍的起點。</p>
+  <div class="lineup">
+    <div><h3>左邊平台</h3><p>標賊、箭神、黑騎士 ×2</p></div>
+    <div><h3>炎魔前方地面</h3><p>冰雷、烈焰、主教 ×2</p></div>
+    <div><h3>右邊平台</h3><p>刀賊、拳霸、弩手 ×2</p></div>
+  </div>
+  <ul>
+    <li><strong>開場全員打火狗：</strong>標賊、箭神、黑騎士先上，其他人等毒霧結束再去幫忙。</li>
+    <li><strong>右邊祭壇：</strong>交給拳霸處理。</li>
+    <li><strong>2 手放完第 3 次，全員先移到綠色安全區。</strong>這個站位大多在會中魅惑的範圍，站在平台上也一樣。</li>
+  </ul>
 </section>
 
 <section class="card" id="hand">
