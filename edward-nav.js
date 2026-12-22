@@ -10,6 +10,7 @@
     ,{id:'map',name:'地圖指引',href:'map.html',match:['map.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg>'},
     ,{id:'magic',name:'法師裝備模擬器',href:'magic.html',match:['magic.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M15 9l2-2"/><path d="M16 3l.8 2.2L19 6l-2.2.8L16 9l-.8-2.2L13 6l2.2-.8z"/><path d="M6 5l.5 1.3L8 7l-1.5.7L6 9l-.5-1.3L4 7l1.5-.7z"/></svg>'}
     ,{id:'cmd',name:'小工具',href:'cmd.html',match:['cmd.html','fx.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'}
+    ,{id:'boss',name:'突襲王攻略',href:'boss.html',match:['boss.html'],icon:''}
     ,{id:'start',name:'小號必去',href:'starter.html',match:['starter.html'],icon:''}
     ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
     ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],hide:1,icon:''}
@@ -29,9 +30,10 @@
    temple:[['m','M28 18h44v8H28z'],['m','M28 74h44v8H28z'],['m','M34 26c0 14 10 18 16 24c-6 6-16 10-16 24h32c0-14-10-18-16-24c6-6 16-10 16-24z'],['d','M42 34h16M44 70h12']],
    sanyao:[['m','M50 11L55 23L67 28L55 33L50 45L45 33L33 28L45 23Z'],['m','M28 49L33 61L45 66L33 71L28 83L23 71L11 66L23 61Z'],['m','M72 49L77 61L89 66L77 71L72 83L67 71L55 66L67 61Z'],['d','M50 60v0']],
    fx:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M35 43h27l-6-6M65 57H38l6 6']],
+   boss:[['m','M26 40L18 16L38 28H62L82 16L74 40V62L62 82H38L26 62Z'],['dot','M39 44a5 5 0 1 0 .01 0z'],['dot','M61 44a5 5 0 1 0 .01 0z'],['d','M38 66l6-5 6 5 6-5 6 5']],
    start:[['m','M50 56C32 58 22 46 22 30c18 0 28 8 28 26z'],['m','M50 48C50 30 62 18 80 18c0 20-12 32-30 30z'],['d','M50 82V46'],['l','M28 82h44']]
   };
-  var PAL={archive:['#c9a27a','#7a4a2a'],mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],sanyao:['#8fb0ea','#3f4fa0'],start:['#b8d98a','#4f7f2a']};
+  var PAL={archive:['#c9a27a','#7a4a2a'],mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],sanyao:['#8fb0ea','#3f4fa0'],start:['#b8d98a','#4f7f2a'],boss:['#e8896b','#8e2a1c']};
   function ICON(id){
     var c=PAL[id],gid='ni_'+id;
     var g=G[id].map(function(x){var r=x[0],d=x[1];
@@ -44,7 +46,7 @@
   TOOLS.forEach(function(t){t.icon=ICON(t.id)});window.__EDWARD_TOOLS={};TOOLS.forEach(function(t){window.__EDWARD_TOOLS[t.id]=t.icon});
   var cur=location.pathname.split('/').pop();
   // 全站搜尋
-  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=10';document.head.appendChild(sj)}
+  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=11';document.head.appendChild(sj)}
   // 側邊欄：不捲動，全部工具平均分配整個高度；螢幕矮就自動縮小圖示、再矮就只留圖示
   var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
   '#edward-rail a{flex:1 1 0;min-height:0;max-height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#86745f;font-size:11px;font-weight:700;line-height:1.2;text-align:center;border:1px solid transparent;overflow:hidden;padding:0 1px}'+
