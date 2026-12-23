@@ -52,14 +52,16 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
 @media(max-width:900px){.risk>div,.risk>div:nth-child(n+4){grid-column:span 6}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){section{scroll-margin-top:64px}.swipe{display:block}.flow,.lineup,.how,.clips{grid-template-columns:minmax(0,1fr)}.flow li{padding:12px 14px}.key h2{font-size:22px}}
 @media(max-width:1000px){.hands{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.hands{grid-template-columns:minmax(0,1fr)}.hands img{height:auto;aspect-ratio:3/2}}
+#doubt td:nth-child(2){white-space:nowrap}
+.tag{display:inline-block;margin:0 4px;padding:1px 7px;border-radius:99px;background:#fff1c9;color:#7a4b00;border:1px solid #d9a530;font-size:.82em;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
   <h1>突襲王攻略：困難殘暴炎魔</h1>
   <p class="lead">Lv.175 以上、12 人、限時 30 分鐘、全隊共用死亡次數。</p>
-  <p class="sub">除了「玩家站位參考」，內容都取自 12/22 的 Artale 拓荒影片（菇喜、Yuri、瓜肉、肯倫、艾文、NANA C、王晨時刻、官方介紹片），更新到 22:36。還沒看到有隊伍打倒炎魔，或打掉任何一隻手。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
-  <nav class="jump" aria-label="本頁目錄"><a href="#flow">通關流程</a><a href="#collect">收集教學</a><a href="#enter">入場條件</a><a href="#map">站位</a><a href="#risk">會滅團的事</a><a href="#phase2">第二階段</a><a href="#time">計時</a><a href="#team">分工</a><a href="#lineup">站位參考</a><a href="#hands">八隻手</a><a href="#hand">2 手顏色</a><a href="#skill">本體技能</a></nav>
+  <p class="sub">除了「玩家站位參考」，內容都取自 12/22 的 Artale 拓荒影片（菇喜、Yuri、瓜肉、肯倫、艾文、NANA C、王晨時刻、Aruru、基德薯叔、官方介紹片），12/23 早上重新比對過。還沒看到有隊伍打倒炎魔，或打掉任何一隻手。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
+  <nav class="jump" aria-label="本頁目錄"><a href="#flow">通關流程</a><a href="#doubt">可能有錯的機制</a><a href="#collect">收集教學</a><a href="#enter">入場條件</a><a href="#map">站位</a><a href="#risk">會滅團的事</a><a href="#phase2">第二階段</a><a href="#time">計時</a><a href="#team">分工</a><a href="#lineup">站位參考</a><a href="#hands">八隻手</a><a href="#hand">2 手顏色</a><a href="#skill">本體技能</a></nav>
 </header>
 <main>
 <section class="card key" id="flow">
@@ -83,8 +85,24 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
     <p>遊戲會顯示「殘暴炎魔失去力量，暫時陷入僵直狀態」。瓜肉第一次僵直時，同一處的傷害從每下約 3 千～9 千，變成約 1 萬～2.5 萬。</p>
     <p>逐秒看過一次：前 10 秒沒看到牠放新技能，第 11 秒手就恢復。</p>
     <p><strong>湊滿卻沒僵直，很可能是冷卻還沒好。</strong>三隊的紀錄一致：距離上次僵直 2 分 45 秒到 4 分 16 秒之間湊滿，5 次都沒發生 <a class="t" data-t="K23:15"></a><a class="t" data-t="N18:10"></a><a class="t" data-t="M24:07"></a><a class="t" data-t="M17:17"></a><a class="t" data-t="W24:13"></a>；隔約 5 分半 <a class="t" data-t="M21:33"></a> 和 7 分 33 秒 <a class="t" data-t="K18:27"></a> 都成功。</p>
-    <p class="m">菇喜和瓜肉的筆記都寫僵直時傷害 1.5 倍。</p>
+    <p><span class="tag">待驗證</span><strong>傷害倍率說法不一。</strong>菇喜和瓜肉的筆記寫 1.5 倍，Aruru 隊看傷害估約 3 倍 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=4470s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。燒掉邪念本來就會讓傷害恢復，畫面上的漲幅可能兩種效果都有。</p>
   </div>
+</section>
+
+<section class="card" id="doubt">
+  <h2>可能有錯的機制：重新比對後</h2>
+  <p>同一條機制拿不同隊伍的影片互相比對。說法不一致，或只有一隊提過的，都列在這裡，正文也會標<span class="tag">待驗證</span>。</p>
+  <table><thead><tr><th>機制</th><th>判斷</th><th>比對結果</th></tr></thead><tbody>
+  <tr><td>2 手第 4 次一定是魅惑</td><td class="n">不完全對</td><td>第 4 次最常見，但不固定。基德隊有一場開場約 25 秒就放，他們看回放數是第 3 次 <a class="t" data-t="R29:35"></a><a class="t" href="https://www.youtube.com/watch?v=r9YcEsLFvpk&t=4972s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a>；Aruru 隊連續數到第 5、5、7、6 次 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=14376s" target="_blank" rel="noopener noreferrer">▶ 聽他們數</a>，人多時又回到第 4～5 次 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=17708s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a></td></tr>
+  <tr><td>範圍內的人全部會中魅惑</td><td class="n">不對</td><td>基德隊有人站在中間打，隊友中了，他沒中 <a class="t" href="https://www.youtube.com/watch?v=r9YcEsLFvpk&t=4863s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。Aruru 隊也遇過 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=16825s" target="_blank" rel="noopener noreferrer">▶ 看片段</a></td></tr>
+  <tr><td>魅惑一次最多中 4 人</td><td class="q">待驗證</td><td>Aruru 隊的推測，可以解釋上一條，但他們也說還沒確定 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=3938s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。畫面上人太擠，我們數不出確切人數</td></tr>
+  <tr><td>範圍內沒人，2 手就不放技能</td><td class="q">待驗證</td><td>Aruru 隊全員退出後說牠不放，有人進去才放 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=15705s" target="_blank" rel="noopener noreferrer">▶ 聽測試</a>。三個視角當下都沒拍到 2 手，只能算口頭回報</td></tr>
+  <tr><td>邪念拿到身上，傷害就恢復</td><td class="q">說法不一</td><td>肯倫隊說拿到身上就有效 <a class="t" href="https://www.youtube.com/watch?v=DGAIB_-5diA&t=28720s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>，同團在 Aruru 直播裡說要燒掉才有效 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=17795s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。最保險是拿滿就去燒</td></tr>
+  <tr><td>僵直時傷害 1.5 倍</td><td class="q">說法不一</td><td>兩份筆記寫 1.5 倍，Aruru 隊估約 3 倍</td></tr>
+  <tr><td>6 手固定每 20 秒補血</td><td class="q">大致對</td><td>平均約 20 秒，但會飄。基德那場相隔 27 秒和 14 秒 <a class="t" data-t="R29:54"></a><a class="t" data-t="R29:27"></a><a class="t" data-t="R29:13"></a></td></tr>
+  <tr><td>火狗會撿走掉在地上的怨念</td><td class="q">待驗證</td><td>只有 Aruru 隊提過 <a class="t" href="https://www.youtube.com/watch?v=6GHR74JA3aM&t=17827s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a></td></tr>
+  </tbody></table>
+  <p class="m" style="margin-top:10px">Aruru、肯倫、艾文、NANA C 是同一團，菇喜和基德也同隊打過。同團的影片只算一份證據。</p>
 </section>
 
 <section class="card" id="collect">
@@ -135,7 +153,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <p class="m swipe">圖可以左右滑動</p>
   <div class="map"><svg viewBox="0 0 3520 790" role="img" aria-label="場地圖，依直播畫面實測比例。左側 6 層平台通往左祭壇，中間炎魔兩側各有 3 層平台，右側越過岩漿是右火山平台與右祭壇"><rect width="3520" height="790" rx="28" fill="#f4e8cf"/><rect x="15" y="60" width="482" height="500" fill="#e9b9a6"/><rect x="520" y="410" width="435" height="150" fill="#b9d7a2"/><rect x="955" y="410" width="1138" height="150" fill="#efc7bb"/><rect x="2093" y="410" width="670" height="150" fill="#b9d7a2"/><rect x="0" y="606" width="3520" height="26" fill="#d9541e"/><rect x="15" y="560" width="2748" height="40" fill="#5a4630"/><rect x="255" y="496" width="130" height="16" fill="#7d4a36" rx="4"/><rect x="170" y="431" width="128" height="16" fill="#7d4a36" rx="4"/><rect x="114" y="366" width="126" height="16" fill="#7d4a36" rx="4"/><rect x="194" y="310" width="126" height="16" fill="#7d4a36" rx="4"/><rect x="37" y="252" width="151" height="16" fill="#7d4a36" rx="4"/><rect x="95" y="194" width="223" height="16" fill="#7d4a36" rx="4"/><rect x="1087" y="288" width="228" height="16" fill="#5a4630" rx="4"/><rect x="1065" y="438" width="212" height="16" fill="#5a4630" rx="4"/><rect x="1080" y="503" width="197" height="16" fill="#5a4630" rx="4"/><rect x="1780" y="288" width="225" height="16" fill="#5a4630" rx="4"/><rect x="1848" y="438" width="210" height="16" fill="#5a4630" rx="4"/><rect x="1828" y="503" width="225" height="16" fill="#5a4630" rx="4"/><rect x="2947" y="383" width="210" height="16" fill="#7d4a36" rx="4"/><rect x="3270" y="497" width="220" height="16" fill="#7d4a36" rx="4"/><path d="M1130 304V400" stroke="#5a4630" stroke-width="7" stroke-dasharray="12 7"/><path d="M1978 304V400" stroke="#5a4630" stroke-width="7" stroke-dasharray="12 7"/><path d="M3057 399V560" stroke="#5a4630" stroke-width="7" stroke-dasharray="12 7"/><path d="M2871 587L2907 587L2897 606L2881 606z" fill="#7d4a36"/><path d="M2954 587L2990 587L2980 606L2964 606z" fill="#7d4a36"/><path d="M3119 587L3155 587L3145 606L3129 606z" fill="#7d4a36"/><rect x="3199" y="422" width="30" height="158" fill="#7d4a36" rx="6"/><ellipse cx="1240" cy="230" rx="32" ry="48" fill="#8e2f26" stroke="#f0a04b" stroke-width="8"/><ellipse cx="1863" cy="230" rx="32" ry="48" fill="#8e2f26" stroke="#f0a04b" stroke-width="8"/><path d="M38 560L121 478L161 478L244 560z" fill="#7a3a22"/><path d="M121 480q-14 -34 20 -72q34 38 20 72z" fill="#f07a1e"/><path d="M2985 383L3037 301L3077 301L3129 383z" fill="#7a3a22"/><path d="M3037 303q-14 -34 20 -72q34 38 20 72z" fill="#f07a1e"/><path d="M152 194L139 136L275 136L262 194z" fill="#3a2f25"/><path d="M139 136L153 124L261 124L275 136z" fill="#f0b429"/><path d="M3325 497L3312 439L3448 439L3435 497z" fill="#3a2f25"/><path d="M3312 439L3326 427L3434 427L3448 439z" fill="#f0b429"/><ellipse cx="427" cy="498" rx="93" ry="62" fill="#6b3b2a"/><circle cx="483" cy="472" r="8" fill="#ffd98a"/><path d="M670 560L683 502L753 530L753 560z" fill="#8a3a2c"/><path d="M753 560L763 485L797 432L821 468L853 488L873 560z" fill="#c9a673"/><path d="M2363 560L2363 488L2423 505L2437 560z" fill="#8a3a2c"/><path d="M2235 560L2255 488L2287 468L2315 432L2345 485L2363 560z" fill="#c9a673"/><path d="M1423 483L1327 500" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1423 436L1315 424" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1423 387L1315 346" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1423 329L1400 252" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1563 483L1735 500" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1563 436L1763 424" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1563 384L1750 340" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1563 329L1695 252" stroke="#a08a6a" stroke-width="42" stroke-linecap="round"/><path d="M1377 560L1410 350L1435 285L1551 285L1576 350L1609 560z" fill="#b8a27f" stroke="#5a4630" stroke-width="6"/><path d="M1405 298a88 82 0 0 1 176 0z" fill="#f0b429"/><rect x="1465" y="452" width="56" height="88" rx="6" fill="#5d6b4c" stroke="#d8cfb4" stroke-width="6"/><circle cx="1327" cy="500" r="34" fill="#5a4630"/><text x="1327" y="516" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">1</text><circle cx="1315" cy="424" r="34" fill="#a24fe0"/><text x="1315" y="440" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">2</text><circle cx="1315" cy="346" r="34" fill="#5a4630"/><text x="1315" y="362" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">3</text><circle cx="1400" cy="252" r="34" fill="#5a4630"/><text x="1400" y="268" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">4</text><circle cx="1735" cy="500" r="34" fill="#5a4630"/><text x="1735" y="516" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">5</text><circle cx="1763" cy="424" r="34" fill="#e05c9c"/><text x="1763" y="440" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">6</text><circle cx="1750" cy="340" r="34" fill="#5a4630"/><text x="1750" y="356" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">7</text><circle cx="1695" cy="252" r="34" fill="#5a4630"/><text x="1695" y="268" font-size="44" font-weight="700" text-anchor="middle" fill="#fffaf0">8</text><circle cx="2074" cy="496" r="20" fill="#2c5f9e"/><path d="M2051 560L2063 510L2085 510L2097 560z" fill="#2c5f9e"/><text x="23" y="96" font-size="48" font-weight="700" text-anchor="start" fill="#3a2f25">左祭壇：收怨念</text><text x="1493" y="150" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">炎魔</text><text x="1240" y="150" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">傳送門</text><text x="1863" y="150" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">傳送門</text><text x="3025" y="206" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">右火山：燒邪念</text><text x="3510" y="396" font-size="48" font-weight="700" text-anchor="end" fill="#3a2f25">右祭壇：收邪念</text><text x="1047" y="310" font-size="42" font-weight="700" text-anchor="end" fill="#7a6850">4 樓</text><text x="1047" y="460" font-size="42" font-weight="700" text-anchor="end" fill="#7a6850">3 樓</text><text x="1047" y="525" font-size="42" font-weight="700" text-anchor="end" fill="#7a6850">2 樓</text><text x="141" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">左火山</text><text x="427" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">火狗</text><text x="812" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">石頭</text><text x="2074" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">阿們</text><text x="2299" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">石頭</text><text x="3025" y="684" font-size="48" font-weight="700" text-anchor="middle" fill="#3a2f25">岩漿：掉下去扣約 15,000</text><text x="256" y="762" font-size="52" font-weight="700" text-anchor="middle" fill="#a8392b">火狗活著時禁入</text><text x="737" y="762" font-size="52" font-weight="700" text-anchor="middle" fill="#4d7a36">左側站這</text><text x="1524" y="762" font-size="52" font-weight="700" text-anchor="middle" fill="#a8392b">這段會中魅惑，站平台也會中</text><text x="2428" y="762" font-size="52" font-weight="700" text-anchor="middle" fill="#4d7a36">右側站這</text></svg></div>
   <p style="margin-top:12px"><strong>魅惑看範圍，不看名單。</strong>瓜肉隊測試後的結論：紫圈亮起時，站在兩顆石頭之間、往內縮一點就可能中，背對和煙霧彈都沒用 <a class="t" href="https://www.youtube.com/watch?v=EFx1Hb6ZHBk&t=24225s" target="_blank" rel="noopener noreferrer">▶ 聽結論</a></p>
-  <p><strong>站平台也會中。</strong>菇喜隊多人站在右側平台輸出，26:29 紫圈一亮，就有人被拉向左邊，那場幾秒後結束 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=10235s" target="_blank" rel="noopener noreferrer">▶ 看片段</a>。他們也發現，範圍內偶爾有人沒中，原因還不清楚。</p>
+  <p><strong>站平台也會中。</strong>菇喜隊多人站在右側平台輸出，26:29 紫圈一亮，就有人被拉向左邊，那場幾秒後結束 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=10235s" target="_blank" rel="noopener noreferrer">▶ 看片段</a>。範圍內不是每個人都會中，Aruru 隊推測一次最多 4 人<span class="tag">待驗證</span>。沒中不代表那個位置安全。</p>
   <p><strong>左側：</strong>貼著火狗，或緊貼左邊石頭的左右兩側。站在石頭右側一個角色寬以內，3 次紫圈都沒中 <a class="t" data-t="P25:25"></a><a class="t" data-t="P24:22"></a><a class="t" data-t="P23:18"></a>；再往右走到平台附近就中 <a class="t" data-t="P20:32"></a><a class="t" data-t="P19:57"></a><a class="t" data-t="H15:07"></a><a class="t" data-t="H13:16"></a></p>
   <p><strong>右側：</strong>站在 NPC 阿們和右邊石頭之間，或石頭再往右（菇喜站過，沒中）。瓜肉在這裡站了 9 分多鐘，只有踩到阿們身上時中過 2 次 <a class="t" data-t="N25:29"></a><a class="t" data-t="N21:20"></a>，第一次發現時也一樣 <a class="t" data-t="H28:02"></a></p>
   <p class="m">綠色區只能躲魅惑，封印、中毒、落雷、火柱還是會打到。平台的位置、長度和高度，依瓜肉與 NANA C 的直播畫面實測繪製。</p>
@@ -145,9 +163,9 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <h2>會滅團的 5 件事</h2>
   <p>全隊共用死亡次數，用完就會被送出場。瓜肉那幾場開場是 5 次 <a class="t" data-t="G21:44"></a></p>
   <div class="risk">
-    <div><img src="boss-img/dog.jpg" alt="玩家在火狗旁被打 99,999"><h3>火狗結界，一下 99,999</h3><p>貼著打，牠只會把人往上震。離遠了，地上出現粉紅線，會把人敲進結界。菇喜隊補充：粉紅線可以跳起來躲。</p><p><strong>被打到位移後，先走回位置再按攻擊。</strong>菇喜隊有人一直壓著攻擊，被推進結界 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=8335s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a></p><p class="do">貼著打，不退開，不踩進結界</p><p>貼著打好幾分鐘沒死：<a class="t" data-t="D25:37"></a><a class="t" data-t="D22:57"></a><a class="t" data-t="H24:08"></a></p></div>
+    <div><img src="boss-img/dog.jpg" alt="玩家在火狗旁被打 99,999"><h3>火狗結界，一下 99,999</h3><p>貼著打，牠只會把人往上震。離遠了，地上出現粉紅線，會把人敲進結界。菇喜隊補充：粉紅線可以跳起來躲。</p><p><strong>被打到位移後，先走回位置再按攻擊。</strong>菇喜隊有人一直壓著攻擊，被推進結界 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=8335s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a></p><p class="do">貼著打，不退開，不踩進結界</p><p>瓜肉隊看到拳霸能把火狗打暈，但暈了還是會攻擊 <a class="t" href="https://www.youtube.com/watch?v=EyMibAQd0YU&t=552s" target="_blank" rel="noopener noreferrer">▶ 看片段</a></p><p>貼著打好幾分鐘沒死：<a class="t" data-t="D25:37"></a><a class="t" data-t="D22:57"></a><a class="t" data-t="H24:08"></a></p></div>
     <div><img src="boss-img/clap2.jpg" alt="左圖光束掃在最高平台，右圖光束掃在低處"><h3>拍手，每 60 秒一次，只掃一層</h3><p><strong>橘紅色警示線出現在哪一層，約 2 秒後就掃那一層。</strong>同一場的兩次：一次掃最高的平台 <a class="t" data-t="N19:16"></a>，一次掃低處 <a class="t" data-t="N20:16"></a>，站在其他層的人都沒事。</p><p class="do">橘線在你這層，就往下跳或抓鐵鍊換層</p><p><strong>看對面平台的橘線最清楚。</strong>站在平台邊緣，就算中了虛弱不能跳，也能直接走下去。這是菇喜隊第 5 場的檢討 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=13552s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a></p><p>站平台的人最容易中，菇喜隊有一場就是這樣結束的 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=9378s" target="_blank" rel="noopener noreferrer">▶ 看片段</a></p><p><a class="t" data-t="C28:54"></a><a class="t" data-t="C27:54"></a><a class="t" data-t="H28:14"></a><a class="t" data-t="H27:14"></a><a class="t" data-t="H26:14"></a></p></div>
-    <div><img src="boss-img/seduce.jpg" alt="2 手亮紫圈"><h3>魅惑，自動走進火狗</h3><p>2 手亮紫圈約 1 秒後中招，不能控制方向、不能喝水，約 4～11 秒後被火狗打死。背對和煙霧彈都擋不住 <a class="t" data-t="K25:22"></a></p><p class="do">2 手放完第 3 次，就站到綠色區</p><p><a class="t" data-t="G28:06"></a><a class="t" data-t="G23:20"></a><a class="t" data-t="G21:44"></a><a class="t" data-t="H27:51"></a><a class="t" data-t="H24:20"></a></p></div>
+    <div><img src="boss-img/seduce.jpg" alt="2 手亮紫圈"><h3>魅惑，自動走進火狗</h3><p>2 手亮紫圈約 1 秒後中招，不能控制方向、不能喝水，約 4～11 秒後被火狗打死。背對和煙霧彈都擋不住 <a class="t" data-t="K25:22"></a></p><p><strong>別只靠數次數。</strong>多半是第 4 次，但有隊伍第 3 次就中，也有隊伍數到第 7 次才放。</p><p class="do">數到 2 就準備，看到紫圈才算數</p><p><a class="t" data-t="G28:06"></a><a class="t" data-t="G23:20"></a><a class="t" data-t="G21:44"></a><a class="t" data-t="H27:51"></a><a class="t" data-t="H24:20"></a></p></div>
     <div><h3>火狗突然復活</h3><p>死後 2 分鐘，遊戲顯示「地獄獵犬將在10秒後再次甦醒」。瓜肉 14:21 那場剛好同時中魅惑，隊友走進復活的火狗，那場就結束了。</p><p class="do">看到提示，立刻離開左側</p><p><a class="t" data-t="J27:05"></a><a class="t" data-t="J23:50"></a></p></div>
     <div><h3>祭壇太久沒清</h3><p>祭壇數字會自己增加，越高被打越痛，瓜肉 4 分鐘沒清，被一下打掉 18,036 <a class="t" data-t="H13:18"></a></p><p>你打手的傷害也會一路掉：每下約 2 萬 <a class="t" data-t="P25:52"></a> 降到全部 MISS <a class="t" data-t="P22:40"></a>，只要 3 分多鐘。燒掉 26 個邪念後 2 秒，傷害就恢復到每下約 2 萬 <a class="t" data-t="K23:17"></a></p><p class="do">右側祭壇至少每 2 分鐘清一次</p></div>
   </div>
@@ -169,7 +187,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <h2>要計時的 7 件事</h2>
   <table><thead><tr><th>事件</th><th>間隔</th><th>怎麼喊</th></tr></thead><tbody>
   <tr><td>拍手</td><td class="num">60 秒</td><td>提前 5 秒喊「拍手，看橘線」</td></tr>
-  <tr><td>2 手放技能</td><td class="num">約 10 秒</td><td>數到 3 就喊「站位」，第 4 次多半是魅惑。瓜肉最後一場隔了約 63 秒，所以還是要盯紫圈</td></tr>
+  <tr><td>2 手放技能</td><td class="num">約 10 秒</td><td>數到 2 就喊「準備站位」，並派一人專門盯 2 手的紫圈。兩次魅惑相隔約 40～70 秒，不固定</td></tr>
   <tr><td>火狗復活</td><td class="num">2 分 10 秒</td><td>從火狗死掉開始算，2 分鐘時喊「離開左邊」</td></tr>
   <tr><td>火山重新點燃</td><td class="num">2 分鐘</td><td>從燒完開始算，點燃前 10 秒喊「準備燒」</td></tr>
   <tr><td>幫手補血</td><td class="num">約 20 秒</td><td>6 手亮粉紅圈就喊</td></tr>
@@ -184,7 +202,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <tr><td>左側組</td><td>近戰貼著打火狗，打死後上左祭壇收怨念</td></tr>
   <tr><td>右側組</td><td>固定清右祭壇的邪念。守祭壇的魔精靈會輪流免疫物理和魔法，物理、魔法各派一人。途中有岩漿缺口，瓜肉的整理表寫掉下去會扣約 15,000</td></tr>
   <tr><td>輸出組</td><td>站在綠色區打手，僵直時全力輸出。瓜肉隊先打 2 手（魅惑）；艾文隊打完後認為，站位躲得掉魅惑，應該先集火 6 手（補血）<a class="t" href="https://www.youtube.com/watch?v=2nhH6d8_WEM&t=15697s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a></td></tr>
-  <tr><td>主教</td><td><strong>輪流放聖盾擋魅惑，互相報「吃到了，換你」</strong>，淨化留著備用。王晨隊用這個方法撐到剩餘約 15 分 20 秒，除了瓜肉的機制測試場，是目前看到最久的 <a class="t" href="https://www.youtube.com/watch?v=rvBoxiCxUcw&t=4895s" target="_blank" rel="noopener noreferrer">▶ 聽溝通</a>。<br><strong>平常站在阿們右邊</strong>，自己先不中魅惑，要放技能再進去。看清楚是紫圈，才用解魅惑的技能。菇喜隊第 4 場因為中毒接著魅惑而結束，檢討後改成這樣站 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=11433s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a>。2 手亮深青圈後先停補，等不死狀態結束</td></tr>
+  <tr><td>主教</td><td><strong>輪流放聖盾擋魅惑，互相報「吃到了，換你」</strong>，淨化留著備用。<strong>看到紫圈再放：</strong>太早放會浪費，晚一拍也能把已中的魅惑解掉 <a class="t" href="https://www.youtube.com/watch?v=r9YcEsLFvpk&t=5012s" target="_blank" rel="noopener noreferrer">▶ 聽說明</a>。王晨隊用這個方法撐到剩餘約 15 分 20 秒，除了瓜肉的機制測試場，是目前看到最久的 <a class="t" href="https://www.youtube.com/watch?v=rvBoxiCxUcw&t=4895s" target="_blank" rel="noopener noreferrer">▶ 聽溝通</a>。<br><strong>平常站在阿們右邊</strong>，自己先不中魅惑，要放技能再進去。看清楚是紫圈，才用解魅惑的技能。菇喜隊第 4 場因為中毒接著魅惑而結束，檢討後改成這樣站 <a class="t" href="https://www.youtube.com/watch?v=4R47HyG7wpk&t=11433s" target="_blank" rel="noopener noreferrer">▶ 聽檢討</a>。2 手亮深青圈後先停補，等不死狀態結束</td></tr>
   <tr><td>報時</td><td>一人專門喊上面 7 個時間</td></tr>
   </tbody></table>
   <p class="m" style="margin-top:10px">這是依直播整理的建議，還沒有通關隊伍驗證。人數請依隊伍火力調整。</p>
@@ -201,13 +219,13 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <ul>
     <li><strong>開場全員打火狗：</strong>標賊、箭神、黑騎士先上，其他人等毒霧結束再去幫忙。</li>
     <li><strong>右邊祭壇：</strong>交給拳霸處理。</li>
-    <li><strong>2 手放完第 3 次，全員先移到綠色安全區。</strong>這個站位大多在會中魅惑的範圍，站在平台上也一樣。</li>
+    <li><strong>2 手放完第 3 次，全員先移到綠色安全區。</strong>這個站位大多在會中魅惑的範圍，站在平台上也一樣。次數不固定，看到第 3 次就放的隊伍會來不及，建議提早一次。</li>
   </ul>
 </section>
 
 <section class="card" id="hands">
   <div class="two">
-    <div><h2>八隻手各會什麼</h2><p>編號從下往上數：<strong>左邊是 1～4 手，右邊是 5～8 手。</strong></p><p>最需要注意兩隻：<strong>2 手放魅惑</strong>，會害人走進火狗；<strong>6 手補血</strong>，每 20 秒幫所有手回血。</p><p class="m">依瓜肉直播逐秒核對，並對照菇喜的拓荒筆記。</p></div>
+    <div><h2>八隻手各會什麼</h2><p>編號從下往上數：<strong>左邊是 1～4 手，右邊是 5～8 手。</strong></p><p>最需要注意兩隻：<strong>2 手放魅惑</strong>，會害人走進火狗；<strong>6 手補血</strong>，約每 20 秒幫所有手回血。</p><p class="m">依瓜肉直播逐秒核對，並對照菇喜的拓荒筆記。</p></div>
   <svg viewBox="-120 0 760 350" role="img" aria-label="炎魔八隻手與功能：1 槌地板、2 魅惑、3 毒霧火雨、4 面具、5 槌地板、6 補血、7 冰刺電場、8 面具">
     <g id="arms" fill="#a08a6a" stroke="#5a4630" stroke-width="4"></g>
     <path d="M190 100a70 70 0 0 1 140 0z" fill="#f0b429" stroke="#8a5a00" stroke-width="4"/>
@@ -222,7 +240,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
 
 <section class="card" id="hand">
   <div>
-    <div><h2>看懂 2 手的顏色</h2><p>2 手在畫面左側，由下往上數第 2 隻。圈的顏色決定全隊會中什麼。</p><p><strong>通常每放 3 次，第 4 次就是魅惑。</strong>完整看到的兩輪都符合：菇喜 <a class="t" data-t="C29:49"></a>　瓜肉 <a class="t" data-t="H25:04"></a><a class="t" data-t="H24:53"></a><a class="t" data-t="H24:40"></a><a class="t" data-t="H24:30"></a></p><p class="m">前三種的順序不固定。最上面的 4 手和 8 手也會亮洋紅圈，別認錯 <a class="t" data-t="C29:37"></a><a class="t" data-t="C28:55"></a><a class="t" data-t="C27:59"></a></p></div>
+    <div><h2>看懂 2 手的顏色</h2><p>2 手在畫面左側，由下往上數第 2 隻。圈的顏色決定全隊會中什麼。</p><p><strong>最常是第 4 次放魅惑，但不固定。</strong>各隊數到的是第 3～7 次，請以紫圈為準（<a href="#doubt">比對結果</a>）。剛好第 4 次的兩輪：菇喜 <a class="t" data-t="C29:49"></a>　瓜肉 <a class="t" data-t="H25:04"></a><a class="t" data-t="H24:53"></a><a class="t" data-t="H24:40"></a><a class="t" data-t="H24:30"></a></p><p class="m">前三種的順序不固定。最上面的 4 手和 8 手也會亮洋紅圈，別認錯 <a class="t" data-t="C29:37"></a><a class="t" data-t="C28:55"></a><a class="t" data-t="C27:59"></a></p></div>
 
   </div>
   <div style="margin-top:20px">
@@ -251,29 +269,29 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <ul>
     <li>身上的數量顯示在畫面左側，帶到火山會自動焚燒，各要 20 個。</li>
     <li>可以一次拿超過 20 個。瓜肉一次燒過 25 個 <a class="t" data-t="H25:26"></a>，8 分鐘後又燒了 38 個 <a class="t" data-t="H17:21"></a></li>
-    <li><strong>火山熄了也要去拿。</strong>肯倫隊的說法：把祭壇的層數拿到身上，傷害就會恢復，不必等到燒掉；疊到約 37 層，打手就全部 MISS <a class="t" href="https://www.youtube.com/watch?v=DGAIB_-5diA&t=28720s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。瓜肉的整理表也寫實測到 37 層。</li>
+    <li><strong>火山熄了也要去拿。</strong><span class="tag">待驗證</span>肯倫隊的說法：把祭壇的層數拿到身上，傷害就會恢復，不必等到燒掉；疊到約 37 層，打手就全部 MISS <a class="t" href="https://www.youtube.com/watch?v=DGAIB_-5diA&t=28720s" target="_blank" rel="noopener noreferrer">▶ 聽討論</a>。同團也有人說要燒掉才有效，所以拿滿就去燒最保險。瓜肉的整理表也寫實測到 37 層。</li>
     <li><strong>不滿 20 就燒會很虧。</strong>瓜肉帶 10 個先燒 <a class="t" data-t="L24:11"></a>，右火山熄滅，等 2 分鐘重新點燃才能補燒 <a class="t" data-t="L22:06"></a>。另一場也是 23:15 燒完，21:13 才重新點燃 <a class="t" data-t="K21:13"></a></li>
     <li>祭壇數字清空後約 6 秒加 1，之後變慢。</li>
     <li>只燒滿一邊不會僵直。</li>
-    <li>死掉會把身上的掉在原地，可以撿回來 <a class="t" data-t="G26:04"></a>。帶很多時先去燒，別靠近火狗。</li>
+    <li>死掉會把身上的掉在原地，可以撿回來 <a class="t" data-t="G26:04"></a>。帶很多時先去燒，別靠近火狗，Aruru 隊說火狗會撿走<span class="tag">待驗證</span>。</li>
   </ul>
 </section>
 
 <section class="card">
   <h2>還沒確定的事</h2>
-  <ul><li>魅惑範圍內，為什麼偶爾有人沒中</li><li>4 手和 8 手的面具有什麼效果</li><li>雷射是哪隻手放的</li><li>手的血量。瓜肉隊兩個標賊打同一隻手約 5 分鐘沒打掉，他們估計一隻超過 1 億</li><li>把手打掉後，那隻手的技能會不會停</li><li>僵直冷卻的確切秒數，目前只知道比 4 分 16 秒長，最多約 5 分半</li><li>第二階段的全場攻擊怎麼躲</li></ul>
+  <ul><li>魅惑第幾次放由什麼決定，一次最多中幾人</li><li>僵直時傷害到底是 1.5 倍還是 3 倍</li><li>4 手和 8 手的面具有什麼效果</li><li>雷射是哪隻手放的</li><li>手的血量。瓜肉隊兩個標賊打同一隻手約 5 分鐘沒打掉，他們估計一隻超過 1 億</li><li>把手打掉後，那隻手的技能會不會停</li><li>僵直冷卻的確切秒數，目前只知道比 4 分 16 秒長，最多約 5 分半</li><li>第二階段的全場攻擊怎麼躲</li></ul>
 </section>
 
 <section class="card"><details>
   <summary>流傳說法查證（點開看）</summary>
   <table><thead><tr><th>說法</th><th>結果</th><th>直播看到的</th></tr></thead><tbody>
-  <tr><td>2 手第 4 次會放魅惑</td><td class="y">符合</td><td>完整看到的兩輪都是第 4 次</td></tr>
+  <tr><td>2 手第 4 次會放魅惑</td><td class="q">部分符合</td><td>最常是第 4 次，也有隊伍數到第 3、5、6、7 次</td></tr>
   <tr><td>有活屍</td><td class="y">符合</td><td>遊戲訊息叫「不死狀態」</td></tr>
   <tr><td>火狗傷害 8 萬</td><td class="y">符合</td><td>另外也看過 99,999</td></tr>
   <tr><td>每分鐘拍手一次</td><td class="y">符合</td><td>兩隊都是整整 60 秒</td></tr>
   <tr><td>火狗打掉後結界消失</td><td class="y">符合</td><td>兩次都立刻消失，約 2 分鐘後復活</td></tr>
   <tr><td>怨念、邪念都 20 有特殊效果</td><td class="q">部分符合</td><td>拍到 12 次僵直，每次約 10 秒；5 次湊滿沒發生，推估是冷卻</td></tr>
-  <tr><td>魅惑只鎖定隊伍名單前幾位</td><td class="n">不符合</td><td>瓜肉隊測試後認為只看站位範圍</td></tr>
+  <tr><td>魅惑只鎖定隊伍名單前幾位</td><td class="n">不符合</td><td>瓜肉隊測試後認為看站位範圍。Aruru 隊看到的中招者也不固定，但人數可能有上限</td></tr>
   <tr><td>魅惑含中毒</td><td class="q">部分符合</td><td>多數只有魅惑，菇喜隊 28:40 那次 1 秒後跟著中毒</td></tr>
   <tr><td>毒每秒 1,000</td><td class="q">部分符合</td><td>每跳 1,000；隊友互傳時每秒掉 2,000～3,000</td></tr>
   <tr><td>地板閃四下紅光</td><td class="q">部分符合</td><td>有警示線，但數不清閃幾下</td></tr>
@@ -282,11 +300,11 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
   <tr><td>煙霧彈擋不住拍手</td><td class="n">還沒看到</td><td>沒有清楚拍到</td></tr>
   </tbody></table>
 </details></section>
-<p class="m">直播來源：<a href="https://www.youtube.com/watch?v=c_HU8MADZyU" target="_blank" rel="noopener noreferrer">菇喜 GoodC</a>、<a href="https://www.youtube.com/watch?v=4R47HyG7wpk" target="_blank" rel="noopener noreferrer">菇喜下半場</a>、<a href="https://www.youtube.com/watch?v=rvBoxiCxUcw" target="_blank" rel="noopener noreferrer">王晨時刻</a>、<a href="https://www.youtube.com/watch?v=DGAIB_-5diA" target="_blank" rel="noopener noreferrer">肯倫</a>、<a href="https://www.youtube.com/watch?v=2nhH6d8_WEM" target="_blank" rel="noopener noreferrer">艾文</a>、<a href="https://www.youtube.com/watch?v=vtLKWeW0fkw" target="_blank" rel="noopener noreferrer">NANA C</a>、<a href="https://www.youtube.com/watch?v=60YV7u2w2iw" target="_blank" rel="noopener noreferrer">Artale 官方</a>、<a href="https://www.youtube.com/watch?v=GOAEFKiBQ3M" target="_blank" rel="noopener noreferrer">Yuri</a>、<a href="https://www.youtube.com/watch?v=EFx1Hb6ZHBk" target="_blank" rel="noopener noreferrer">瓜肉 GuaLow</a>。畫面版權屬於原直播主與遊戲公司。</p>
+<p class="m">直播來源：<a href="https://www.youtube.com/watch?v=c_HU8MADZyU" target="_blank" rel="noopener noreferrer">菇喜 GoodC</a>、<a href="https://www.youtube.com/watch?v=4R47HyG7wpk" target="_blank" rel="noopener noreferrer">菇喜下半場</a>、<a href="https://www.youtube.com/watch?v=rvBoxiCxUcw" target="_blank" rel="noopener noreferrer">王晨時刻</a>、<a href="https://www.youtube.com/watch?v=6GHR74JA3aM" target="_blank" rel="noopener noreferrer">Aruru</a>、<a href="https://www.youtube.com/watch?v=r9YcEsLFvpk" target="_blank" rel="noopener noreferrer">基德薯叔</a>、<a href="https://www.youtube.com/watch?v=EyMibAQd0YU" target="_blank" rel="noopener noreferrer">瓜肉剪輯片</a>、<a href="https://www.youtube.com/watch?v=DGAIB_-5diA" target="_blank" rel="noopener noreferrer">肯倫</a>、<a href="https://www.youtube.com/watch?v=2nhH6d8_WEM" target="_blank" rel="noopener noreferrer">艾文</a>、<a href="https://www.youtube.com/watch?v=vtLKWeW0fkw" target="_blank" rel="noopener noreferrer">NANA C</a>、<a href="https://www.youtube.com/watch?v=60YV7u2w2iw" target="_blank" rel="noopener noreferrer">Artale 官方</a>、<a href="https://www.youtube.com/watch?v=GOAEFKiBQ3M" target="_blank" rel="noopener noreferrer">Yuri</a>、<a href="https://www.youtube.com/watch?v=EFx1Hb6ZHBk" target="_blank" rel="noopener noreferrer">瓜肉 GuaLow</a>。畫面版權屬於原直播主與遊戲公司。</p>
 </main>
 <script>
 // 時間連結：data-t="直播代號＋副本剩餘時間"。z＝該場剩餘 0:00 時對應的影片秒數（換一場就要新增一組代號）
-const LIVE={C:{v:'c_HU8MADZyU',z:12427,n:'菇喜'},Y:{v:'GOAEFKiBQ3M',z:6948,n:'Yuri'},G:{v:'EFx1Hb6ZHBk',z:7966,n:'瓜肉'},H:{v:'EFx1Hb6ZHBk',z:9147,n:'瓜肉第二場'},D:{v:'c_HU8MADZyU',z:14326,n:'菇喜第二場'},I:{v:'EFx1Hb6ZHBk',z:13263,n:'瓜肉 14:03 場'},J:{v:'EFx1Hb6ZHBk',z:14312,n:'瓜肉 14:21 場'},K:{v:'EFx1Hb6ZHBk',z:15635,n:'瓜肉 14:43 場'},L:{v:'EFx1Hb6ZHBk',z:17686,n:'瓜肉 15:17 場'},N:{v:'EFx1Hb6ZHBk',z:20143,n:'瓜肉 15:58 場'},P:{v:'EFx1Hb6ZHBk',z:27622,n:'瓜肉 18:02 場'},M:{v:'vtLKWeW0fkw',z:1837,n:'NANA C'},W:{v:'rvBoxiCxUcw',z:6052,n:'王晨隊'},E:{v:'4R47HyG7wpk',z:15111,n:'菇喜下半場第 5 場'}},LEAD=3;
+const LIVE={R:{v:'r9YcEsLFvpk',z:6446,n:'基德薯叔'},C:{v:'c_HU8MADZyU',z:12427,n:'菇喜'},Y:{v:'GOAEFKiBQ3M',z:6948,n:'Yuri'},G:{v:'EFx1Hb6ZHBk',z:7966,n:'瓜肉'},H:{v:'EFx1Hb6ZHBk',z:9147,n:'瓜肉第二場'},D:{v:'c_HU8MADZyU',z:14326,n:'菇喜第二場'},I:{v:'EFx1Hb6ZHBk',z:13263,n:'瓜肉 14:03 場'},J:{v:'EFx1Hb6ZHBk',z:14312,n:'瓜肉 14:21 場'},K:{v:'EFx1Hb6ZHBk',z:15635,n:'瓜肉 14:43 場'},L:{v:'EFx1Hb6ZHBk',z:17686,n:'瓜肉 15:17 場'},N:{v:'EFx1Hb6ZHBk',z:20143,n:'瓜肉 15:58 場'},P:{v:'EFx1Hb6ZHBk',z:27622,n:'瓜肉 18:02 場'},M:{v:'vtLKWeW0fkw',z:1837,n:'NANA C'},W:{v:'rvBoxiCxUcw',z:6052,n:'王晨隊'},E:{v:'4R47HyG7wpk',z:15111,n:'菇喜下半場第 5 場'}},LEAD=3;
 document.querySelectorAll('a[data-t]').forEach(a=>{const s=a.dataset.t,L=LIVE[s[0]],t=s.slice(1),[m,c]=t.split(':').map(Number);
   a.href=`https://www.youtube.com/watch?v=${L.v}&t=${L.z-m*60-c-LEAD}s`;a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ '+t;a.setAttribute('aria-label',`看${L.n}直播，剩餘 ${t}`)});
 // 教學片段：點了才載入 YouTube 播放器，只播指定秒數
