@@ -58,6 +58,7 @@ summary{cursor:pointer;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}detai
 </head>
 <body>
 <header>
+  <div id="guide-nav"></div>
   <h1>突襲王攻略：困難殘暴炎魔</h1>
   <p class="lead">Lv.175 以上、12 人、限時 30 分鐘、全隊共用死亡次數。</p>
   <p class="sub">除了「玩家站位參考」，內容都取自 12/22～12/24 的 Artale 影片（菇喜、Yuri、瓜肉、肯倫、艾文、NANA C、王晨時刻、Aruru、基德薯叔、火車卡祖笛、星仔單人、Chosen、阿偉、官方介紹片），12/24 晚上更新。還沒看到有隊伍打倒炎魔，或打掉任何一隻手。<br>橘色按鈕是副本剩餘時間，點了會從前 3 秒開始播直播片段。</p>
@@ -328,6 +329,7 @@ const HN=['槌地板','魅惑','毒霧、火雨','面具','槌地板','補血','
 document.getElementById('arms').innerHTML=A.map(([a,b,c,d],i)=>[0,1].map(r=>{const f=x=>r?520-x:x,n=i+1+r*4;return `<g ${HC[n]?`fill="${HC[n]}"`:''}><path d="M${f(a+20)} ${b-14}L${f(c)} ${d-20}L${f(c)} ${d+22}L${f(a+20)} ${b+22}z"/><circle cx="${f(c)}" cy="${d}" r="30"/></g>`}).join('')).join('');
 document.getElementById('lab').innerHTML=A.map(([a,b,c,d],i)=>[0,1].map(r=>{const x=r?520-c:c,n=i+1+r*4;return `<text x="${x}" y="${d+7}">${n}</text><text x="${x+(r?40:-40)}" y="${d+7}" text-anchor="${r?'start':'end'}" fill="${HC[n]||'#3a2f25'}">${HN[n-1]}</text>`}).join('')).join('');
 </script>
-<script src="edward-nav.js?v=r201"></script>
+<script src="guide-nav.js?v=1"></script>
+<script src="edward-nav.js?v=r202"></script>
 </body>
 </html>
