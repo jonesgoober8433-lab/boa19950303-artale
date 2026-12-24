@@ -48,8 +48,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 .dim{opacity:.25}.hit{border-color:#fff3b8!important}
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.team table td:first-child{min-width:4.5em}
 
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}.sky{height:300px}.moon{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:14px}.pl{min-width:78px;padding:6px;font-size:15px}.ground{flex-wrap:wrap}.slot{flex-basis:13%}.slot.duo{flex-basis:23%}.slot.low{margin-top:0}}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:minmax(0,1fr)}.ground{gap:3px;padding:10px 5px 12px}.slot{padding:5px 1px;border-width:1px}.slot.low{margin-top:14px}.slot b span{display:none}.slot div{gap:2px}.slot i{display:grid;place-items:center;max-width:22px;height:42px;padding:0;writing-mode:vertical-rl;line-height:1.1}}
+@media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}.sky{height:300px}.moon{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:14px}.pl{min-width:78px;padding:6px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -122,7 +122,7 @@ const C={藍:{c:'#2b6fd6',at:'左上',x:34,y:14,best:1},綠:{c:'#2e7d32',at:'右
 const G=[[10,['紫']],[9,['綠'],1],[8,['綠','紫']],[7,['紫紅'],1],[6,['藍','紫紅']],[5,['褐'],1],[4,['褐','綠']],[3,['黃'],1],[2,['藍','黃']],[1,['藍'],1]];
 const $=i=>document.getElementById(i),K=Object.keys(C);
 $('sky').insertAdjacentHTML('beforeend',K.map(k=>`<div class="pl" data-k="${k}" style="left:${C[k].x}%;top:${C[k].y}%;background:${C[k].c}">${k}色<small>${C[k].at}</small></div>`).join(''));
-$('ground').innerHTML=G.map(([n,k,l])=>`<div class="slot${l?' low':''}${k[1]?' duo':''}" data-k="${k.join(' ')}"><b>${n} 號</b><div>${k.map(x=>`<i style="background:${C[x].c}">${x}</i>`).join('')}</div></div>`).join('');
+$('ground').innerHTML=G.map(([n,k,l])=>`<div class="slot${l?' low':''}${k[1]?' duo':''}" data-k="${k.join(' ')}"><b>${n}<span> 號</span></b><div>${k.map(x=>`<i style="background:${C[x].c}">${x}</i>`).join('')}</div></div>`).join('');
 $('pick').innerHTML=K.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><span class="sw" style="background:${C[k].c}"></span>${k}色</button>`).join('');
 $('six').innerHTML=K.slice().sort((a,b)=>C[a].best-C[b].best).map(k=>`<tr><td>${C[k].best} 號</td><td><span class="dot" style="background:${C[k].c}"></span>${k}色，種在${C[k].at}</td></tr>`).join('');
 let on='';const all='六色平台：左邊由上到下是藍、黃、褐，右邊由上到下是綠、紫、紫紅。';
