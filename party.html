@@ -42,14 +42,14 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pick button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:#fffdf7;color:var(--fg);font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}.pick button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff6e4}.pick button:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
 .sw{width:14px;height:14px;border-radius:50%;border:1px solid #fff}
 .say{min-height:3.4em;padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:700}
-.sky{position:relative;height:330px;border-radius:14px 14px 0 0;background:#24407c;overflow:hidden}.moon{position:absolute;left:50%;top:42%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#fff3b8;color:#3a2f25;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.4}
-.pl{position:absolute;transform:translate(-50%,-50%);min-width:92px;padding:8px 10px;border-radius:12px;color:#fff;text-align:center;font-weight:700;line-height:1.35;border:2px solid transparent}.pl small{display:block;font-size:13px;font-weight:400}
-.ground{display:flex;align-items:flex-start;gap:4px;padding:10px 8px 12px;border-radius:0 0 14px 14px;background:#5c4632}.slot{flex:1 1 0;min-width:0;padding:6px 3px;border-radius:8px;background:#7a5f45;color:#fff;text-align:center;border:2px solid transparent}.slot.low{margin-top:20px}.slot b{display:block;font-size:14px;margin-bottom:4px}.slot.duo{flex-grow:1.7}.slot div{display:flex;justify-content:center;gap:3px}.slot i{flex:1 1 0;padding:2px 0;max-width:64px;border-radius:6px;font-style:normal;font-size:13px;font-weight:700;line-height:1.5}
-.dim{opacity:.25}.hit{border-color:#fff3b8!important}
-
-
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ground{gap:3px;padding:10px 5px 12px}.slot{padding:5px 1px;border-width:1px}.slot.low{margin-top:14px}.slot b span{display:none}.slot div{gap:2px}.slot i{display:grid;place-items:center;max-width:22px;height:42px;padding:0;writing-mode:vertical-rl;line-height:1.1}}
-@media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}.sky{height:300px}.moon{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:14px}.pl{min-width:78px;padding:6px;font-size:15px}}
+.seedmap{display:block;width:100%;max-width:680px;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff8e6;overflow:hidden;cursor:zoom-in}.seedmap svg{display:block;width:100%;height:auto}.seedmap:focus-visible,.zoom button:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16}.pl rect{stroke:transparent;stroke-width:8}.pl.hit rect{stroke:#fff3b8}
+.tip{margin:8px 0 0;text-align:center;font-weight:700;font-size:15px}
+.zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2a211a;overflow:hidden}.zoom::backdrop{background:#2a211a}
+.view{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}.view svg{width:min(100vw,calc(100dvh - 160px));height:auto;transform-origin:center}
+.zbar{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none}.zbar button{pointer-events:auto;min-width:52px;min-height:48px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -84,8 +84,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
   <p>打法很自由，不用固定站位，記住這張圖就好。點一個顏色，就會標出要丟的平台和會掉的草。</p>
   <div class="pick" id="pick" role="group" aria-label="選擇種子顏色"></div>
   <p class="say" id="say" aria-live="polite"></p>
-  <div class="sky" id="sky"><div class="moon">月亮<br>月妙</div></div>
-  <div class="ground" id="ground"></div>
+  <button type="button" class="seedmap" id="map" aria-label="放大種子位置圖"></button>
+  <p class="tip">點圖可以放大縮小</p>
   <p class="m" style="margin-top:10px">下排是最下層的草，最左邊是 10 號，最右邊是 1 號。寫兩個顏色的位置，左邊的草掉左邊的顏色，右邊的草掉右邊的顏色。</p>
 </section>
 
@@ -104,22 +104,52 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </section>
 <p class="m">資料來源：Edward 2026/12/24 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=79354&amp;snA=4748" target="_blank" rel="noopener noreferrer">巴哈姆特 安格斯的整理</a>、<a href="https://www.youtube.com/watch?v=YHZdxGDj2uI" target="_blank" rel="noopener noreferrer">瓜肉的月妙教學</a>。</p>
 </main>
+<dialog class="zoom" id="zoom" aria-label="種子位置圖">
+  <div class="view" id="view"></div>
+  <div class="zbar"><button type="button" id="zout" aria-label="縮小">－</button><button type="button" id="zin" aria-label="放大">＋</button><button type="button" id="zend">關閉</button></div>
+</dialog>
 <script>
 // 顏色：c＝底色、at＝平台名稱、x/y＝平台在示意圖的位置（%）、best＝只掉這個顏色的草
 const C={藍:{c:'#2b6fd6',at:'左上',x:34,y:14,best:1},綠:{c:'#2e7d32',at:'右上',x:66,y:14,best:9},黃:{c:'#8f6a00',at:'左中',x:16,y:46,best:3},紫:{c:'#6a2fa0',at:'右中',x:84,y:46,best:10},褐:{c:'#8a4b22',at:'左下',x:30,y:82,best:5},紫紅:{c:'#b8327f',at:'右下',x:70,y:82,best:7}};
 // 最下層的草，由左到右；第三欄 1＝凹下去的位置
 const G=[[10,['紫']],[9,['綠'],1],[8,['綠','紫']],[7,['紫紅'],1],[6,['藍','紫紅']],[5,['褐'],1],[4,['褐','綠']],[3,['黃'],1],[2,['藍','黃']],[1,['藍'],1]];
 const $=i=>document.getElementById(i),K=Object.keys(C);
-$('sky').insertAdjacentHTML('beforeend',K.map(k=>`<div class="pl" data-k="${k}" style="left:${C[k].x}%;top:${C[k].y}%;background:${C[k].c}">${k}色<small>${C[k].at}</small></div>`).join(''));
-$('ground').innerHTML=G.map(([n,k,l])=>`<div class="slot${l?' low':''}${k[1]?' duo':''}" data-k="${k.join(' ')}"><b>${n}<span> 號</span></b><div>${k.map(x=>`<i style="background:${C[x].c}">${x}</i>`).join('')}</div></div>`).join('');
+// 整張圖畫成一個 SVG，寬 1000；手機會整張等比例縮小，不會折行
+function draw(){
+  let x=0,h='<rect width="1000" height="590" fill="#24407c"/><circle cx="500" cy="265" r="105" fill="#fff3b8"/><text x="500" y="255" font-size="42" fill="#3a2f25">月亮</text><text x="500" y="307" font-size="42" fill="#3a2f25">月妙</text>';
+  h+=K.map(k=>{const X=C[k].x*10,Y=C[k].y*5.9;return `<g class="pl" data-k="${k}"><rect x="${X-115}" y="${Y-64}" width="230" height="128" rx="26" fill="${C[k].c}"/><text x="${X}" y="${Y-4}" font-size="48" fill="#fff">${k}色</text><text x="${X}" y="${Y+44}" font-size="38" fill="#fff">${C[k].at}</text></g>`}).join('');
+  h+='<rect y="590" width="1000" height="260" fill="#fff8e6"/>';
+  for(const [n,k,l] of G){const w=k[1]?127:82,t=l?730:676,m=x+w/2;
+    h+=`<rect x="${x}" y="${t}" width="${w+.5}" height="${850-t}" fill="#7a5f45"/><rect x="${x}" y="${t}" width="${w+.5}" height="12" fill="#3f9a4a"/>`;
+    // 兩個顏色時依字數分配左右位置
+    const W=k.map(c=>c.length*38),sum=W[0]+(W[1]||0)+(k[1]?8:0);let a=m-sum/2;
+    k.forEach((c,i)=>{h+=`<text class="seed" data-k="${c}" x="${a+W[i]/2}" y="${t-14}" font-size="38" fill="${C[c].c}">${c}</text>`;a+=W[i]+8});
+    h+=`<g class="num" data-k="${k.join(' ')}"><circle cx="${m}" cy="800" r="29" fill="#fff8e6"/><text x="${m}" y="813" font-size="36" fill="#3a2f25">${n}</text></g>`;x+=w}
+  return `<svg viewBox="0 0 1000 850" role="img" aria-label="六色平台與 10 個草位的種子位置圖">${h}</svg>`}
+$('map').innerHTML=draw();
 $('pick').innerHTML=K.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><span class="sw" style="background:${C[k].c}"></span>${k}色</button>`).join('');
 let on='';const all='六色平台：左邊由上到下是藍、黃、褐，右邊由上到下是綠、紫、紫紅。';
 function show(k){on=on===k?'':k;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===on));
-  document.querySelectorAll('.pl,.slot').forEach(e=>{const h=e.dataset.k.split(' ').includes(on);e.classList.toggle('dim',!!on&&!h);e.classList.toggle('hit',!!on&&h)});
+  document.querySelectorAll('.pl,.seed,.num').forEach(e=>{const h=e.dataset.k.split(' ').includes(on);e.classList.toggle('dim',!!on&&!h);e.classList.toggle('hit',!!on&&h)});
   if(!on){$('say').textContent=all;return}
   const o=G.filter(g=>g[1].includes(on)&&g[0]!==C[on].best).map(g=>g[0]+' 號'+(g[1][0]===on?'左邊':'右邊'));
   $('say').textContent=`${on}色：先打 ${C[on].best} 號，只掉這個顏色${o.length?'；'+o.join('、')+'也可能掉':''}。種在${C[on].at}平台。`}
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};$('say').textContent=all;
+// 點開看大圖：兩指縮放、拖曳、滑鼠滾輪、按鈕
+const D=$('zoom'),V=$('view'),P=new Map();let z=1,tx=0,ty=0;
+function put(){const g=V.firstElementChild,mx=Math.max(0,(g.clientWidth*z-V.clientWidth)/2),my=Math.max(0,(g.clientHeight*z-V.clientHeight)/2+80*(z>1));
+  tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty));g.style.transform=`translate(${tx}px,${ty}px) scale(${z})`}
+function zoomTo(n,cx=innerWidth/2,cy=innerHeight/2){n=Math.min(6,Math.max(1,n));const dx=cx-innerWidth/2,dy=cy-innerHeight/2,f=n/z;tx=dx-(dx-tx)*f;ty=dy-(dy-ty)*f;z=n;put()}
+$('map').onclick=()=>{V.innerHTML=$('map').innerHTML;P.clear();z=1;tx=ty=0;D.showModal();document.documentElement.style.overflow='hidden';put()};
+D.onclose=()=>{document.documentElement.style.overflow=''};
+$('zin').onclick=()=>zoomTo(z*1.5);$('zout').onclick=()=>zoomTo(z/1.5);$('zend').onclick=()=>D.close();
+V.onwheel=e=>{e.preventDefault();zoomTo(z*Math.exp(-e.deltaY/300),e.clientX,e.clientY)};
+V.onpointerdown=e=>{V.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])};
+V.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const q=[...P].find(([i])=>i!==e.pointerId)?.[1],c=[e.clientX,e.clientY];P.set(e.pointerId,c);
+  if(!q){tx+=c[0]-o[0];ty+=c[1]-o[1];put();return}
+  const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])||1;tx+=(c[0]-o[0])/2;ty+=(c[1]-o[1])/2;zoomTo(z*d(c,q)/d(o,q),(c[0]+q[0])/2,(c[1]+q[1])/2)};
+V.onpointerup=V.onpointercancel=e=>P.delete(e.pointerId);
+addEventListener('resize',()=>{if(D.open)put()});
 </script>
 <script src="guide-nav.js?v=1"></script>
 <script src="edward-nav.js?v=r202"></script>
