@@ -48,3 +48,40 @@
         }
     }
 })();
+
+// 冰雷大魔導「閃電連擊」消耗 MP：原站資料寫成百分比（16%～25%），改成固定點數（2026-12-19 玩家回報數據不對）。
+// 逐級數字取自艾靈森林 artalemaplestory.com 的技能資料（1～10 級 16、11～20 級 24、21～25 級 30，26～30 級每級少 1，30 級 25），尚未在遊戲內核對。
+(function fixChainLightningMp() {
+    if (typeof allProfessionsData === 'undefined') return;
+    const key = Object.keys(allProfessionsData).find(k => k.indexOf('冰雷大魔導') === 0); if (!key) return;
+    const mp = i => i <= 10 ? 16 : i <= 20 ? 24 : i <= 25 ? 30 : 55 - i;
+    for (const arr of Object.values(allProfessionsData[key].skills)) for (const s of arr) {
+        if (s.name !== '閃電連擊' || !s.levels) continue;
+        s.levels.forEach((lv, i) => {
+            if (!lv) return;
+            for (const f of ['effect', 'fullDescription']) if (typeof lv[f] === 'string') lv[f] = lv[f].replace(/(MP[:：]?\s*)\d+%/, '$1' + mp(i));
+        });
+    }
+})();
+
+// 暗影神偷「瞬身迴避」：比夜使者固定多 10%，1～30 級為 11%～40%（2026-12-28 站長確認）。夜使者維持 1%～30%。
+// 夜使者「忍術風影」：19 級起擊退 5 隻、25 級起 6 隻（2026-12-28 站長確認；原站資料寫 21、26 級）。
+(function fixThiefSkillNumbers() {
+    if (typeof allProfessionsData === 'undefined') return;
+    const edit = (jobKey, skillName, fn) => {
+        const key = Object.keys(allProfessionsData).find(k => k.indexOf(jobKey) === 0); if (!key) return;
+        for (const arr of Object.values(allProfessionsData[key].skills)) for (const s of arr) {
+            if (s.name !== skillName || !s.levels) continue;
+            s.levels.forEach((lv, i) => {
+                if (!lv) return;
+                for (const f of ['effect', 'fullDescription']) if (typeof lv[f] === 'string') lv[f] = fn(lv[f], i);
+            });
+        }
+    };
+    edit('暗影神偷', '瞬身迴避', (t, i) => t.replace(/(完全迴避機率[:：]?\s*)\d+%/, '$1' + (i + 10) + '%'));
+    edit('夜使者', '忍術風影', (t, i) => {
+        if (i < 19) return t;
+        const n = i >= 25 ? 6 : 5;
+        return t.replace(/(擊退數量[:：]?\s*)\d+/, '$1' + n).replace(/(最多擊退)\d+/, '$1' + n);
+    });
+})();

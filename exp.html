@@ -181,6 +181,7 @@ function calc(){syncIn();
     h=`<div class="res r3"><div><small>${L} 級升到 ${L+1} 級所需經驗</small><b>${nf(need(L))}</b></div><div><small>還差多少經驗${s.pct?`（已 ${s.pct}%）`:''}</small><b>${nf(s.remain)}</b></div><div><small>一場${mult!==1&&base>0?`（${nf(base)} × ${fx(mult,2)} 倍）`:''}</small><b>${ok?`${nf(e)} 經驗／${fx(mins,2)} 分`:'—'}</b></div></div>`;
     if(ok){
       const r1=s.remain/e,toT=cum(T2)-s.abs,r2=toT/e;
+      h+=speedBlk(pq,mult,e,mins);
       h+=`<div class="blk"><h3>① 升到下一級（${L} → ${L+1} 級）</h3><div class="res r3"><div><small>需要場數</small><b>${fx(r1,2)} 場</b></div><div class="big"><small>要跑滿幾場（進位）</small><b>${nf(Math.ceil(r1-1e-9))} 場</b></div><div><small>總時間</small><b>${fmtTime(Math.ceil(r1-1e-9)*mins)}</b></div></div></div>`;
       h+=`<div class="blk"><h3>② 到目標 ${T2} 級</h3><div class="res r3"><div><small>需要總經驗</small><b>${nf(toT)}</b></div><div class="big"><small>要跑幾場（進位）</small><b>${nf(Math.ceil(r2-1e-9))} 場</b><small>約 ${fx(r2,2)} 場</small></div><div><small>總時間</small><b>${fmtTime(Math.ceil(r2-1e-9)*mins)}</b></div></div></div>`;
       if(n>0){const tot=s.abs+n*e;let lv=200;if(tot<cum(200)){lv=1;for(let l=1;l<=200;l++){if(cum(l)<=tot)lv=l;else break}}
@@ -197,6 +198,17 @@ function calc(){syncIn();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fit=(p,L)=>L>=p.minLv&&L<=p.maxLv;
 const multKey=m=>m===3?'3x':m===4?'4x':'1x';
+// 每 10 分鐘經驗：自己的速度和瓜肉標準值比較（要自己填了「一場多久」才比）
+function speedBlk(pq,mult,e,mins){
+  const mine=e/mins*10,own=num($('pmin').value)>0;
+  let h=`<div class="blk"><h3>每 10 分鐘經驗</h3><div class="res r3"><div class="big"><small>${own?'你的速度':'照參考時間估算'}</small><b>${nf(Math.round(mine))}</b></div>`;
+  if(own&&pq&&pq.id!=='custom'){
+    const exact=mult===1||mult===3||mult===4,k=exact?multKey(mult):'1x',f=exact?1:mult,lo=pq['per10m'+k+'Min']*f*1e4,hi=pq['per10m'+k+'Max']*f*1e4;
+    if(lo>0&&hi>0){const note=pq['per10m'+k+'Note'];
+      h+=`<div><small>標準值（瓜肉）</small><b>${nf(Math.round(lo))}～${nf(Math.round(hi))}</b>${note?`<small>${esc(note)}</small>`:''}</div><div><small>比較結果</small><b>${mine>hi?'比標準快 '+fx((mine/hi-1)*100,0)+'%':mine<lo?'比標準慢 '+fx((1-mine/lo)*100,0)+'%':'在標準範圍內'}</b></div>`}
+  }
+  return h+'</div></div>';
+}
 function renderPQ(pq,L,mult){
   document.querySelectorAll('#pace button').forEach(b=>b.classList.toggle('on',b.dataset.p===PACE));
   if(pq&&pq.id!=='custom'){

@@ -199,9 +199,11 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
       <label class="chk" for="spOn"><input id="spOn" type="checkbox" checked>開精神強化（魔攻 +20）</label>
       <label class="f" for="rage">激勵（英雄的隊伍 Buff）
         <select id="rage"></select></label>
+      <label class="chk" for="dragonBuff" style="flex-wrap:nowrap"><input id="dragonBuff" type="checkbox"><span>龍王遠征隊的勝利<br>（魔攻 +40）</span></label>
+      <label class="chk" for="echo" style="flex-wrap:nowrap"><input id="echo" type="checkbox"><span>英雄的回響<br>（魔攻 +4%）</span></label>
       <label class="chk" for="magicCrash" style="opacity:.75"><input id="magicCrash" type="checkbox" disabled>魔消（魔防消除）<span style="color:var(--accent);font-weight:700;margin-left:6px">待 boa 補充</span></label>
     </div>
-    <p class="note">楓葉祝福：智力、幸運各加「基礎值」的 %，取整數，不吃裝備。精神強化：只有開或不開，開了魔攻 +20。激勵：依等級加魔攻（1~20 級各為 +1～+10），選「不開」就不算。</p>
+    <p class="note">楓葉祝福：智力、幸運各加「基礎值」的 %，取整數，不吃裝備。精神強化：只有開或不開，開了魔攻 +20。激勵：依等級加魔攻（1~20 級各為 +1～+10），選「不開」就不算。闇黑龍王遠征隊的勝利：打贏闇黑龍王的 1 小時 Buff，魔攻 +40。英雄的回響：40 分鐘內魔攻 +4%，這裡用「其他 Buff 都開完後的魔攻」乘 4%，小數捨去；乘的順序還沒在遊戲內核對，可能差幾點。</p>
   </section>
 
   <section id="results" class="card" aria-live="polite"></section>
@@ -235,6 +237,8 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
       <li>魔攻 = 智力 + 裝備魔攻 + buff，1 智力 = 1 魔攻。</li>
       <li>楓葉祝福：等級 10 / 20 / 30 = 基礎智力與基礎幸運的 5% / 10% / 15%，小數無條件捨去，不吃裝備。</li>
       <li>精神強化：魔攻 +20。</li>
+      <li>闇黑龍王遠征隊的勝利：魔攻 +40。</li>
+      <li>英雄的回響：其他 Buff 都算完後再 +4%，小數無條件捨去（計算順序尚未在遊戲內核對）。</li>
       <li>Buff 一律最後才開，不計入穿裝備的需求。</li>
     </ul>
     <h3>穿裝備</h3>
@@ -279,7 +283,7 @@ const SLOT_OVERALL = '套服', SLOT_TOP = '上衣', SLOT_BOTTOM = '褲子', SLOT
 function solve(items, cfg) {
   const pool = cfg.pool;
   const ringCap = cfg.ringCap || 4;
-  const spirit = cfg.spirit || 0, mw = cfg.mwPct || 0;
+  const spirit = cfg.spirit || 0, mw = cfg.mwPct || 0, echoPct = cfg.echoPct || 0;
   // 自動判定「一開始就穿著」：該部位只有一件、沒有需求（套服/上衣/褲子除外，因為它們互相排斥）
   const slotCount = {};
   items.forEach(i => { slotCount[i.slot] = (slotCount[i.slot] || 0) + 1; });
@@ -389,6 +393,8 @@ function solve(items, cfg) {
       const equipMag = fx.mag + worn.reduce((a, i) => a + (vars[i].mag || 0), 0);
       const mwInt = Math.floor(baseInt * mw / 100), mwLuk = Math.floor(baseLuk * mw / 100);
       const magBase = fInt + equipMag;
+      const beforeEcho = magBase + spirit + mwInt;
+      const echoMag = Math.floor(beforeEcho * echoPct / 100); // 英雄的回響：其他 Buff 都算完後再加 %
       // 還原穿戴順序
       const steps = []; let cur = k;
       while (parent.get(cur)) {
@@ -404,7 +410,7 @@ function solve(items, cfg) {
       });
       best.set(k, {
         baseLuk: L, baseInt, finalInt: fInt, finalLuk: fLuk, equip: worn.map(i => vars[i]), fixedItems: fixed,
-        magBase, spiritVal: spirit, mwInt, mwLuk, mag: magBase + spirit + mwInt,
+        magBase, spiritVal: spirit, mwInt, mwLuk, echoMag, mag: beforeEcho + echoMag,
         steps, startInt: baseInt + fx.int, startLuk: baseLuk + fx.luk
       });
     }
@@ -471,22 +477,22 @@ const DEFAULT_ITEMS = [
   const KEY = 'maple-calc-v2';
   const INIT_POINTS = 25, LUK_MIN = 4;
   const clone = o => JSON.parse(JSON.stringify(o));
-  const DEFAULT_STATE = () => ({ level: 175, str: 4, dex: 4, int: 868, luk: 19, mw: 20, spOn: true, rage: 0, reassign: true, nSets: 2, neck2: false, items: clone(DEFAULT_ITEMS) });
+  const DEFAULT_STATE = () => ({ level: 175, str: 4, dex: 4, int: 868, luk: 19, mw: 20, spOn: true, rage: 0, dragonBuff: false, echo: false, reassign: true, nSets: 2, neck2: false, items: clone(DEFAULT_ITEMS) });
   let S = DEFAULT_STATE();
 
   // 激勵（英雄）各等級增加的魔力（魔改版數值，來自技能模擬器的配點資料）
   const RAGE_MAG = [0,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10];
   $('rage').innerHTML = '<option value="0">不開</option>' + RAGE_MAG.slice(1).map((v, i) => `<option value="${i + 1}">等級 ${i + 1}（魔攻 +${v}）</option>`).join('');
-  function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && Array.isArray(o.items)) S = Object.assign(DEFAULT_STATE(), o); if (![10, 20, 30].includes(S.mw)) S.mw = 20; if (![2, 3, 4].includes(S.nSets)) S.nSets = 2; S.reassign = S.reassign !== false; S.neck2 = S.neck2 === true; } } catch (e) {} }
+  function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && Array.isArray(o.items)) S = Object.assign(DEFAULT_STATE(), o); if (![10, 20, 30].includes(S.mw)) S.mw = 20; if (![2, 3, 4].includes(S.nSets)) S.nSets = 2; S.reassign = S.reassign !== false; S.neck2 = S.neck2 === true; S.dragonBuff = S.dragonBuff === true; S.echo = S.echo === true; } } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   function pushInputs() {
     ['level', 'str', 'dex', 'int', 'luk'].forEach(k => $(k).value = S[k]);
-    $('mw').value = String(S.mw); $('spOn').checked = S.spOn; $('rage').value = String(S.rage || 0); $('reassign').checked = S.reassign; $('nSets').value = String(S.nSets); $('neck2').checked = S.neck2;
+    $('mw').value = String(S.mw); $('spOn').checked = S.spOn; $('rage').value = String(S.rage || 0); $('dragonBuff').checked = S.dragonBuff; $('echo').checked = S.echo; $('reassign').checked = S.reassign; $('nSets').value = String(S.nSets); $('neck2').checked = S.neck2;
   }
   function pullInputs() {
     ['level', 'str', 'dex', 'int', 'luk'].forEach(k => S[k] = +$(k).value || 0);
-    S.mw = +$('mw').value; S.spOn = $('spOn').checked; S.rage = +$('rage').value || 0; S.reassign = $('reassign').checked; S.nSets = +$('nSets').value; S.neck2 = $('neck2').checked;
+    S.mw = +$('mw').value; S.spOn = $('spOn').checked; S.rage = +$('rage').value || 0; S.dragonBuff = $('dragonBuff').checked; S.echo = $('echo').checked; S.reassign = $('reassign').checked; S.nSets = +$('nSets').value; S.neck2 = $('neck2').checked;
   }
 
   function points() {
@@ -500,7 +506,7 @@ const DEFAULT_ITEMS = [
   function runSet(filter, p) {
     const items = S.items.filter(filter).map(i => ({ ...i }));
     return solve(items, { pool: p.pool, curLuk: S.luk, lukMin: LUK_MIN, reassign: S.reassign,
-      spirit: (S.spOn ? 20 : 0) + (RAGE_MAG[S.rage] || 0), mwPct: S.mw / 2, neck2: S.neck2 });
+      spirit: (S.spOn ? 20 : 0) + (RAGE_MAG[S.rage] || 0) + (S.dragonBuff ? 40 : 0), mwPct: S.mw / 2, echoPct: S.echo ? 4 : 0, neck2: S.neck2 });
   }
   function stepsTable(r) {
     const rows = r.steps.map((s, i) => `<tr><td class="n">${i + 1}</td><td>${esc(s.item.slot)}</td><td>${esc(s.item.name)}</td>
@@ -510,6 +516,8 @@ const DEFAULT_ITEMS = [
     if (S.mw) buffs.push(`<tr class="buff"><td class="n">★</td><td colspan="3">最後開 楓葉祝福 等級 ${S.mw}（${S.mw / 2}%）</td><td></td><td></td><td class="n">智力 +${r.mwInt}</td></tr>`);
     if (S.spOn) buffs.push(`<tr class="buff"><td class="n">★</td><td colspan="3">最後開 精神強化</td><td></td><td></td><td class="n">魔攻 +20</td></tr>`);
     if (S.rage) buffs.push(`<tr class="buff"><td class="n">★</td><td colspan="3">最後開 激勵 等級 ${S.rage}</td><td></td><td></td><td class="n">魔攻 +${RAGE_MAG[S.rage]}</td></tr>`);
+    if (S.dragonBuff) buffs.push(`<tr class="buff"><td class="n">★</td><td colspan="3">最後開 闇黑龍王遠征隊的勝利</td><td></td><td></td><td class="n">魔攻 +40</td></tr>`);
+    if (S.echo) buffs.push(`<tr class="buff"><td class="n">★</td><td colspan="3">最後開 英雄的回響（+4%）</td><td></td><td></td><td class="n">魔攻 +${r.echoMag}</td></tr>`);
     return `<div class="scroll"><table>
       <tr><th class="n">順序</th><th>部位</th><th>裝備</th><th></th><th class="n">需求 智/幸</th><th class="n">穿前 智/幸</th><th class="n">穿後 智/幸</th></tr>
       <tr><td class="n">0</td><td colspan="3">起始（只有一件且沒有需求的裝備先穿上）</td><td></td><td></td><td class="n">${r.startInt} / ${r.startLuk}</td></tr>
@@ -592,7 +600,7 @@ const DEFAULT_ITEMS = [
   let timer;
   function refresh(now) { renderPoints(); clearTimeout(timer); timer = setTimeout(() => { renderResults(); save(); }, now ? 0 : 250); }
 
-  document.querySelectorAll('#level,#str,#dex,#int,#luk,#mw,#spOn,#rage,#reassign').forEach(el => {
+  document.querySelectorAll('#level,#str,#dex,#int,#luk,#mw,#spOn,#rage,#dragonBuff,#echo,#reassign').forEach(el => {
     el.addEventListener('input', () => { pullInputs(); refresh(); });
     el.addEventListener('change', () => { pullInputs(); refresh(); });
   });
