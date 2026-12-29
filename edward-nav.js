@@ -49,12 +49,13 @@
   var cur=location.pathname.split('/').pop();
   // 全站搜尋
   if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=11';document.head.appendChild(sj)}
-  // 側邊欄：不捲動，全部工具平均分配整個高度；螢幕矮就自動縮小圖示、再矮就只留圖示
-  var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
-  '#edward-rail a{flex:1 1 0;min-height:0;max-height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#86745f;font-size:11px;font-weight:700;line-height:1.2;text-align:center;border:1px solid transparent;overflow:hidden;padding:0 1px}'+
+  // 側邊欄（2026-12-29 Edward）：圖示固定大小、名稱完整顯示；放不下就往下滑，底部有箭頭提示。螢幕夠高時才平均撐開
+  var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
+  '#edward-rail::-webkit-scrollbar{display:none}#edward-rail.more::after{content:"";position:sticky;bottom:-8px;flex:none;height:44px;margin-top:-46px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23a4602a\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M6 9l6 6 6-6\'/%3E%3C/svg%3E") center bottom 4px/20px no-repeat,linear-gradient(#f4e8cf00,#f4e8cf 60%)}'+
+  '#edward-rail a{flex:1 0 auto;min-height:68px;max-height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#86745f;font-size:11px;font-weight:700;line-height:1.2;text-align:center;border:1px solid transparent;padding:4px 1px}'+
   '#edward-rail a:hover{background:#fffaf0}#edward-rail a.on{background:#fffaf0;color:#a4602a;border-color:#a4602a}'+
-  '#edward-rail .ic{flex:0 1 auto;width:clamp(24px,5.4vh,40px);height:clamp(24px,5.4vh,40px);display:flex;align-items:center;justify-content:center}#edward-rail .ic img,#edward-rail .ic svg{width:100%;height:100%;object-fit:contain;display:block}'+
-  '#edward-rail .tx{display:block;max-width:100%;overflow:hidden;text-wrap:balance}'+
+  '#edward-rail .ic{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center}#edward-rail .ic img,#edward-rail .ic svg{width:100%;height:100%;object-fit:contain;display:block}'+
+  '#edward-rail .tx{display:block;max-width:100%;text-wrap:balance}'+
   'body{padding-left:76px!important;box-sizing:border-box}'+
   'html{overflow-x:hidden;overscroll-behavior-x:none;max-width:100%}body{overflow-x:clip;overscroll-behavior-x:none;max-width:100%}html,body{touch-action:pan-y pinch-zoom}.tw,.list,.table-wrap,table,pre,[style*="overflow"]{touch-action:pan-x pan-y pinch-zoom}'+
   /* 統一版面寬度（2026-11-18 Edward：有的頁面寬、有的窄、沒對齊）：所有頁面的內容欄一律最寬 1200px、置中 */
@@ -62,8 +63,8 @@
   '#backToTopBtn{font-size:0!important;width:52px!important;height:52px!important;bottom:28px!important}#backToTopBtn::before{content:"";width:22px;height:22px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23fffaf0\' stroke-width=\'2.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M12 19V6M6 12l6-6 6 6\'/%3E%3C/svg%3E")}'+
   '@media(min-width:701px){#backToTopBtn,.fab{right:calc(max(76px,(100vw - 1200px)/2) + 16px)!important}}'+
 '@media(min-width:701px){body{box-sizing:border-box!important;padding-left:76px!important;padding-right:76px!important}header.ed-host,header.tt-header,body>header,body>main,main.tt-main,.bar-in,#ed-sub,.ig-footer,#edward-updates,#edward-board,#edward-refs,.page-container,#buildNotes,body>.container,#buildTableCard{width:100%;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}header.tt-header{max-width:none!important;width:auto}}'+
-  '@media(max-height:640px){#edward-rail a{font-size:10px}#edward-rail .tx{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}}'+
-  '@media(max-height:520px){#edward-rail .tx{display:none}}'+
+  /* 小號必去等沒有自己留白的頁面：補 16px，內容才不會被側邊欄蓋住 */
+  '@media(min-width:701px){body>.wrap{box-sizing:border-box;padding-left:16px;padding-right:16px}}'+
   '@media(max-width:700px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}'+
   '@media(max-width:700px){#edward-rail{display:none}body{padding-left:0!important;padding-top:60px!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -79,6 +80,11 @@
   fixPad();if(mq.addEventListener)mq.addEventListener('change',fixPad);
   var nav=document.createElement('nav');nav.id='edward-rail';nav.setAttribute('aria-label','選擇工具');
   nav.innerHTML=TOOLS.filter(function(t){return !t.hide}).map(function(t){return '<a href="'+t.href+'" title="'+t.name+'" class="'+(t.match.indexOf(cur)>=0?'on':'')+'"><span class="ic">'+t.icon+'</span><span class="tx">'+t.name+'</span></a>'}).join('');
+
+  // 選單還能往下滑時顯示箭頭；進頁面時把目前的工具捲到看得見的位置（只捲選單，不動頁面）
+  function railMore(){nav.classList.toggle('more',nav.scrollHeight-nav.clientHeight-nav.scrollTop>4)}
+  function railShow(){var on=nav.querySelector('a.on');if(on)nav.scrollTop=on.offsetTop-(nav.clientHeight-on.offsetHeight)/2;railMore()}
+  nav.addEventListener('scroll',railMore,{passive:true});window.addEventListener('resize',railMore);window.addEventListener('load',function(){setTimeout(railShow,60)});
 
   // 每個頁面最下面都放「聰明理財」介紹與 IG（頁面本身已經有就不重複放）
   function addPromo(){
