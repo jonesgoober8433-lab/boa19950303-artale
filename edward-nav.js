@@ -16,6 +16,7 @@
     ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
     ,{id:'temple',name:'時間神殿',href:'temple.html',match:['temple.html'],hide:1,icon:''}
     ,{id:'archive',name:'舊版存檔',href:'archive.html',match:['archive.html'],hide:1,icon:''}
+    ,{id:'iphone',name:'放到手機桌面',href:'iphone.html',match:['iphone.html'],hide:1,g:'cmd',icon:''}
     ,{id:'fx',name:'匯率換算',href:'fx.html',match:['fx.html'],hide:1,g:'cmd',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h8l-2-2M16 14H8l2 2"/></svg>'}
   ];
   // ---- 圖示（彩色方章：每個工具一個顏色）
@@ -30,12 +31,13 @@
    mule:[['m','M50 14L60 38L86 40L66 57L72 83L50 69L28 83L34 57L14 40L40 38Z'],['dot','M50 45a7 7 0 1 0 .01 0z']],
    temple:[['m','M28 18h44v8H28z'],['m','M28 74h44v8H28z'],['m','M34 26c0 14 10 18 16 24c-6 6-16 10-16 24h32c0-14-10-18-16-24c6-6 16-10 16-24z'],['d','M42 34h16M44 70h12']],
    sanyao:[['m','M50 11L55 23L67 28L55 33L50 45L45 33L33 28L45 23Z'],['m','M28 49L33 61L45 66L33 71L28 83L23 71L11 66L23 61Z'],['m','M72 49L77 61L89 66L77 71L72 83L67 71L55 66L67 61Z'],['d','M50 60v0']],
+   iphone:[['m','M36 14h28a7 7 0 0 1 7 7v58a7 7 0 0 1-7 7H36a7 7 0 0 1-7-7V21a7 7 0 0 1 7-7z'],['d','M44 22h12M50 38v24M38 50h24']],
    fx:[['m','M50 22a28 28 0 1 0 .01 0z'],['d','M35 43h27l-6-6M65 57H38l6 6']],
    news:[['m','M20 40H36L70 22V74L36 58H20Z'],['m','M28 60H40L45 82H34Z'],['l','M78 38Q86 48 78 58']],
    boss:[['m','M26 40L18 16L38 28H62L82 16L74 40V62L62 82H38L26 62Z'],['dot','M39 44a5 5 0 1 0 .01 0z'],['dot','M61 44a5 5 0 1 0 .01 0z'],['d','M38 66l6-5 6 5 6-5 6 5']],
    start:[['m','M50 56C32 58 22 46 22 30c18 0 28 8 28 26z'],['m','M50 48C50 30 62 18 80 18c0 20-12 32-30 30z'],['d','M50 82V46'],['l','M28 82h44']]
   };
-  var PAL={archive:['#c9a27a','#7a4a2a'],mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],sanyao:['#8fb0ea','#3f4fa0'],start:['#b8d98a','#4f7f2a'],boss:['#e8896b','#8e2a1c'],news:['#7fa3cf','#2f4a6d']};
+  var PAL={iphone:['#8fc3d8','#2f5f8a'],archive:['#c9a27a','#7a4a2a'],mule:['#f0b9a0','#b4552f'],sim:['#e6c48e','#a4602a'],map:['#9bbf7a','#4d7a36'],acc:['#e59a6b','#a8392b'],magic:['#b99ae0','#6b3f86'],exp:['#8fc3d8','#2f5f8a'],cmd:['#a8a39a','#4f4a43'],temple:['#7fc2b4','#2f6f68'],fx:['#e6c860','#9a7a1c'],sanyao:['#8fb0ea','#3f4fa0'],start:['#b8d98a','#4f7f2a'],boss:['#e8896b','#8e2a1c'],news:['#7fa3cf','#2f4a6d']};
   function ICON(id){
     var c=PAL[id],gid='ni_'+id;
     var g=G[id].map(function(x){var r=x[0],d=x[1];
@@ -211,13 +213,13 @@
 
 
   // ---- 合併的工具：頁內分頁（練功計算＝命中計算＋升級時間；小工具＝快捷指令＋匯率換算）
-  var SUBTABS={'acc.html':'acc','exp.html':'acc','cmd.html':'cmd','fx.html':'cmd'};
-  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級・組隊','exp.html','exp']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx']]};
+  var SUBTABS={'acc.html':'acc','exp.html':'acc','cmd.html':'cmd','fx.html':'cmd','iphone.html':'cmd'};
+  var SUBGROUPS={acc:[['命中計算','acc.html','acc'],['升級・組隊','exp.html','exp']],cmd:[['快捷指令','cmd.html','cmd'],['匯率換算','fx.html','fx'],['放到桌面','iphone.html','iphone']]};
   function addSubTabs(){
     var g=SUBTABS[cur];if(!g||document.getElementById('ed-sub'))return;
     var h=document.querySelector('h1');if(!h)return;var anchor=h.closest('header')||h;
-    var st=document.createElement('style');st.textContent='@media(min-width:701px) and (max-width:1180px){body #ed-sub{margin-top:66px}}#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .sl{white-space:nowrap}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}}';document.head.appendChild(st);
-    var d=document.createElement('div');d.id='ed-sub';
+    var st=document.createElement('style');st.textContent='@media(min-width:701px) and (max-width:1180px){body #ed-sub{margin-top:66px}}#ed-sub{max-width:1050px;margin:12px auto 0;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}#ed-sub a{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;border:2px solid #a4602a;background:#fffaf0;color:#a4602a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(120,88,48,.45);transition:transform .15s}#ed-sub a:hover{transform:translateY(-2px)}#ed-sub a.on{background:#a4602a;color:#fffaf0;box-shadow:0 6px 14px -6px rgba(120,88,48,.7)}#ed-sub .sl{white-space:nowrap}#ed-sub .si{width:34px;height:34px;flex:none;display:inline-flex}#ed-sub .si svg,#ed-sub .si img{width:100%;height:100%;display:block}#ed-sub a.on .si{background:#fffaf0;border-radius:9px;padding:2px}@media(max-width:700px){#ed-sub{padding:0 12px;margin-top:10px;gap:8px}#ed-sub a{flex:1 1 0;min-width:0;padding:8px 10px;font-size:16px;gap:8px;max-width:none}#ed-sub .si{width:28px;height:28px}#ed-sub.n3 a{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;font-size:15px;text-align:center}}@media(min-width:701px){#ed-sub.n3 a{flex-basis:170px}}';document.head.appendChild(st);
+    var d=document.createElement('div');d.id='ed-sub';if(SUBGROUPS[g].length>2)d.className='n3';
     d.innerHTML=SUBGROUPS[g].map(function(t){var tl=TOOLS.filter(function(x){return x.id===t[2]})[0];var ic=tl?tl.icon.split('ni_'+t[2]).join('nt_'+t[2]):'';return '<a href="'+t[1]+'" class="'+(t[1]===cur?'on':'')+'"><span class="si">'+ic+'</span><span class="st">'+t[0].split('・').map(function(s,i,a){return '<span class="sl">'+s+(i<a.length-1?'・':'')+'</span>'}).join('')+'</span></a>'}).join('');
     anchor.parentNode.insertBefore(d,anchor);
   }

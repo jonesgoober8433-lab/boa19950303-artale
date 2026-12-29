@@ -25,7 +25,7 @@ h2{margin:0;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}h3{margin:0;font
 p{margin:0}.m{color:var(--muted);font-size:14px}a{color:var(--accent)}
 button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
 /* 三個版本切換 */
-.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
 .views button{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);text-align:left}
 .views svg{width:46px;height:46px;flex:none}.views b{display:block;font-size:18px;line-height:1.35}.views span span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
 .views button[aria-selected=true]{border-color:var(--accent);background:var(--soft)}
@@ -81,8 +81,17 @@ a.tr:hover{background:var(--soft)}.tr b{line-height:1.35}.tr time{font-size:14px
 .box ol{margin:0;padding:0;list-style:none}.box ol li{display:grid;grid-template-columns:5.6em auto minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.box ol small{color:var(--muted);font-size:14px;white-space:nowrap}
 .box ul{margin:0;padding-left:1.2em}.box ul li{margin:6px 0}
 .foot{margin-top:22px}
-@media(max-width:1100px){.tr{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 16px}.tr b{grid-area:1/1}.tr .go{grid-area:1/2}.tr time{grid-area:2/1/3/3}.tr .trk{grid-area:3/1/4/3;height:24px}.axis{padding:2px 16px}.axis .trk{grid-area:1/1/2/3}.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{columns:2}.grid,.day .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#copyLink{margin-top:8px;min-height:40px;padding:6px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;font-size:15px}
+/* 4 推薦禮包 */
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.pk{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.pk>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pk .wc{flex:none;color:var(--red);font-weight:700;font-size:19px;white-space:nowrap}.pk .who{color:var(--muted);font-size:14px;font-weight:700}.pk .sum{margin:8px 0}
+.pk ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.65}.pk details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.pk summary{min-height:32px;color:var(--accent);font-weight:700;cursor:pointer}.pk h4{margin:10px 0 2px;font-size:15px}
+.pk .o{margin-top:8px;font-size:14px}.pk .left{color:var(--red);font-size:14px;font-weight:700}
+@media(max-width:1100px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}.tr{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 16px}.tr b{grid-area:1/1}.tr .go{grid-area:1/2}.tr time{grid-area:2/1/3/3}.tr .trk{grid-area:3/1/4/3;height:24px}.axis{padding:2px 16px}.axis .trk{grid-area:1/1/2/3}.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{columns:2}.grid,.day .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
+ .views{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .packs{grid-template-columns:minmax(0,1fr)}
  .views{gap:8px}.views button{flex-direction:column;gap:4px;padding:10px 4px;text-align:center}.views svg{width:38px;height:38px}.views b{font-size:16px}.views span span{display:none}
  .bar input{width:100%}.raw a{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px}.raw a span:nth-child(2){grid-column:1/-1;grid-row:2}
  .weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{columns:1}.two{grid-template-columns:minmax(0,1fr)}
@@ -95,19 +104,23 @@ a.tr:hover{background:var(--soft)}.tr b{line-height:1.35}.tr time{font-size:14px
 <header>
   <h1>改版公告</h1>
   <p class="m">依 Artale 官方公告整理。最後更新：<span id="upd"></span></p>
+  <button type="button" id="copyLink" aria-live="polite">複製此頁網址</button>
 </header>
 <main>
   <div class="views" role="tablist" aria-label="選擇公告版本">
     <button type="button" role="tab" id="t-raw" aria-controls="p-raw" data-v="raw"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#4f6f9a"/><path d="M14 10h14l7 7v21H14z" fill="#fffaf0"/><path d="M28 10v7h7" fill="none" stroke="#4f6f9a" stroke-width="2"/><path d="M18 23h13M18 28h13M18 33h8" stroke="#4f6f9a" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>原版公告</b><span>官方連結與日期</span></span></button>
     <button type="button" role="tab" id="t-full" aria-controls="p-full" data-v="full"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#3f6b2c"/><rect x="10" y="11" width="28" height="26" rx="3" fill="#fffaf0"/><path d="M10 18h28M10 24.5h28M10 31h28M20 18v19" stroke="#3f6b2c" stroke-width="2.2"/></svg><span><b>完整統整</b><span>五大類分開看</span></span></button>
     <button type="button" role="tab" id="t-easy" aria-controls="p-easy" data-v="easy"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#a8392b"/><rect x="11" y="11" width="26" height="27" rx="4" fill="#fffaf0"/><path d="m16 19 2.5 2.5 4-4.500M16 30l2.500 2.500 4-4.500" fill="none" stroke="#a8392b" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 20h6M27 31h6" stroke="#a8392b" stroke-width="2.600" stroke-linecap="round"/></svg><span><b>懶人包</b><span>每天、每週做什麼</span></span></button>
+    <button type="button" role="tab" id="t-pack" aria-controls="p-pack" data-v="pack"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#6b3f86"/><path d="M12 23h24v14H12zM10 16h28v7H10z" fill="#fffaf0"/><path d="M24 16v21M24 16c-9 0-9-7-4-6 3 .6 4 6 4 6zm0 0c9 0 9-7 4-6-3 .6-4 6-4 6z" fill="none" stroke="#6b3f86" stroke-width="2.4"/><path d="M24 15c-9 0-9-7-4-6 3 .6 4 6 4 6zm0 0c9 0 9-7 4-6-3 .6-4 6-4 6z" fill="none" stroke="#fffaf0" stroke-width="2.2"/></svg><span><b>推薦禮包</b><span>練等、分身買什麼</span></span></button>
   </div>
   <section id="p-raw" role="tabpanel" aria-labelledby="t-raw" hidden></section>
   <section id="p-full" role="tabpanel" aria-labelledby="t-full" hidden></section>
   <section id="p-easy" role="tabpanel" aria-labelledby="t-easy" hidden></section>
+  <section id="p-pack" role="tabpanel" aria-labelledby="t-pack" hidden></section>
   <p class="m foot">時間都是台灣時間；「維護前」以當天 08:00 計算。內容如有出入，以<a href="https://artale.live/tw/news" target="_blank" rel="noopener noreferrer">官方公告</a>為準。</p>
 </main>
 <script src="news-data.js?v=20261229b"></script>
+<script src="news-packs.js?v=20261229"></script>
 <script>
 (function(){
 const N=window.NEWS,$=i=>document.getElementById(i),U='https://artale.live/tw/news/',CATS=['更新','活動','購物商場','維護','制裁'];
@@ -178,8 +191,21 @@ $('p-easy').innerHTML=`<div class="hero"><h2>${E.title}懶人包</h2><p>每日�
  <section class="box tips"><h2>小提醒</h2><ul>${E.tips.map(t=>`<li>${bold(t)}</li>`).join('')}</ul></section></div>`;
 if(!E.groups.some(g=>g.items.some(live)))$('p-easy').innerHTML='<p class="none">這一檔活動都結束了，下次改版後更新。</p>';
 
-// 切換版本。#raw／#full／#easy 可直接分享；#full/代號、#easy/代號 會跳到那個活動（時間軸 ⇄ 怎麼完成）
-const V=['raw','full','easy'];
+// 4 推薦禮包：等級對象篩選；有 end 的過期自動收起
+const PK=window.NEWS_PACKS.filter(x=>!x.end||T(x.end)>now),PG=[['all','全部'],['lv60','60 等以下'],['lv100plus','100～119 等以下'],['open','沒有等級上限']];let pg='all';
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function packs(){$('p-pack').innerHTML=`<div class="pills">${PG.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${g[0]===pg}">${g[1]}（${PK.filter(x=>g[0]==='all'||x.levelGroup===g[0]).length}）</button>`).join('')}</div>
+  <div class="packs">${PK.filter(x=>pg==='all'||x.levelGroup===pg).map(x=>{const e=x.end&&left(x.end);
+   return `<article class="pk"><div><h3>${x.name}</h3><span class="wc">${x.priceWC.toLocaleString('en-US')} WC</span></div><p class="who">${x.levelLimit}，限購 ${x.buyLimit} 次</p>${e?`<p class="left">${e[0]}</p>`:''}<p class="sum">${x.summary}</p>${ul(x.items)}${x.milestones?`<details><summary>看升級後還能開什麼</summary>${x.milestones.map(m=>`<h4>${m.boxName}</h4>${ul(m.items)}`).join('')}</details>`:''}${x.source?`<p class="o"><a href="${x.source.url}" target="_blank" rel="noopener noreferrer">官方原文</a></p>`:''}</article>`}).join('')}</div>
+  <p class="m foot">WC＝World Coin。禮包都不可交易。沒有附官方原文的禮包，整理自<a href="https://gualow-artale.gualow.workers.dev/?view=packages" target="_blank" rel="noopener noreferrer">瓜肉</a>，價格與內容以遊戲內商城為準。</p>`}
+$('p-pack').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;pg=b.dataset.g;packs();$('p-pack').querySelector(`[data-g="${pg}"]`).focus({preventScroll:true})};packs();
+
+// 複製目前分頁的網址
+$('copyLink').onclick=async e=>{const b=e.currentTarget,u=location.href.split('#')[0]+(location.hash||'#'+cur());
+  try{await navigator.clipboard.writeText(u);b.textContent='已複製網址';setTimeout(()=>b.textContent='複製此頁網址',2000)}catch(_){prompt('請複製這個網址：',u)}};
+
+// 切換版本。#raw／#full／#easy／#pack 可直接分享；#full/代號、#easy/代號 會跳到那個活動（時間軸 ⇄ 怎麼完成）
+const V=['raw','full','easy','pack'];
 function go(v){V.forEach(k=>{$('p-'+k).hidden=k!==v;const t=$('t-'+k);t.setAttribute('aria-selected',k===v);t.tabIndex=k===v?0:-1})}
 const cur=()=>{const v=location.hash.slice(1).split('/')[0];return V.includes(v)?v:'easy'};
 function route(){const v=cur(),k=location.hash.split('/')[1];
@@ -189,10 +215,10 @@ function route(){const v=cur(),k=location.hash.split('/')[1];
 document.querySelector('main').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();history.pushState(null,'',a.getAttribute('href'));route()});
 const pick=v=>{history.replaceState(null,'','#'+v);go(v)};
 document.querySelector('.views').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.v)};
-document.querySelector('.views').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const v=V[(V.indexOf(cur())+d+3)%3];pick(v);$('t-'+v).focus()};
+document.querySelector('.views').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const v=V[(V.indexOf(cur())+d+V.length)%V.length];pick(v);$('t-'+v).focus()};
 addEventListener('popstate',route);route();if(location.hash.includes('/'))addEventListener('load',()=>setTimeout(route,300));
 })();
 </script>
-<script src="edward-nav.js?v=r203"></script>
+<script src="edward-nav.js?v=r204"></script>
 </body>
 </html>

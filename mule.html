@@ -57,14 +57,11 @@
       <button class="nav-tab" data-view="mules" title="快捷鍵 4">
         <span class="nav-num">04</span> 祝福機養成
       </button>
-      <button class="nav-tab" data-view="packages" title="快捷鍵 5">
-        <span class="nav-num">05</span> 推薦禮包
+      <button class="nav-tab" data-view="calc" title="快捷鍵 5">
+        <span class="nav-num">05</span> DPM 計算機
       </button>
-      <button class="nav-tab" data-view="calc" title="快捷鍵 6">
-        <span class="nav-num">06</span> DPM 計算機
-      </button>
-      <button class="nav-tab" data-view="pq" title="快捷鍵 7">
-        <span class="nav-num">07</span> 組隊任務
+      <button class="nav-tab" data-view="pq" title="快捷鍵 6">
+        <span class="nav-num">06</span> 組隊任務
       </button>
     </nav>
 
@@ -158,6 +155,7 @@
   <div class="gl-credit">
     <strong>資料來源：瓜肉</strong>
     <a href="https://gualow-artale.gualow.workers.dev/" target="_blank" rel="noopener noreferrer">瓜肉原站</a>
+    <button type="button" id="copyLinkBtn" aria-live="polite">複製此頁網址</button>
   </div>
   <main class="app-shell">
     <!-- Subtle Live Visitor Stats Bar -->
@@ -375,7 +373,7 @@
           </div>
           <div class="mule-header-right">
             <button class="mule-pkg-jump-btn" id="goPqBtn" type="button">🧭 組隊任務效率表 →</button>
-            <button class="mule-pkg-jump-btn" id="goPackagesBtn" type="button">🎁 練等推薦禮包 →</button>
+            <a class="mule-pkg-jump-btn" href="news.html#pack" style="text-decoration:none">🎁 練等推薦禮包 →</a>
             <div class="mule-ref-note">
               <div>大部分參考資料 : 呆小笨祝福機養成影片</div>
               <div class="mule-ref-sub">
@@ -478,35 +476,6 @@
             <span>120 等以上：<strong>10 日</strong></span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 5: 推薦禮包 ==================== -->
-    <section class="view" id="view-packages">
-      <div class="packages-toolbar glass-panel">
-        <div>
-          <div class="eyebrow">RECOMMENDED PACKAGES</div>
-          <h2 class="panel-title">新手＆分身練等推薦禮包</h2>
-        </div>
-        <div class="packages-toolbar-right">
-          <div class="segmented" id="packageFilter">
-            <button class="seg-btn active" data-pkg-filter="all">全部禮包 (9)</button>
-            <button class="seg-btn" data-pkg-filter="lv60">60 等以下 (4)</button>
-            <button class="seg-btn" data-pkg-filter="lv100plus">100~119 等以下 (2)</button>
-            <button class="seg-btn" data-pkg-filter="open">無等級上限 (3)</button>
-          </div>
-          <div class="packages-meta-note">價格單位：WC (World Coin)｜全禮包皆不可交易<br>12/15 官方公告：新增 3 個禮包；「每週突襲重置獎勵通行證」已結束販售（已購者可用到 2027/1/5 維護前）</div>
-        </div>
-      </div>
-
-      <div class="packages-group" id="packagesCompactWrap">
-        <div class="packages-sec-heading">精選支援禮包</div>
-        <div class="packages-grid" id="packagesCompactGrid"></div>
-      </div>
-
-      <div class="packages-group" id="packagesMilestoneWrap">
-        <div class="packages-sec-heading">等級達成箱成長禮包（分段解鎖）</div>
-        <div class="packages-grid" id="packagesMilestoneGrid"></div>
       </div>
     </section>
 
@@ -694,15 +663,15 @@
     </div>
   </div>
 
-  <script src="mule/data.js?v=20261215"></script>
-  <script src="mule/calc.js?v=20261215"></script>
-  <script src="mule/app.js?v=20261215"></script>
+  <script src="mule/data.js?v=20261229"></script>
+  <script src="mule/calc.js?v=20261229"></script>
+  <script src="mule/app.js?v=20261229"></script>
   <script>
     // 量分頁列高度，讓凍結的表頭剛好貼在它下面
     (function () { var bar = document.getElementById("topbar");
       function set() { var pos = getComputedStyle(bar).position; document.documentElement.style.setProperty("--gl-top", (pos === "sticky" || pos === "fixed" ? bar.offsetHeight : 0) + "px"); }
       set(); addEventListener("resize", set); if (window.ResizeObserver) new ResizeObserver(set).observe(bar); })();
   </script>
-  <script src="edward-nav.js?v=r203"></script>
+  <script src="edward-nav.js?v=r204"></script>
 </body>
 </html>

@@ -43,7 +43,6 @@
     matrixLockedSkill: null,
     codexFilter: "script",
     selectedMuleId: "mule_priest",
-    packageFilter: "all",
     pqTier: "all",
     pqLevel: null,
     pqMult: "3x",
@@ -157,7 +156,6 @@
       matrix: document.getElementById("view-matrix"),
       codex: document.getElementById("view-codex"),
       mules: document.getElementById("view-mules"),
-      packages: document.getElementById("view-packages"),
       calc: document.getElementById("view-calc"),
       pq: document.getElementById("view-pq"),
     },
@@ -233,13 +231,7 @@
     muleLeveling: document.getElementById("muleLeveling"),
     muleProTip: document.getElementById("muleProTip"),
     goPqBtn: document.getElementById("goPqBtn"),
-    goPackagesBtn: document.getElementById("goPackagesBtn"),
 
-    packageFilter: document.getElementById("packageFilter"),
-    packagesCompactWrap: document.getElementById("packagesCompactWrap"),
-    packagesCompactGrid: document.getElementById("packagesCompactGrid"),
-    packagesMilestoneWrap: document.getElementById("packagesMilestoneWrap"),
-    packagesMilestoneGrid: document.getElementById("packagesMilestoneGrid"),
 
     pqLevelInput: document.getElementById("pqLevelInput"),
     pqLevelClear: document.getElementById("pqLevelClear"),
@@ -342,7 +334,6 @@
     if (viewName === "matrix") renderMatrix();
     if (viewName === "codex") renderCodex();
     if (viewName === "mules") renderMules();
-    if (viewName === "packages") renderPackages();
     if (viewName === "calc" && window.ARTALE_CALC) window.ARTALE_CALC.render();
     if (viewName === "pq") renderPq();
   }
@@ -800,93 +791,6 @@
     const nextIdx = ((idx === -1 ? 0 : idx) + dir + list.length) % list.length;
     state.selectedMuleId = list[nextIdx].id;
     renderMules();
-  }
-
-  // ==================== Rendering: View 5 (Packages) ====================
-  function renderPackageCardHTML(pkg) {
-    const formattedPrice = Number(pkg.priceWC).toLocaleString("en-US");
-    const itemsHTML = (pkg.items || [])
-      .map((item) => `<li>${escapeHTML(item)}</li>`)
-      .join("");
-
-    const totalHTML = pkg.totalHighlight
-      ? `<div class="pkg-total-banner">${escapeHTML(pkg.totalHighlight)}</div>`
-      : "";
-
-    let milestonesHTML = "";
-    if (pkg.hasMilestones && Array.isArray(pkg.milestones) && pkg.milestones.length) {
-      const rows = pkg.milestones
-        .map(
-          (m) => `
-          <div class="pkg-milestone-row">
-            <div class="pkg-milestone-head">
-              <span class="pkg-milestone-box">${escapeHTML(m.boxName)}</span>
-              <span class="pkg-milestone-cond">${escapeHTML(m.unlockCond)}</span>
-            </div>
-            <ul class="pkg-items-list">
-              ${m.items.map((it) => `<li>${escapeHTML(it)}</li>`).join("")}
-            </ul>
-          </div>
-        `
-        )
-        .join("");
-
-      milestonesHTML = `
-        <details class="pkg-milestones-details" open>
-          <summary>📦 各等級達成箱內容物明細（點擊展開 / 收合）</summary>
-          <div class="pkg-milestone-list">${rows}</div>
-        </details>
-      `;
-    }
-
-    return `
-      <article class="pkg-card glass-panel ${pkg.hasMilestones ? "has-milestones" : ""}">
-        <div class="pkg-card-head">
-          <div>
-            <div class="pkg-badges">
-              <span class="pkg-badge tag-gold">${escapeHTML(pkg.tag)}</span>
-              <span class="pkg-badge tag-lv">${escapeHTML(pkg.levelLimit)}</span>
-              <span class="pkg-badge">限購 ${pkg.buyLimit} 次</span>
-              ${pkg.isNew ? '<span class="pkg-badge tag-new">12/15 新增</span>' : ""}
-            </div>
-            <h3 class="pkg-title">${escapeHTML(pkg.name)}</h3>
-          </div>
-          <div class="pkg-price">${formattedPrice} <small>WC</small></div>
-        </div>
-
-        <div>
-          <div class="pkg-sub-label">購買立即獲得內容物</div>
-          <ul class="pkg-items-list">${itemsHTML}</ul>
-        </div>
-
-        ${pkg.salePeriod ? `<div class="pkg-period">⏱ 販售期間：${escapeHTML(pkg.salePeriod)}</div>` : ""}
-        ${totalHTML}
-        ${milestonesHTML}
-
-        <div class="pkg-summary-bar">
-          <span>💡 ${escapeHTML(pkg.summary)}</span>
-          <span class="pkg-remark-pill">不可交易</span>
-        </div>
-        ${pkg.source ? `<div class="pkg-source">資料：<a href="${escapeHTML(pkg.source.url)}" target="_blank" rel="noopener">${escapeHTML(pkg.source.label)}</a>（官方公告）</div>` : ""}
-      </article>
-    `;
-  }
-
-  function renderPackages() {
-    const all = DATA.RECOMMENDED_PACKAGES || [];
-    const filtered =
-      state.packageFilter === "all"
-        ? all
-        : all.filter((p) => p.levelGroup === state.packageFilter);
-
-    const compact = filtered.filter((p) => !p.hasMilestones);
-    const milestones = filtered.filter((p) => p.hasMilestones);
-
-    els.packagesCompactWrap.classList.toggle("hidden", compact.length === 0);
-    els.packagesMilestoneWrap.classList.toggle("hidden", milestones.length === 0);
-
-    els.packagesCompactGrid.innerHTML = compact.map(renderPackageCardHTML).join("");
-    els.packagesMilestoneGrid.innerHTML = milestones.map(renderPackageCardHTML).join("");
   }
 
   // ==================== Rendering: View 7 (Party Quests) ====================
@@ -1787,17 +1691,7 @@
       if (btn) openSkillModal(btn.dataset.skillClick);
     });
 
-    els.goPackagesBtn.addEventListener("click", () => switchView("packages"));
     els.goPqBtn.addEventListener("click", () => switchView("pq"));
-
-    // Packages Filter interactions
-    els.packageFilter.addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-btn");
-      if (!btn) return;
-      state.packageFilter = btn.dataset.pkgFilter;
-      els.packageFilter.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderPackages();
-    });
 
     // Party Quest (PQ) interactions
     els.pqLevelInput.addEventListener("input", () => {
@@ -1956,10 +1850,8 @@
       } else if (e.key === "4") {
         switchView("mules");
       } else if (e.key === "5") {
-        switchView("packages");
-      } else if (e.key === "6") {
         switchView("calc");
-      } else if (e.key === "7" && (location.href = "exp.html#pq")) {
+      } else if (e.key === "6" && (location.href = "exp.html#pq")) {
         switchView("pq");
       } else if (state.view === "mules") {
         if (e.key === "ArrowRight") {
@@ -2109,8 +2001,47 @@
   }
 
   // ==================== Bootstrap ====================
+  // ==================== 專屬網址：?view=mules&mule=…／?view=stage&job=… ====================
+  function readURL() {
+    const q = new URLSearchParams(location.search);
+    const job = DATA.JOBS.find((j) => j.id === q.get("job"));
+    if (job) {
+      state.selectedJobId = job.id;
+      state.faction = job.faction;
+      document.querySelectorAll("#factionFilter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.faction === job.faction));
+    }
+    if (DATA.BUFF_MULES.some((m) => m.id === q.get("mule"))) state.selectedMuleId = q.get("mule");
+    return els.views[q.get("view")] && q.get("view") !== "pq" ? q.get("view") : null;
+  }
+  function pageURL() {
+    const q = new URLSearchParams({ view: state.view });
+    if (state.view === "stage") q.set("job", state.selectedJobId);
+    if (state.view === "mules") q.set("mule", state.selectedMuleId);
+    return location.origin + location.pathname + "?" + q;
+  }
+  function syncURL() {
+    if (pageURL() !== location.href) history.replaceState(null, "", pageURL());
+  }
+  function initShareLink(btn) {
+    let timer;
+    btn.addEventListener("click", async () => {
+      const url = pageURL();
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "已複製網址";
+        clearTimeout(timer);
+        timer = setTimeout(() => (btn.textContent = "複製此頁網址"), 2000);
+      } catch {
+        prompt("請複製這個網址：", url);
+      }
+    });
+    document.addEventListener("click", syncURL);
+    document.addEventListener("keyup", syncURL);
+  }
+
   function init() {
     loadPrefs();
+    const firstView = readURL();
     applyBackgroundMode();
     applyCleanMode();
     initPromo();
@@ -2118,6 +2049,8 @@
     bindEvents();
     renderStageAll();
     if (window.ARTALE_CALC) window.ARTALE_CALC.init();
+    if (firstView) switchView(firstView);
+    initShareLink(document.getElementById("copyLinkBtn"));
   }
 
   init();
