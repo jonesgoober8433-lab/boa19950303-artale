@@ -65,6 +65,12 @@ tbody td.l{font-weight:700;color:var(--accent)}
 .gls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.gls a,.gls button{font-size:13px;font-weight:700;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 12px;background:var(--card);white-space:nowrap}
 @media(max-width:600px){.rk{grid-template-columns:1fr}.rk .rv,.rk em{grid-column:1;text-align:left;justify-self:start}}
 .pqinfo{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:10px;line-height:1.7}.pqinfo b{color:var(--accent)}
+.est{margin-top:10px}.est h3{margin:0 0 6px;font-size:15px}
+.est2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est2 div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.est2 div.on{background:var(--soft);border-color:var(--accent)}
+.est2 small{display:block;color:var(--muted);font-size:12.5px}.est2 b{display:block;font-size:22px;line-height:1.4;font-variant-numeric:tabular-nums}.est2 .on b{color:var(--accent)}
+.est p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -93,6 +99,7 @@ tbody td.l{font-weight:700;color:var(--accent)}
         <div><label for="mult">經驗倍率（活動期間可改）</label><div class="combo"><input id="mult" type="text" inputmode="decimal" autocomplete="off" placeholder="1"><select id="multSel" aria-label="選擇經驗倍率"><option value="1">1 倍</option><option value="2">2 倍</option><option value="3">3 倍</option><option value="4">4 倍</option></select></div></div>
       </div>
       <div class="mrow" id="pace" style="margin-top:10px"><span class="muted">隊伍速度</span><button type="button" data-p="casual">路人團</button><button type="button" data-p="fast">熟練團</button></div>
+      <div class="est" id="est"></div>
       <div class="pqinfo" id="pqinfo"></div>
       <div class="in3" style="margin-top:10px">
         <div><label for="pmin">你實際一場多久（分鐘）</label><input id="pmin" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 25"></div>
@@ -201,6 +208,7 @@ const multKey=m=>m===3?'3x':m===4?'4x':'1x';
 // 每 10 分鐘經驗：自己的速度和瓜肉標準值比較（要自己填了「一場多久」才比）
 function speedBlk(pq,mult,e,mins){
   const mine=e/mins*10,own=num($('pmin').value)>0;
+  if(!own&&pq&&pq.id!=='custom'&&num($('pexp').value)===pq.exp1x)return '';
   let h=`<div class="blk"><h3>每 10 分鐘經驗</h3><div class="res r3"><div class="big"><small>${own?'你的速度':'照參考時間估算'}</small><b>${nf(Math.round(mine))}</b></div>`;
   if(own&&pq&&pq.id!=='custom'){
     const exact=mult===1||mult===3||mult===4,k=exact?multKey(mult):'1x',f=exact?1:mult,lo=pq['per10m'+k+'Min']*f*1e4,hi=pq['per10m'+k+'Max']*f*1e4;
@@ -209,14 +217,23 @@ function speedBlk(pq,mult,e,mins){
   }
   return h+'</div></div>';
 }
+// 10 分鐘推算：預設一場經驗 × 倍率 ÷ 一場時間 × 10（時間取參考範圍的中間值，範圍用最慢與最快算）
+const wan=n=>n>=1e4?fx(n/1e4,1)+' 萬':nf(Math.round(n/100)*100);
+const per10=(p,pace,mult)=>{const t=p[pace],f=m=>p.exp1x*mult/m*10;return {m:mid(t),v:f(mid(t)),lo:f(t[t.length-1]),hi:f(t[0])}};
+function renderEst(pq,mult){
+  if(!pq||pq.id==='custom'){$('est').innerHTML='';return}
+  const card=(k,name)=>{const x=per10(pq,k,mult);return `<div class="${PACE===k?'on':''}"><small>${name}</small><b>約 ${wan(x.v)}</b><small>範圍 ${wan(x.lo)}～${wan(x.hi)}</small><small>一場約 ${fx(x.m,2)} 分</small><small>10 分鐘約 ${fx(10/x.m,1)} 場</small></div>`};
+  $('est').innerHTML=`<h3>10 分鐘大約多少經驗${mult!==1?`（${fx(mult,2)} 倍）`:''}</h3><div class="est2">${card('casual','路人團')}${card('fast','熟練團')}</div><p class="muted">算法：一場 ${nf(pq.exp1x*mult)} 經驗 ÷ 一場時間 × 10 分鐘。不含路上打怪、找隊友和等人的時間。</p>`;
+}
 function renderPQ(pq,L,mult){
+  renderEst(pq,mult);
   document.querySelectorAll('#pace button').forEach(b=>b.classList.toggle('on',b.dataset.p===PACE));
   if(pq&&pq.id!=='custom'){
     $('pqinfo').innerHTML=`<b>${esc(pq.name)}</b>｜${esc(pq.levelLabel)}｜${esc(pq.size)}｜${esc(pq.location)}<br><b>一場時間</b>：熟練團 ${esc(pq.fastTime)}、路人團 ${esc(pq.casualTime)}<br><b>經驗拆解</b>：${esc(pq.breakdown)}<br><b>通關獎勵</b>：${pq.rewards.map(esc).join('、')}<br><b>實戰重點</b>：${esc(pq.note)}`+(fit(pq,L)?'':`<br><b>提醒：</b>你的等級（${L}）不在這個任務的等級範圍；活動期間官方可能放寬上限。`);
   }else $('pqinfo').innerHTML='<span class="muted">自己輸入一場的時間與經驗。也可以從上面的選單，或下面的排行點一個組隊任務。</span>';
-  const k=multKey(mult),list=PQS.filter(p=>p.id!=='custom').slice().sort((a,b)=>b['per10m'+k+'Max']-a['per10m'+k+'Max']),top=list.length?list[0]['per10m'+k+'Max']:1,best=list.find(p=>fit(p,L));
-  $('rankSub').textContent=`${k.replace('x',' 倍')}經驗下，每 10 分鐘拿到的總經驗`+(mult===1||mult===3||mult===4?'':'（瓜肉只提供 1、3、4 倍，這裡顯示 1 倍）');
-  $('rank').innerHTML=list.map(p=>`<button type="button" class="rk${fit(p,L)?' fit':''}${p.id===$('pq').value?' sel':''}" data-pq="${p.id}"><span class="rn">${esc(p.name)}<small>${esc(p.levelLabel)}</small></span>${p===best?'<em>你的等級效率最高</em>':''}<span class="rv">${esc(p['per10m'+k+'Text'])}${p['per10m'+k+'Note']?`<small>${esc(p['per10m'+k+'Note'])}</small>`:''}</span><i style="width:${Math.round(p['per10m'+k+'Max']/top*100)}%"></i></button>`).join('');
+  const k=multKey(mult),exact=mult===1||mult===3||mult===4,list=PQS.filter(p=>p.id!=='custom').map(p=>({p,v:per10(p,PACE,mult).v})).sort((a,b)=>b.v-a.v),top=list.length?list[0].v:1,best=(list.find(x=>fit(x.p,L))||{}).p;
+  $('rankSub').textContent=`${PACE==='fast'?'熟練團':'路人團'}、${fx(mult,2)} 倍經驗，每 10 分鐘大約拿到的經驗（用預設的一場經驗與時間推算）`;
+  $('rank').innerHTML=list.map(({p,v})=>`<button type="button" class="rk${fit(p,L)?' fit':''}${p.id===$('pq').value?' sel':''}" data-pq="${p.id}"><span class="rn">${esc(p.name)}<small>${esc(p.levelLabel)}</small></span>${p===best?'<em>你的等級效率最高</em>':''}<span class="rv">約 ${wan(v)}${exact?`<small>瓜肉參考 ${esc(p['per10m'+k+'Text'].replace(/^約 /,''))}</small>`:''}</span><i style="width:${Math.round(v/top*100)}%"></i></button>`).join('');
 }
 function setMode(m){$('pqRank').hidden=m!=='b';MODE=m;store('mode',m);$('modeA').hidden=m!=='a';$('modeB').hidden=m!=='b';document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));calc()}
 // 輸入時不改寫文字（避免打字被打斷），離開欄位再整理千分位
