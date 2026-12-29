@@ -139,6 +139,11 @@ function fmtTime(min){
   return s.replace(/ 0 分鐘$/,'').trim()||'0 分鐘';
 }
 const fx=(v,d)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('en-US',{maximumFractionDigits:d});
+// 4.5 分 → 4 分 30 秒
+function ms(min){const t=Math.round(min*60),m=Math.floor(t/60),c=t%60;return (m?m+' 分':'')+(m&&c?' ':'')+(c||!m?c+' 秒':'')}
+const msRange=a=>a.map(ms).join('～');
+// 一場時間可以填 4.5、4:30 或 4分30秒
+function mins0(v){const m=String(v).match(/^\s*(\d+)\s*(?:[:：]|分鐘?)\s*(\d+)\s*秒?\s*$/);return m?+m[1]+m[2]/60:num(v)}
 function store(k,v){try{localStorage.setItem('exp_'+k,v)}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem('exp_'+k);return v==null?d:v}catch(e){return d}}
 // 組隊任務的經驗、時間、攻略全部讀瓜肉的資料（mule/data.js，經同意引用）；人數依阿泰爾官方「組隊任務教學」
@@ -157,7 +162,7 @@ $('pq').innerHTML=PQS.map(p=>`<option value="${p.id}">${p.name}</option>`).join(
 function pqKey(k){return k+'_'+$('pq').value}
 function loadPQ(){const p=PQS.find(x=>x.id===$('pq').value);
   const a=load(pqKey('pmin'),null),b=load(pqKey('pexp'),null);
-  $('pmin').value=a!=null?a:'';$('pmin').placeholder=estMin(p)?'沒填就用 '+estMin(p)+' 分鐘':'例如 25';$('pexp').value=b!=null?b:(p&&p.exp1x?nf(p.exp1x):'')}
+  $('pmin').value=a!=null?a:'';$('pmin').placeholder=estMin(p)?'沒填就用 '+ms(estMin(p)):'例如 25';$('pexp').value=b!=null?b:(p&&p.exp1x?nf(p.exp1x):'')}
 loadPQ();
 function fillTarget(){
   const L=+$('lv').value;let t=+load('tlv',L+1);if(!(t>L&&t<=200))t=L+1;
@@ -182,10 +187,10 @@ function calc(){syncIn();
       const toT=cum(T2)-s.abs,k=toT/e;h+=`<div class="blk"><h3>到目標 ${T2} 級</h3><div class="res r3"><div><small>需要總經驗</small><b>${nf(toT)}</b></div><div><small>需要幾個 ${fx(N,2)} 分鐘</small><b>${fx(k,k<10?2:1)} 個</b></div><div class="big"><small>總時間</small><b>${fmtTime(k*N)}</b></div></div></div>`}
     else{h+=`<div><small>每 ${fx(N,2)} 分鐘獲得的經驗</small><b>—</b></div><div class="big"><small>預估升級時間</small><b>—</b></div></div><div class="notice">請輸入「時間」和「獲得的經驗」，才能算出要練多久。</div>`;col.t='升級所需時間（先輸入上面的經驗）'}
   }else{
-    const mult=num($('mult').value)>0?num($('mult').value):1,base=num($('pexp').value),e=base>0?base*mult:null,pq0=PQS.find(x=>x.id===$('pq').value),estM=estMin(pq0),mins=num($('pmin').value)>0?num($('pmin').value):estM,ok=mins>0&&e>0,n=num($('pn').value);
+    const mult=num($('mult').value)>0?num($('mult').value):1,base=num($('pexp').value),e=base>0?base*mult:null,pq0=PQS.find(x=>x.id===$('pq').value),estM=estMin(pq0),mins=mins0($('pmin').value)>0?mins0($('pmin').value):estM,ok=mins>0&&e>0,n=num($('pn').value);
     const pq=PQS.find(p=>p.id===$('pq').value);
     renderPQ(pq,L,mult);
-    h=`<div class="res r3"><div><small>${L} 級升到 ${L+1} 級所需經驗</small><b>${nf(need(L))}</b></div><div><small>還差多少經驗${s.pct?`（已 ${s.pct}%）`:''}</small><b>${nf(s.remain)}</b></div><div><small>一場${mult!==1&&base>0?`（${nf(base)} × ${fx(mult,2)} 倍）`:''}</small><b>${ok?`${nf(e)} 經驗／${fx(mins,2)} 分`:'—'}</b></div></div>`;
+    h=`<div class="res r3"><div><small>${L} 級升到 ${L+1} 級所需經驗</small><b>${nf(need(L))}</b></div><div><small>還差多少經驗${s.pct?`（已 ${s.pct}%）`:''}</small><b>${nf(s.remain)}</b></div><div><small>一場${mult!==1&&base>0?`（${nf(base)} × ${fx(mult,2)} 倍）`:''}</small><b>${ok?`${nf(e)} 經驗／${ms(mins)}`:'—'}</b></div></div>`;
     if(ok){
       const r1=s.remain/e,toT=cum(T2)-s.abs,r2=toT/e;
       h+=speedBlk(pq,mult,e,mins);
@@ -207,7 +212,7 @@ const fit=(p,L)=>L>=p.minLv&&L<=p.maxLv;
 const multKey=m=>m===3?'3x':m===4?'4x':'1x';
 // 每 10 分鐘經驗：自己的速度和瓜肉標準值比較（要自己填了「一場多久」才比）
 function speedBlk(pq,mult,e,mins){
-  const mine=e/mins*10,own=num($('pmin').value)>0;
+  const mine=e/mins*10,own=mins0($('pmin').value)>0;
   if(!own&&pq&&pq.id!=='custom'&&num($('pexp').value)===pq.exp1x)return '';
   let h=`<div class="blk"><h3>每 10 分鐘經驗</h3><div class="res r3"><div class="big"><small>${own?'你的速度':'照參考時間估算'}</small><b>${nf(Math.round(mine))}</b></div>`;
   if(own&&pq&&pq.id!=='custom'){
@@ -222,14 +227,14 @@ const wan=n=>n>=1e4?fx(n/1e4,1)+' 萬':nf(Math.round(n/100)*100);
 const per10=(p,pace,mult)=>{const t=p[pace],f=m=>p.exp1x*mult/m*10;return {m:mid(t),v:f(mid(t)),lo:f(t[t.length-1]),hi:f(t[0])}};
 function renderEst(pq,mult){
   if(!pq||pq.id==='custom'){$('est').innerHTML='';return}
-  const card=(k,name)=>{const x=per10(pq,k,mult);return `<div class="${PACE===k?'on':''}"><small>${name}</small><b>約 ${wan(x.v)}</b><small>範圍 ${wan(x.lo)}～${wan(x.hi)}</small><small>一場約 ${fx(x.m,2)} 分</small><small>10 分鐘約 ${fx(10/x.m,1)} 場</small></div>`};
+  const card=(k,name)=>{const x=per10(pq,k,mult);return `<div class="${PACE===k?'on':''}"><small>${name}</small><b>約 ${wan(x.v)}</b><small>範圍 ${wan(x.lo)}～${wan(x.hi)}</small><small>一場約 ${ms(x.m)}</small><small>10 分鐘約 ${fx(10/x.m,1)} 場</small></div>`};
   $('est').innerHTML=`<h3>10 分鐘大約多少經驗${mult!==1?`（${fx(mult,2)} 倍）`:''}</h3><div class="est2">${card('casual','路人團')}${card('fast','熟練團')}</div><p class="muted">算法：一場 ${nf(pq.exp1x*mult)} 經驗 ÷ 一場時間 × 10 分鐘。不含路上打怪、找隊友和等人的時間。</p>`;
 }
 function renderPQ(pq,L,mult){
   renderEst(pq,mult);
   document.querySelectorAll('#pace button').forEach(b=>b.classList.toggle('on',b.dataset.p===PACE));
   if(pq&&pq.id!=='custom'){
-    $('pqinfo').innerHTML=`<b>${esc(pq.name)}</b>｜${esc(pq.levelLabel)}｜${esc(pq.size)}｜${esc(pq.location)}<br><b>一場時間</b>：熟練團 ${esc(pq.fastTime)}、路人團 ${esc(pq.casualTime)}<br><b>經驗拆解</b>：${esc(pq.breakdown)}<br><b>通關獎勵</b>：${pq.rewards.map(esc).join('、')}<br><b>實戰重點</b>：${esc(pq.note)}`+(fit(pq,L)?'':`<br><b>提醒：</b>你的等級（${L}）不在這個任務的等級範圍；活動期間官方可能放寬上限。`);
+    $('pqinfo').innerHTML=`<b>${esc(pq.name)}</b>｜${esc(pq.levelLabel)}｜${esc(pq.size)}｜${esc(pq.location)}<br><b>一場時間</b>：熟練團 ${msRange(pq.fast)}、路人團 ${msRange(pq.casual)}<br><b>經驗拆解</b>：${esc(pq.breakdown)}<br><b>通關獎勵</b>：${pq.rewards.map(esc).join('、')}<br><b>實戰重點</b>：${esc(pq.note)}`+(fit(pq,L)?'':`<br><b>提醒：</b>你的等級（${L}）不在這個任務的等級範圍；活動期間官方可能放寬上限。`);
   }else $('pqinfo').innerHTML='<span class="muted">自己輸入一場的時間與經驗。也可以從上面的選單，或下面的排行點一個組隊任務。</span>';
   const k=multKey(mult),exact=mult===1||mult===3||mult===4,list=PQS.filter(p=>p.id!=='custom').map(p=>({p,v:per10(p,PACE,mult).v})).sort((a,b)=>b.v-a.v),top=list.length?list[0].v:1,best=(list.find(x=>fit(x.p,L))||{}).p;
   $('rankSub').textContent=`${PACE==='fast'?'熟練團':'路人團'}、${fx(mult,2)} 倍經驗，每 10 分鐘大約拿到的經驗（用預設的一場經驗與時間推算）`;
