@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="阿泰爾工具箱">
+<meta property="og:title" content="組隊任務攻略：101 玩具城｜阿泰爾工具箱">
+<meta property="og:description" content="Artale 玩具城 101 組隊任務攻略：九關各要幾張通行證、第六關數字順序、第八關跳箱怎麼換位，附跳箱練習。">
+<meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/party-101.html">
+<meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Artale 玩具城 101 組隊任務攻略：九關各要幾張通行證、第六關數字順序、第八關跳箱怎麼換位，附跳箱練習。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組隊任務攻略：101 玩具城｜阿泰爾工具箱</title>
+<link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="阿泰爾工具箱">
+<style>
+:root{--bg:#f5ecdb;--card:#fffaf0;--fg:#3a2f25;--muted:#7a6850;--line:#e8dcc3;--accent:#a4602a;--accent-ink:#fffaf0;--soft:#f4e8cf;--good:#4d7a36;--warn:#84560f;--bad:#a8392b}
+*{box-sizing:border-box}html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header,main{max-width:1200px;margin:0 auto;padding:0 16px}header{padding-top:20px}main{padding-bottom:40px}
+h1{margin:0 0 4px;font:700 26px "Noto Serif TC","Songti TC",serif;letter-spacing:.04em}
+h2{margin:0 0 10px;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}h3{margin:0 0 4px;font-size:17px}
+p{margin:0 0 10px}.sub,.m{color:var(--muted)}.m{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}.two+.two{margin-top:26px}
+img,svg{display:block;width:100%;height:auto}img{border-radius:8px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:16px}.g h3{margin-top:10px}.g p{margin:2px 0 6px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+a.t{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;font-size:14px;line-height:1.7;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+a.t:hover,a.t:focus-visible{background:var(--accent);color:var(--accent-ink)}
+ul,ol{margin:0;padding-left:1.35em}li{margin:7px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:14px}td:first-child{font-weight:700;min-width:7em}
+.y{color:var(--good);font-weight:700}.q{color:var(--warn);font-weight:700}.n{color:var(--bad);font-weight:700}
+@media(max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:minmax(0,1fr);gap:20px}.g img{height:170px;object-fit:cover}.card{padding:14px}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}a.t{padding:5px 12px}}
+
+.lead{font-size:18px}section{scroll-margin-top:12px}.nb{display:inline-block}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}.facts div{padding:10px 14px;border-radius:12px;background:var(--soft)}.facts dt{color:var(--muted);font-size:14px}.facts dd{margin:0;font-weight:700}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.steps li{margin:0}.steps img{aspect-ratio:16/9;object-fit:cover;border-radius:8px}.steps li:first-child img{object-fit:contain;background:#d9dccf}.steps h3{margin:10px 0 4px;font-size:19px}.steps p{margin:0 0 6px}
+
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.jump a{padding:8px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;text-decoration:none}.jump a:hover{background:var(--accent);color:var(--accent-ink)}
+a{color:var(--accent)}.jump a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.steps li:first-child img{object-fit:cover}.steps ul{margin:0}.steps ul li{margin:4px 0}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:1px 10px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.climb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:0;list-style:none}.climb li{margin:0;padding:10px 4px;border-radius:12px;background:var(--fg);color:#ffd98a;text-align:center;font-weight:700;font-size:26px;letter-spacing:.08em}.climb small{display:block;color:#d9c7a6;font-size:13px;letter-spacing:0;font-weight:400}
+.jb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:460px;margin:12px auto;padding:14px;border-radius:14px;background:#4b5a1e}
+.bx{position:relative;display:grid;place-items:center;height:64px;border-radius:10px;background:#c2185b;color:#fff;font-weight:700;font-size:26px}
+.bx.on{outline:4px solid #fff3b8}.bx i{position:absolute;right:4px;top:4px;min-width:26px;height:26px;border-radius:50%;font:700 14px/26px system-ui;text-align:center;border:0}
+.p0{background:#ffd5d0;color:#7d1a10}.p1{background:#cfe0ff;color:#123c86}.p2{background:#ffe58a;color:#5a4300}.p3{background:#c9f0c4;color:#1d5a18}
+.who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}.who span{padding:2px 12px;border-radius:999px;font-weight:700}
+.now{margin:0;text-align:center;font-weight:700;font-size:24px;letter-spacing:.1em}.move{min-height:1.7em;margin:0 0 10px;text-align:center}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.btns button{min-height:48px;padding:6px 20px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.btns button.main{background:var(--accent);color:var(--accent-ink)}.btns button:disabled{opacity:.4;cursor:default}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:700;min-height:32px}.codes p{margin:6px 0;line-height:2;word-spacing:.35em}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}.climb{gap:5px}.climb li{font-size:20px;letter-spacing:.04em}table.ov thead{display:table-header-group}table.ov tr{display:table-row}table.ov td,table.ov th{display:table-cell;padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}table.ov td:first-child{min-width:2.6em}table.ov th{white-space:nowrap}.bx{place-items:end start;padding:0 0 4px 10px}.bx i{right:3px;top:3px;min-width:24px;height:24px;line-height:24px}}
+.tag.xp{background:var(--fg);color:#ffd98a}
+.map2{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:8px}.map2 img{margin-top:16px}.hole{border:1px solid var(--line);border-radius:14px;max-width:520px;margin:0 auto}.hole text{font-family:inherit}.hole .la{fill:#3a2f25;font-weight:800}.hole .lb{fill:#5d4f3e;font-weight:700}
+.planlink{display:block;margin:0 0 14px;padding:14px 18px;border-radius:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none}.planlink strong{display:block;font-size:19px}.planlink:hover{background:#8a4e20}.planlink:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tabs button{min-height:46px;padding:6px 18px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;color:var(--fg);font-family:inherit;font-weight:700;font-size:16px;line-height:1.3;cursor:pointer}.tabs small{display:block;font-size:13px;font-weight:400}.tabs button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#ffd98a}
+.tabs.me{justify-content:center}.tabs.me button{min-height:44px;padding:4px 14px;font-size:15px}.tabs.me .p0{background:#ffd5d0;color:#7d1a10}.tabs.me .p1{background:#cfe0ff;color:#123c86}.tabs.me .p2{background:#ffe58a;color:#5a4300}.tabs.me .p3{background:#c9f0c4;color:#1d5a18}.tabs.me button[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
+.how{padding:12px 16px;border-radius:12px;background:var(--soft)}.how p:last-child{margin:0}.bx.off{opacity:.45}.move b{color:var(--bad)}
+.eff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}.eff>div{padding:14px 16px;border-radius:12px;background:var(--soft)}.eff b{font-size:24px}.eff p{margin:4px 0 0}
+.say2{padding:10px 14px;border-radius:12px;background:var(--soft)}.ti{display:flex;flex-wrap:wrap;gap:6px 12px}.ti input{width:3.6em;min-height:46px;padding:4px 6px;border:1px solid var(--accent);border-radius:10px;background:#fffdf7;color:var(--fg);font:inherit;font-size:18px;font-weight:700;text-align:center}.ti input:focus-visible,.cp:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.cp{min-height:48px;padding:6px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.cp:hover{background:#8a4e20}
+.how table{margin:0 0 12px}.how .rt td{padding:7px 10px 7px 0}
+@media(max-width:700px){.how{padding:12px}.how table.rt td,.how table.rt th{font-size:14px;padding:7px 6px 7px 0}.how table.rt td:first-child{min-width:0}.how table.rt td:last-child{padding-right:0}.map2{grid-template-columns:minmax(0,1fr)}.tabs:not(.me) button{flex:1;padding:6px 4px}.eff{gap:8px}.eff>div{padding:12px}.eff b{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div id="guide-nav"></div>
+  <h1>組隊任務攻略：101 玩具城</h1>
+  <p class="lead">一共九關：收集通行證往上爬，最後打倒巨型戰鬥機。</p>
+</header>
+<main>
+<section class="card">
+  <dl class="facts">
+    <div><dt>等級</dt><dd>35～50 等</dd></div>
+    <div><dt>人數</dt><dd>4～6 人</dd></div>
+    <div><dt>時間限制</dt><dd>60 分鐘</dd></div>
+    <div><dt>九關總經驗（基本值）</dt><dd>41,500</dd></div>
+  </dl>
+</section>
+<nav class="jump" aria-label="本頁段落"><a href="#all">九關總表</a><a href="#before">進場前</a><a href="#s1">一～三關</a><a href="#s4">第四關黑房間</a><a href="#s5">第五關 6 個洞</a><a href="#s6">第六關數字</a><a href="#s7">第七關</a><a href="#s8">第八關跳箱</a><a href="#s9">第九關打王</a><a href="#time">兩種效率</a><a href="#reward">獎勵</a></nav>
+
+<section class="card" id="all">
+  <h2>九關總表</h2>
+  <table class="ov"><thead><tr><th>關卡</th><th>要做什麼</th><th>通行證</th><th>經驗</th></tr></thead><tbody><tr><td>一</td><td>打老鼠</td><td class="num">25</td><td class="num">3,000</td></tr><tr><td>二</td><td>打箱子，先進隱藏地圖</td><td class="num">15</td><td class="num">3,500</td></tr><tr><td>三</td><td>打箱子叫出章魚，全部清掉</td><td class="num">32</td><td class="num">3,800</td></tr><tr><td>四</td><td>進黑房間打幽靈</td><td class="num">6</td><td class="num">4,200</td></tr><tr><td>五</td><td>6 道門，每道 4 個箱子</td><td class="num">24</td><td class="num">4,700</td></tr><tr><td>六</td><td>照數字順序往上爬</td><td class="num">不用</td><td class="num">2,500</td></tr><tr><td>七</td><td>打出積木領導者</td><td class="num">3</td><td class="num">5,800</td></tr><tr><td>八</td><td>跳箱找 4 個正確號碼</td><td class="num">不用</td><td class="num">6,800</td></tr><tr><td>九</td><td>打巨型戰鬥機</td><td class="num">鑰匙</td><td class="num">7,200</td></tr></tbody></table>
+  <p style="margin:12px 0 0"><strong>張數湊滿後，要由隊長找氣球對話才會過關。</strong>隊長離氣球太遠，可以把隊長轉給站在旁邊的隊友。</p>
+</section>
+
+<section class="card" id="before">
+  <h2>進場前</h2>
+  <div class="two"><img src="party-img/ludi-0.jpg" width="976" height="549" alt="愛奧斯塔 101 樓：左邊是雜貨商人，右上是標示牌">
+  <ul>
+    <li><strong>怎麼去：</strong>從玩具城往左走到愛奧斯塔 100 樓，走最上面的隱藏傳送點到 101 樓。隊長找標示牌，選「次元裂縫」。</li>
+    <li><strong>一定要有盜賊：</strong>第五關最下面的門要用隱身術。</li>
+    <li><strong>至少一名遠程職業：</strong>第七關要打上面的小怪。</li>
+    <li><strong>最好有法師或補師：</strong>第四關哭臉怕魔法，打王也有人補血。</li>
+    <li><strong>可以買硬幣：</strong>101 樓左邊的雜貨商人有賣。第四、五關進門前點兩下丟在門口，隊友就知道裡面有人。</li>
+  </ul></div>
+</section>
+
+<section class="card" id="s1">
+  <h2>第一～三關</h2>
+  <ol class="steps"><li><img src="party-img/ludi-1.jpg" width="976" height="549" alt="在窄平台上打老鼠，上方顯示通行證 17/25" loading="lazy"><h3>第一關：打老鼠</h3><span class="tag xp">經驗 3,000</span><span class="tag">通行證 25 張</span><ul><li>老鼠站在窄平台上，容易把人撞下去。</li><li>往中間打，不要貼著牆打，通行證可能飛出去撿不到。</li><li>進場前先確認背包有空位。</li></ul></li><li><img src="party-img/ludi-2.jpg" width="976" height="549" alt="站在平台上打藍色箱子，上方顯示通行證 7/15" loading="lazy"><h3>第二關：先進隱藏地圖</h3><span class="tag xp">經驗 3,500</span><span class="tag">通行證 15 張</span><ul><li>先讓 1～2 個人進門，打<strong>從上往下數第二個箱子</strong>，會被傳進隱藏地圖。</li><li>進去後在隊伍頻道打「1」，其他人看到再進門。</li><li>還沒看到「1」，先不要打別的箱子。傳送時掉在地上的通行證會消失。</li></ul></li><li><img src="party-img/ludi-3.jpg" width="976" height="549" alt="最下層聚集一整排章魚" loading="lazy"><h3>第三關：章魚集中到最下層</h3><span class="tag xp">經驗 3,800</span><span class="tag">通行證 32 張</span><ul><li>把箱子全部打破，章魚會跑出來，再自己往下跳。</li><li>大家到最下層一起打，上層的箱子留一個人處理。</li><li>一樣往中間打，通行證才不會飛出去。</li></ul></li></ol>
+</section>
+
+<section class="card" id="s4">
+  <h2>第四關：黑房間打幽靈</h2>
+  <span class="tag xp">經驗 4,200</span><span class="tag">通行證 6 張</span>
+  <div class="two map2"><div id="m4"></div><div>
+    <p>由上往下編 1～5 號。隊伍頻道直接打「<strong>我去 2</strong>」就好。</p>
+    <ul>
+      <li><strong>1、2、3 號是法師洞：</strong>哭臉比較耐物理攻擊，建議法師去打。</li>
+      <li><strong>4、5 號是物理洞：</strong>生氣臉建議物理職業去打。5 號有 2 隻，可以兩個人去。</li>
+      <li>等級和傷害夠高，物理職業也能幫忙打哭臉。</li>
+      <li>有些影片把最上面的空門算成 1 號，組路人團先確認編號。</li>
+    </ul>
+    <img src="party-img/ludi-4.jpg" width="976" height="549" alt="黑暗房間裡攻擊幽靈，上方顯示通行證 2/6" loading="lazy">
+  </div></div>
+</section>
+
+<section class="card" id="s5">
+  <h2>第五關：6 個洞，每個洞 4 個箱子</h2>
+  <span class="tag xp">經驗 4,700</span><span class="tag">通行證 24 張</span>
+  <div class="two map2"><div id="m5"></div><div>
+    <p>由上往下編 1～6 號，先講好誰去哪一洞。</p>
+    <ul>
+      <li><strong>1 號是法師洞：</strong>法師用瞬移上去。其他職業要速度激發全滿才跳得上去。</li>
+      <li><strong>6 號是盜賊洞：</strong>靠隱身術通過，碰到積木巨人一下就可能死亡。</li>
+      <li><strong>2～5 號一般洞：</strong>誰去都可以。要爬繩子，進門前先補速度激發。</li>
+      <li><strong>2 號特別適合：</strong>聖魂劍士（靈魂迅移）、夜使者（二段跳）。</li>
+      <li>從上面的洞出來後，不要連按下跳，會掉到 6 號那邊。</li>
+    </ul>
+    <img src="party-img/ludi-5.jpg" width="976" height="549" alt="盜賊洞裡，平台下方站著兩台大型積木巨人" loading="lazy">
+  </div></div>
+</section>
+
+<section class="card" id="s6">
+  <h2>第六關：照數字往上爬</h2>
+  <span class="tag xp">經驗 2,500</span>
+  <ol class="climb"><li>133<small>1～3 層</small></li><li>221<small>4～6 層</small></li><li>333<small>7～9 層</small></li><li>123<small>10～12 層</small></li><li>111<small>13～15 層</small></li></ol>
+  <div class="two">
+    <img src="party-img/ludi-6.jpg" width="976" height="549" alt="每一層有 1、2、3 三個數字箱" loading="lazy">
+    <div><p>從最下層開始，一層踩一個數字。站在箱子前按<strong>方向鍵上</strong>，就會到上一層。</p><p><strong>看箱子上的數字，不要記左右位置。</strong>每一層的排列不一樣。</p><p>按錯會回到最下層。伺服器卡的時候，按慢一點。</p><p style="margin:0"><button type="button" class="cp" id="cp6">一鍵複製 133 221 333 123 111</button></p><p class="m" id="cp6m" aria-live="polite" style="margin:6px 0 0">貼到隊伍頻道，隊友馬上知道怎麼爬。</p></div>
+  </div>
+</section>
+
+<section class="card" id="s7">
+  <h2>第七關：積木領導者</h2>
+  <div class="two"><img src="party-img/ludi-7.jpg" width="976" height="549" alt="底層出現積木領導者，旁邊有章魚" loading="lazy"><div><span class="tag xp">經驗 5,800</span><span class="tag">通行證 3 張</span><ul><li>遠程職業爬上去，把上方 3 個箱子的小怪打掉。</li><li>底層會出現積木領導者，其他人先在下面等。</li><li>血量不高的法師，先開魔心防禦。</li></ul></div></div>
+</section>
+
+<section class="card" id="s8">
+  <h2>第八關：跳箱找 4 個號碼</h2>
+  <span class="tag xp">經驗 6,800</span><span class="tag">不用通行證</span>
+  <p>9 個箱子裡有 4 個是對的。<strong>4 個人跳，隊長按藍氣球</strong>，每換一次位置就按一次。站在箱子<strong>正中間</strong>才算數。</p>
+  <div class="tabs" id="mode" role="group" aria-label="選擇跳法"><button type="button" data-m="v">正常跳</button><button type="button" data-m="h">橫跳</button><button type="button" data-m="d">斜跳<small>最多人用</small></button></div>
+  <div id="how" class="how"></div>
+  <h3 style="margin-top:18px;text-align:center">跳箱練習：按「下一組」看誰要動</h3>
+  <div class="tabs me" id="me" role="group" aria-label="我是第幾人"><button type="button" data-i="-1">看全部</button><button type="button" class="p0" data-i="0">我是第一人</button><button type="button" class="p1" data-i="1">我是第二人</button><button type="button" class="p2" data-i="2">我是第三人</button><button type="button" class="p3" data-i="3">我是第四人</button></div>
+  <div class="jb" id="jb" aria-hidden="true"></div>
+  <div aria-live="polite"><p class="now num" id="now"></p><p class="move" id="move"></p></div>
+  <div class="btns"><button type="button" id="prev">上一組</button><button type="button" class="main" id="next">下一組</button><button type="button" id="zero">重來</button></div>
+  <p class="m" style="margin-top:12px">「錯了」的圖太大，擋住隊友時，看左上角小地圖的點。還不熟的人，先站第一、第二人，移動次數比較少。</p>
+  <details class="codes"><summary>看這種跳法的完整號碼表</summary><div id="codes" class="num"></div></details>
+</section>
+
+<section class="card" id="s9">
+  <h2>第九關：巨型戰鬥機</h2>
+  <div class="two"><img src="party-img/ludi-9.jpg" width="976" height="549" alt="巨型戰鬥機出現在王座旁，左邊是紫氣球" loading="lazy"><div><span class="tag xp">經驗 7,200</span><span class="tag">異次元鑰匙 1 個</span><ul><li>打掉右邊高台箱子裡的怪，王就會出現。</li><li>盡量站在同一邊打，補師才補得到全隊。</li><li>法師留意王會<strong>封印技能</strong>。</li><li>撿到鑰匙後，隊長找左邊的紫氣球，全隊一起進獎勵地圖。</li></ul></div></div>
+</section>
+
+<section class="card" id="time">
+  <h2>一場要多久：兩種打法比一比</h2>
+  <p>填你們隊的時間，馬上知道哪一種升級快。</p>
+  <div class="eff"><div><h3>打 1～7 關</h3><p>一場 27,500 經驗</p><p class="ti"><label><input id="am" inputmode="numeric" maxlength="3" value="5" aria-label="打 1～7 關 幾分"> 分</label><label><input id="as" inputmode="numeric" maxlength="2" value="56" aria-label="打 1～7 關 幾秒"> 秒</label></p><p>10 分鐘約</p><b id="ao" class="num"></b></div><div><h3>打 1～9 關</h3><p>一場 41,500 經驗</p><p class="ti"><label><input id="bm" inputmode="numeric" maxlength="3" value="7" aria-label="打 1～9 關 幾分"> 分</label><label><input id="bs" inputmode="numeric" maxlength="2" value="25" aria-label="打 1～9 關 幾秒"> 秒</label></p><p>10 分鐘約</p><b id="bo" class="num"></b></div></div>
+  <p class="say2" id="cout" aria-live="polite"></p>
+  <p class="m">先填好的是 Edward 三場的平均。隊上有一位 144 等，一般隊伍會久一點。</p>
+  <ul>
+    <li>打到第七關就離開，拿不到發條，不能換眼鏡。</li>
+    <li>打完王，經驗就已經拿到。只要經驗的話，可以不進獎勵地圖，直接找士兵安德森離開。</li>
+    <li>數字是基本值，沒算進活動倍率、找隊友和重新進場的時間。要算跑幾場升級，用<a href="exp.html#pq">升級時間・組隊任務</a>。</li>
+  </ul>
+</section>
+
+<section class="card" id="reward">
+  <h2>獎勵：有裂痕的眼鏡</h2>
+  <p>打完王進獎勵地圖，會拿到 1 個「巨型戰鬥機的時鐘發條」，<strong>集滿 15 個</strong>找 101 樓的標示牌換。</p>
+  <ul>
+    <li>眼鏡 45 等可戴，力量、敏捷、智力、幸運各 +1，HP、MP 各 +20，可衝 3 次卷，不能交易。</li>
+    <li>獎勵地圖有 1 分鐘，打箱子會掉藥水，也有機會掉卷軸或裝備。</li>
+    <li>如果前面死掉了，等隊友進獎勵地圖後再按復活，一樣拿得到發條，但拿不到死亡期間的經驗。這是教學影片的說法，還沒實測。</li>
+  </ul>
+</section>
+<p class="m">資料來源：Edward 2026/12/31 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=79354&amp;snA=408" target="_blank" rel="noopener noreferrer">巴哈姆特 呆小笨的整理</a>、<a href="https://www.youtube.com/watch?v=e_L5vzRy63Y" target="_blank" rel="noopener noreferrer">姆姆芭柒的 101 教學</a>。</p>
+</main>
+<script src="jump-101.js?v=2"></script>
+<script src="map-101.js?v=1"></script>
+<script>
+const $=i=>document.getElementById(i),J=JUMP101,W=J.who;let mode='d',me=-1,n=0,S=J.seq(mode);
+$('jb').innerHTML=Object.keys(J.pos).map(k=>`<div class="bx" data-k="${k}" style="grid-column:${J.pos[k][0]};grid-row:${J.pos[k][1]}"></div>`).join('');
+function show(){const c=S[n],b=n?S[n-1]:null;
+  document.querySelectorAll('.bx').forEach(e=>{const p=c.indexOf(+e.dataset.k);e.classList.toggle('on',p>=0);e.classList.toggle('off',me>=0&&p>=0&&p!==me);e.innerHTML=e.dataset.k+(p>=0?`<i class="p${p}">${p+1}</i>`:'')});
+  $('now').textContent=c.join(' ');
+  const mv=b?c.map((v,i)=>v===b[i]?'':`${W[i]} ${b[i]}→${v}`).filter(Boolean).join('、'):'開始站位',mine=me>=0&&b?(c[me]===b[me]?'　你不用動':`　<b>換你動：${b[me]}→${c[me]}</b>`):me>=0?`　<b>你站 ${c[me]}</b>`:'';
+  $('move').innerHTML=`第 ${n+1} 組，共 ${S.length} 組。${mv}${mine}`;$('prev').disabled=!n;$('next').disabled=n===S.length-1}
+function setMode(m){mode=m;S=J.seq(m);n=0;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('how').innerHTML=J.how[m];
+  const g={};S.forEach(c=>(g[c[0]]=g[c[0]]||[]).push(c.join('')));$('codes').innerHTML=(m==='h'?[1,2,3,4,5,6]:[1,3,6,2,4,7]).map(d=>`<p><strong>第一人站 ${d}</strong><br>${g[d].join(' ')}</p>`).join('');show()}
+function setMe(i){me=i;document.querySelectorAll('#me button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));show()}
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};$('me').onclick=e=>{const b=e.target.closest('button');if(b)setMe(+b.dataset.i)};
+$('next').onclick=()=>{if(n<S.length-1){n++;show()}};$('prev').onclick=()=>{if(n){n--;show()}};$('zero').onclick=()=>{n=0;show()};
+// 分工表會帶 ?jump=d&me=3 過來，直接跳到自己的位置
+const q=new URLSearchParams(location.search),qm=q.get('jump'),qi=parseInt(q.get('me'),10);setMode('vhd'.includes(qm)&&qm?qm:'d');setMe(qi>=1&&qi<=4?qi-1:-1);
+// 兩種打法比較：都從進場開始算，填幾分幾秒
+const nf=x=>Math.round(x).toLocaleString('en-US'),mss=t=>Math.floor(t/60)+' 分 '+Math.floor(t%60)+' 秒';
+function sec(k){const m=$(k+'m').value.trim()||'0',c=$(k+'s').value.trim()||'0';return /^\d+$/.test(m)&&/^\d+$/.test(c)&&+c<60?+m*60+ +c:0}
+function eff(){const a=sec('a'),b=sec('b');$('ao').textContent=a?nf(27500/a*600):'—';$('bo').textContent=b?nf(41500/b*600):'—';
+  if(!a||!b){$('cout').textContent='兩邊都填幾分幾秒，秒數填 0～59。';return}
+  if(b<=a){$('cout').textContent='1～9 關的時間要比 1～7 關長，請再檢查一次。';return}
+  const f=41500/b>=27500/a,lim=a*41500/27500;
+  $('cout').innerHTML=`<strong>${f?'打 1～9 關升級比較快。':'打 1～7 關升級比較快。'}</strong>照你們前七關的速度，1～9 關在 <strong>${mss(lim)}</strong>內打完，打到底就划算。`}
+['am','as','bm','bs'].forEach(i=>{$(i).oninput=eff;$(i).onfocus=e=>e.target.select()});eff();
+$('m4').innerHTML=MAP101.s4();$('m5').innerHTML=MAP101.s5();
+function copyText(t,ok,bad){const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();r?ok():bad()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
+$('cp6').onclick=()=>copyText('133 221 333 123 111',()=>{$('cp6m').textContent='已複製，直接貼到隊伍頻道。'},()=>{$('cp6m').textContent='沒有複製成功，請長按上面的數字自己複製。'});
+</script>
+<script src="guide-nav.js?v=2"></script>
+<script src="edward-nav.js?v=r205"></script>
+</body>
+</html>

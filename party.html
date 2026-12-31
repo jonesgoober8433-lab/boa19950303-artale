@@ -50,6 +50,7 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 .zbar{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none}.zbar button{pointer-events:auto;min-width:52px;min-height:48px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}}
+.xp{display:inline-block;margin:0 0 6px;padding:1px 10px;border-radius:999px;background:var(--fg);color:#ffd98a;font-size:14px;font-weight:700}.xp.no{background:var(--soft);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -70,12 +71,13 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 
 <section class="card" id="flow">
   <h2>通關流程</h2>
+  <p><strong>經驗在最後一步一次給 1,600。</strong>前面四步只有打怪的經驗，沒有過關經驗。</p>
   <ol class="steps">
-    <li><img src="party-img/moon-npc.jpg?v=2" width="960" height="378" alt="達爾利的對話框，選項是前往月見草之丘"><h3>1. 找達爾利進場</h3><p>弓箭手村走進 MUSHROOM PARK 大門，到弓箭手村公園，找穿兔子裝的達爾利，選「前往月見草之丘」。</p></li>
-    <li><img src="party-img/moon-seed.jpg?v=2" width="960" height="540" alt="三名隊員分散在地圖最下層打草"><h3>2. 到最下層打草</h3><p>打草會掉種子，六種顏色各要 1 顆。每個位置掉的顏色固定，缺哪個顏色，就照下面的圖去打。</p></li>
-    <li><img src="party-img/moon-plant.jpg?v=2" width="960" height="540" alt="兩名隊員爬繩子到月亮旁邊的平台"><h3>3. 爬上去種花</h3><p>站上同色的平台，點兩下種子就會種下。六朵都開，月亮變圓，月妙就出現。</p></li>
-    <li><img src="party-img/moon-guard.jpg?v=2" width="960" height="506" alt="滿月下隊員分站月妙左右兩側打怪"><h3>4. 守住月妙</h3><p>怪會從左右兩邊過來，也有會飛的。月妙有血條，被打會停下來，就不搗年糕了。</p></li>
-    <li><img src="party-img/moon-give.jpg?v=2" width="960" height="540" alt="把 10 個年糕交給老虎興兒"><h3>5. 10 個年糕交給興兒</h3><p>年糕會掉在月妙旁邊，湊滿 10 個，回到下面交給老虎興兒，出現「通過」就完成。</p></li>
+    <li><img src="party-img/moon-npc.jpg?v=2" width="960" height="378" alt="達爾利的對話框，選項是前往月見草之丘"><h3>1. 找達爾利進場</h3><span class="xp no">過關經驗 0</span><p>弓箭手村走進 MUSHROOM PARK 大門，到弓箭手村公園，找穿兔子裝的達爾利，選「前往月見草之丘」。</p></li>
+    <li><img src="party-img/moon-seed.jpg?v=2" width="960" height="540" alt="三名隊員分散在地圖最下層打草"><h3>2. 到最下層打草</h3><span class="xp no">過關經驗 0</span><p>打草會掉種子，六種顏色各要 1 顆。每個位置掉的顏色固定，缺哪個顏色，就照下面的圖去打。</p></li>
+    <li><img src="party-img/moon-plant.jpg?v=2" width="960" height="540" alt="兩名隊員爬繩子到月亮旁邊的平台"><h3>3. 爬上去種花</h3><span class="xp no">過關經驗 0</span><p>站上同色的平台，點兩下種子就會種下。六朵都開，月亮變圓，月妙就出現。</p></li>
+    <li><img src="party-img/moon-guard.jpg?v=2" width="960" height="506" alt="滿月下隊員分站月妙左右兩側打怪"><h3>4. 守住月妙</h3><span class="xp no">過關經驗 0</span><p>怪會從左右兩邊過來，也有會飛的。月妙有血條，被打會停下來，就不搗年糕了。</p></li>
+    <li><img src="party-img/moon-give.jpg?v=2" width="960" height="540" alt="把 10 個年糕交給老虎興兒"><h3>5. 10 個年糕交給興兒</h3><span class="xp">過關經驗 1,600</span><p>年糕會掉在月妙旁邊，湊滿 10 個，回到下面交給老虎興兒，出現「通過」就完成。</p></li>
   </ol>
 </section>
 
@@ -151,7 +153,7 @@ V.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const q=[...P].find(
 V.onpointerup=V.onpointercancel=e=>P.delete(e.pointerId);
 addEventListener('resize',()=>{if(D.open)put()});
 </script>
-<script src="guide-nav.js?v=1"></script>
-<script src="edward-nav.js?v=r203"></script>
+<script src="guide-nav.js?v=2"></script>
+<script src="edward-nav.js?v=r205"></script>
 </body>
 </html>

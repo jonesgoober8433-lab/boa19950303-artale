@@ -148,6 +148,7 @@ function store(k,v){try{localStorage.setItem('exp_'+k,v)}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem('exp_'+k);return v==null?d:v}catch(e){return d}}
 // 組隊任務的經驗、時間、攻略全部讀瓜肉的資料（mule/data.js，經同意引用）；人數依阿泰爾官方「組隊任務教學」
 const PQMAP={pq_moon_bunny:['moon','3～6 人'],pq_kerning:['kerning','4～6 人'],pq_ludi101:['ludi','4～6 人'],pq_orbis_exp:['goddessexp','4～6 人'],pq_orbis_boss:['goddessboss','4～6 人'],pq_pirate_1:['hook','3～6 人'],pq_pirate_2:['hook2','3～6 人'],pq_pirate_3:['hook3','3～6 人'],pq_romeo_juliet:['rnj','4～6 人']};
+const GUIDE={moon:'party.html',ludi:'party-101.html'}; // 有攻略的組隊任務
 const range=s=>String(s).match(/[\d.]+/g).slice(0,2).map(Number);
 const mid=r=>(r[0]+r[r.length-1])/2;
 const PQS=((window.ARTALE_DATA||{}).PARTY_QUESTS||[]).map(q=>({...q,id:PQMAP[q.id]?PQMAP[q.id][0]:q.id,size:PQMAP[q.id]?PQMAP[q.id][1]:'',fast:range(q.fastTime),casual:range(q.casualTime)}));
@@ -234,7 +235,7 @@ function renderPQ(pq,L,mult){
   renderEst(pq,mult);
   document.querySelectorAll('#pace button').forEach(b=>b.classList.toggle('on',b.dataset.p===PACE));
   if(pq&&pq.id!=='custom'){
-    $('pqinfo').innerHTML=`<b>${esc(pq.name)}</b>｜${esc(pq.levelLabel)}｜${esc(pq.size)}｜${esc(pq.location)}<br><b>一場時間</b>：熟練團 ${msRange(pq.fast)}、路人團 ${msRange(pq.casual)}<br><b>經驗拆解</b>：${esc(pq.breakdown)}<br><b>通關獎勵</b>：${pq.rewards.map(esc).join('、')}<br><b>實戰重點</b>：${esc(pq.note)}`+(fit(pq,L)?'':`<br><b>提醒：</b>你的等級（${L}）不在這個任務的等級範圍；活動期間官方可能放寬上限。`);
+    $('pqinfo').innerHTML=`<b>${esc(pq.name)}</b>｜${esc(pq.levelLabel)}｜${esc(pq.size)}｜${esc(pq.location)}<br><b>一場時間</b>：熟練團 ${msRange(pq.fast)}、路人團 ${msRange(pq.casual)}<br><b>經驗拆解</b>：${esc(pq.breakdown)}<br><b>通關獎勵</b>：${pq.rewards.map(esc).join('、')}<br><b>實戰重點</b>：${esc(pq.note)}${GUIDE[pq.id]?`<br><b>完整攻略</b>：<a href="${GUIDE[pq.id]}">看圖文攻略</a>`:''}`+(fit(pq,L)?'':`<br><b>提醒：</b>你的等級（${L}）不在這個任務的等級範圍；活動期間官方可能放寬上限。`);
   }else $('pqinfo').innerHTML='<span class="muted">自己輸入一場的時間與經驗。也可以從上面的選單，或下面的排行點一個組隊任務。</span>';
   const k=multKey(mult),exact=mult===1||mult===3||mult===4,list=PQS.filter(p=>p.id!=='custom').map(p=>({p,v:per10(p,PACE,mult).v})).sort((a,b)=>b.v-a.v),top=list.length?list[0].v:1,best=(list.find(x=>fit(x.p,L))||{}).p;
   $('rankSub').textContent=`${PACE==='fast'?'熟練團':'路人團'}、${fx(mult,2)} 倍經驗，每 10 分鐘大約拿到的經驗（用預設的一場經驗與時間推算）`;
