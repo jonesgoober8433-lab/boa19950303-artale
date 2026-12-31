@@ -83,12 +83,7 @@ ol{margin:0;padding-left:1.35em}li{margin:6px 0}
 <script src="map-101.js?v=1"></script>
 <script type="module">
 // 房間資料：{v:1, at:時間, m:{p1:'名字',…p6}, c:{'41':'p2',…}}。p1 起第一個有人的位置就是隊長。
-const CFG={
-  apiKey: "AIzaSyC4arGVqUrsl_sKlJs-ypI2l3-vb7s5sEg",
-  authDomain: "joe-time.firebaseapp.com",
-  projectId: "joe-time",
-  appId: "1:856572489240:web:c150ef89308ae53af41d6d"
-};
+import CFG from './artale-db.js?v=1';
 const $=i=>document.getElementById(i),SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=['21','22','41','42','43','44','45','46','51','52','53','54','55','56'],ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tidy=s=>[...String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,'').trim()].slice(0,10).join('');
 const okCode=c=>/^[A-HJ-NP-Z2-9]{6}$/.test(c),newCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>ABC[x%32]).join('');
