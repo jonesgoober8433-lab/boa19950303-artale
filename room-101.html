@@ -45,6 +45,7 @@ ol{margin:0;padding-left:1.35em}li{margin:6px 0}
 .me{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:6px;margin:14px -6px 0;padding:6px;border-radius:16px;background:var(--fg);box-shadow:0 4px 14px rgba(58,47,37,.18)}
 .me button{min-height:48px;padding:3px 6px;border:0;border-radius:11px;background:#54463a;color:#fff6e2;font-weight:700;font-size:15px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.me small{display:block;font-size:12px;font-weight:400;opacity:.85}.me .ok{background:#ffe3a3;color:#3a2f25}
 body.inroom .top{position:static}.tools{margin-top:10px;border-top:1px solid var(--line)}.tools summary{min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:700;cursor:pointer;list-style-position:inside}.tools summary:before{content:"＋";margin-right:6px}.tools[open] summary:before{content:"－"}.tools summary::-webkit-details-marker{display:none}.tools .act{margin:0 0 4px}
+.who{margin-top:10px;padding:10px 12px 12px;border-radius:12px;background:var(--soft)}.who p{margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}.who div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.who .b{min-height:48px;padding:4px 8px}.who .out{border-color:#a02b16;color:#a02b16}.b.sure,.who .b.sure{background:#a02b16;border-color:#a02b16;color:#fff}
 .big{width:100%;margin-top:12px}.bye{display:block;margin:20px auto 0;min-height:44px;padding:4px 18px;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .in.bad{border:2px solid #b3341d;background:#fff3ee}.err{margin:4px 0 0;color:#a02b16;font-weight:700;font-size:15px}.req{color:#a02b16;font-weight:700}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 20px;border-radius:999px;background:var(--fg);color:#ffd98a;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.on{opacity:1}
@@ -66,7 +67,7 @@ body.inroom .top{position:static}.tools{margin-top:10px;border-top:1px solid var
     <div class="or">或加入隊友的房間</div></div>
     <div class="join"><input class="in" id="code" maxlength="6" autocomplete="off" inputmode="numeric" pattern="[0-9]*" placeholder="6 位數房號" aria-label="房號"><button type="button" class="b" id="join">加入</button></div>
   </div>
-  <div class="card"><h2>怎麼用</h2><ol><li>隊長開房間，把連結或房號傳給隊友。</li><li>每個人點圖上的「點我認領」，再點一次取消。</li><li>隊長也可以點隊友的名字，幫對方選。</li></ol></div>
+  <div class="card"><h2>怎麼用</h2><ol><li>隊長開房間，把連結或房號傳給隊友。</li><li>每個人點圖上的「點我認領」，再點一次取消。</li><li>隊長點隊友的名字，可以幫他選、換他當隊長，或請他離開。</li></ol></div>
 </section>
 
 <section id="room" hidden>
@@ -75,7 +76,8 @@ body.inroom .top{position:static}.tools{margin-top:10px;border-top:1px solid var
     <button type="button" class="b main big" id="link">複製連結給隊友</button>
     <div class="seats" id="seats"></div>
     <p class="m" id="tip" style="margin:0"></p>
-    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="kick" hidden></button><button type="button" class="b" id="clear">清空全部認領</button></div></details>
+    <div class="who" id="who" hidden><p id="wn"></p><div><button type="button" class="b" id="give"></button><button type="button" class="b out" id="kick"></button></div></div>
+    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">清空全部認領</button></div></details>
   </div>
   <div class="me" id="me" aria-label="目前的選擇，點一下跳到那一關"></div>
   <div class="maps">
@@ -89,7 +91,7 @@ body.inroom .top{position:static}.tools{margin-top:10px;border-top:1px solid var
 <div class="toast" id="toast" role="status"></div>
 <script src="map-101.js?v=1"></script>
 <script type="module">
-// 房間資料：{v:1, at:時間, m:{p1:'名字',…p6}, c:{'41':'p2',…}}。p1 起第一個有人的位置就是隊長。
+// 房間資料：{v:1, at:時間, m:{p1:'名字',…p6}, c:{'41':'p2',…}}。p1 就是隊長；換隊長＝兩人換位置，隊長離開就由下一位補到 p1。每個人用名字認自己的位置。
 import CFG from './artale-db.js?v=1';
 const $=i=>document.getElementById(i),SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=['21','22','41','42','43','44','45','46','51','52','53','54','55','56'],COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tidy=s=>[...String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,'').trim()].slice(0,10).join('');
@@ -112,9 +114,14 @@ let kb=false,code='',st=null,seat='',pick='',off=null,tm;
 // 本機測試時每個分頁當成不同人
 const box=()=>LOCAL?sessionStorage:localStorage,mem={get:c=>{try{return JSON.parse(box().getItem('room101me:'+c))||{}}catch(e){return {}}},set:(c,v)=>{try{v?box().setItem('room101me:'+c,JSON.stringify(v)):box().removeItem('room101me:'+c)}catch(e){}}};
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2600)}
-const leader=s=>SEATS.find(k=>s.m[k]),isL=()=>st&&seat&&leader(st)===seat;
+const leader=s=>SEATS.find(k=>s.m[k]),find=(s,n)=>n?SEATS.find(k=>s.m[k]===n)||'':'',myName=()=>mem.get(code).name,isL=()=>st&&seat&&leader(st)===seat;
 async function change(fn){try{await (await connect()).tx(code,fn);return true}catch(e){toast(why(e));return false}}
-function sit(s,name){if(Object.values(s.m).includes(name))throw new Say('這個名字已經有人用了，請換一個。');const k=SEATS.find(x=>!s.m[x]);if(!k)throw new Say('房間已經滿 6 人了。');s.m[k]=name;return k}
+// 兩個位置對調（名字和認領的洞一起走）
+function swap(s,a,b){if(a===b)return s;const x=s.m[a],y=s.m[b];delete s.m[a];delete s.m[b];if(y)s.m[a]=y;if(x)s.m[b]=x;Object.keys(s.c).forEach(i=>{s.c[i]=s.c[i]===a?b:s.c[i]===b?a:s.c[i]});return s}
+// 隊長一定在 p1，之後新加入的人才不會誤當隊長
+const fix=s=>{const l=leader(s);return l?swap(s,'p1',l):s};
+const boss=s=>{if(s.m[leader(s)]!==myName())throw new Say('你已經不是隊長了。');return s},still=(s,n)=>{const k=find(s,n);if(!k)throw new Say(`「${n}」已經離開了。`);return k};
+function sit(s,name){fix(s);if(Object.values(s.m).includes(name))throw new Say('這個名字已經有人用了，請換一個。');const k=SEATS.find(x=>!s.m[x]);if(!k)throw new Say('房間已經滿 6 人了。');s.m[k]=name;return k}
 async function enter(make){const name=tidy($('name').value);$('nerr').hidden=!!name;$('name').classList.toggle('bad',!name);if(!name){$('name').focus();return}
   let c=make?newCode():$('code').value.trim();if(!okCode(c)){$('code').focus();return toast('房號是 6 位數字。')}
   $('create').disabled=$('join').disabled=true;let k='';
@@ -122,22 +129,22 @@ async function enter(make){const name=tidy($('name').value);$('nerr').hidden=!!n
   $('create').disabled=$('join').disabled=false}
 async function open(c){code=c;const me=mem.get(c);seat=me.seat||'';pick=seat;if(location.hash!=='#'+c)history.replaceState(null,'','#'+c);$('rc').textContent=c;$('home').hidden=true;$('room').hidden=false;document.body.classList.add('inroom');scrollTo(0,0);st=null;live('連線中',1);
   try{const d=await connect();off&&off();off=d.sub(c,(s,cache)=>{if(!s){close('找不到這個房間，請再確認房號。');return}
-    if(!s.m[seat]||s.m[seat]!==mem.get(c).name){mem.set(c,null);close('你已經不在這個房間，可以重新加入。',c);return}
-    st=s;if(!s.m[pick]||!isL())pick=seat;live(cache?'重新連線中':'即時同步中',cache);draw()},e=>{live('連線中斷',1);toast(why(e))})}catch(e){live('連線中斷',1);toast(why(e))}}
+    const n=mem.get(c).name,k=find(s,n);if(!k){mem.set(c,null);close('你已被移出房間，需要的話可以重新加入。',c);return}
+    const was=st&&!isL(),pn=st&&st.m[pick];if(k!==seat)mem.set(c,{seat:k,name:n});seat=k;st=s;pick=isL()&&find(s,pn)||seat;if(was&&isL())toast('你現在是隊長了。');live(cache?'重新連線中':'即時同步中',cache);draw()},e=>{live('連線中斷',1);toast(why(e))})}catch(e){live('連線中斷',1);toast(why(e))}}
 function close(msg,c){off&&off();off=null;st=null;seat='';$('room').hidden=true;$('home').hidden=false;document.body.classList.remove('inroom');$('mk').hidden=!!c;if(c)$('code').value=c;else history.replaceState(null,'',location.pathname+location.search);if(msg)toast(msg)}
 function live(t,bad){$('live').textContent=t;$('live').classList.toggle('off',!!bad)}
 function draw(){const L=leader(st),mine=isL();
   $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${mine||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
-  $('tip').textContent=mine?'點隊友的名字，就能幫對方選。':'往下滑，點「點我認領」。';
-  $('tools').hidden=!mine;$('add').hidden=SEATS.every(k=>st.m[k]);$('clear').textContent='清空全部認領';$('kick').hidden=pick===seat;$('kick').textContent='移除「'+(st.m[pick]||'')+'」';
+  $('tip').textContent=mine?'點隊友的名字，可以幫他選、換他當隊長，或請他離開。':'往下滑，點「點我認領」。';
+  $('tools').hidden=!mine;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!mine||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('clear','清空全部認領','再按一次就清空');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
   const pi=SEATS.indexOf(pick),got=n=>SLOTS.filter(x=>x[0]===n&&st.c[x]===pick).map(x=>n==='2'?'先進門':(n==='4'&&x==='46'?5:x[1])+' 號').join('、'),cnt=n=>SLOTS.filter(x=>x[0]===n&&st.c[x]).length;
   $('me').innerHTML=`<button type="button" data-go="top" style="background:${COL[pi][0]};color:${COL[pi][1]}"><small>${pick===seat?'我的選擇':'正在幫他選'}</small>${esc(st.m[pick])}</button>`+[['2','二關'],['4','四關'],['5','五關']].map(([n,t])=>{const g=got(n);return `<button type="button" data-go="f${n}" class="${g?'ok':''}"><small>${t}</small>${g||'未選'}</button>`}).join('');
   $('n2').textContent=cnt('2')?'已選 '+cnt('2')+' 人':'1～2 人';['4','5'].forEach(n=>{const c=cnt(n);$('n'+n).textContent=c===6?'✓ 選滿了':'已選 '+c+'／6';$('n'+n).classList.toggle('full',c===6)});
   const f=kb&&document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:null,slot=id=>{const k=st.c[id];if(!k)return null;const i=SEATS.indexOf(k);const nm=[...st.m[k]];return {name:nm.length>6&&/[^\x00-\x7f]/.test(st.m[k])?nm.slice(0,5).join('')+'…':st.m[k],bg:COL[i][0],fg:COL[i][1],me:k===pick}};
   $('g2').innerHTML=['21','22'].map((id,i)=>{const v=slot(id);return `<button type="button" class="slot pick${v?' has':''}${v&&v.me?' mine':''}" data-slot="${id}"${v?` style="background:${v.bg};color:${v.fg}"`:''}><small>${i?'第 2 人（可不選）':'第 1 人'}</small>${v?esc(v.name):'點我認領'}</button>`}).join('');$('g4').innerHTML=MAP101.s4({slot});$('g5').innerHTML=MAP101.s5({slot});if(f){const e=document.querySelector(`[data-slot="${f}"]`);e&&e.focus({preventScroll:true})}}
-function tap(id){const who=pick,boss=isL();change(s=>{if(!s.m[who])throw new Say('這位隊友已經離開了。');const now=s.c[id];
+function tap(id){const n=st.m[pick],own=pick===seat;change(s=>{if(!own)boss(s);const who=still(s,n),now=s.c[id];
   if(now===who){delete s.c[id];return s}
-  if(now&&!boss)throw new Say(`「${s.m[now]}」已經認領了，請隊長調整。`);
+  if(now&&s.m[leader(s)]!==myName())throw new Say(`「${s.m[now]}」已經認領了，請隊長調整。`);
   // 同一個洞的兩格、隱藏地圖的兩格，不讓同一人佔兩格
   const twin={21:'22',22:'21',45:'46',46:'45'}[id];if(twin&&s.c[twin]===who)delete s.c[twin];
   s.c[id]=who;return s})}
@@ -149,12 +156,15 @@ $('seats').onclick=e=>{const b=e.target.closest('button');if(b&&(isL()||b.datase
 $('name').oninput=()=>{if(tidy($('name').value)){$('nerr').hidden=true;$('name').classList.remove('bad')}};
 $('create').onclick=()=>enter(true);$('join').onclick=()=>enter(false);$('code').onkeydown=e=>{if(e.key==='Enter')enter(false)};
 $('name').onkeydown=e=>{if(e.key==='Enter'&&okCode($('code').value.trim()))enter(false)};
-$('add').onclick=()=>{const n=tidy(prompt('隊友的名字')||'');if(n)change(s=>{sit(s,n);return s})};
-let arm=0;function twice(b,t){if(Date.now()-arm<4000&&b.dataset.arm){delete b.dataset.arm;return true}arm=Date.now();b.dataset.arm=1;b.textContent=t;return false}
-$('clear').onclick=e=>{if(twice(e.target,'再按一次就清空'))change(s=>{s.c={};return s})};
-const drop=(s,k)=>{delete s.m[k];Object.keys(s.c).forEach(x=>{if(s.c[x]===k)delete s.c[x]});return s};
-$('kick').onclick=e=>{const k=pick;if(twice(e.target,'再按一次就移除')){pick=seat;change(s=>drop(s,k))}};
-$('leave').onclick=async()=>{const c=code,k=seat;off&&off();off=null;if(await change(s=>drop(s,k))){mem.set(c,null);close('已離開房間。')}else open(c)};
+$('add').onclick=()=>{const n=tidy(prompt('隊友的名字')||'');if(n)change(s=>{sit(boss(s),n);return s})};
+// 要按兩次才生效；換了對象或過 4 秒就重新算
+let arm='',at;const key=i=>i+':'+(i==='clear'?'':st.m[pick]),btn=(i,t,t2)=>{const on=arm===key(i);$(i).textContent=on?t2:t;$(i).classList.toggle('sure',on)};
+function twice(i){clearTimeout(at);if(arm===key(i)){arm='';return true}arm=key(i);at=setTimeout(()=>{arm='';st&&draw()},4000);draw();return false}
+const drop=(s,k)=>{delete s.m[k];Object.keys(s.c).forEach(x=>{if(s.c[x]===k)delete s.c[x]});return fix(s)};
+$('clear').onclick=()=>{if(twice('clear'))change(s=>{boss(s).c={};return s}).then(()=>st&&draw())};
+$('kick').onclick=async()=>{const n=st.m[pick];if(twice('kick')&&await change(s=>drop(boss(s),still(s,n))))toast(`已請「${n}」離開。`);st&&draw()};
+$('give').onclick=async()=>{const n=st.m[pick];if(twice('give')&&await change(s=>swap(boss(s),leader(s),still(s,n))))toast(`隊長換成「${n}」了。`);st&&draw()};
+$('leave').onclick=async()=>{const c=code,n=myName();off&&off();off=null;if(await change(s=>{const k=find(s,n);return k?drop(s,k):s})){mem.set(c,null);close('已離開房間。')}else open(c)};
 function copy(t,ok){const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();toast(r?ok:'沒有複製成功，請再按一次。')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast(ok),old):old()}
 const url=()=>location.origin+location.pathname+location.search+'#'+code;
 $('link').onclick=()=>copy(url(),'連結已複製，貼給隊友就好。');
