@@ -148,10 +148,10 @@ function store(k,v){try{localStorage.setItem('exp_'+k,v)}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem('exp_'+k);return v==null?d:v}catch(e){return d}}
 // 組隊任務的經驗、時間、攻略全部讀瓜肉的資料（mule/data.js，經同意引用）；人數依阿泰爾官方「組隊任務教學」
 const PQMAP={pq_moon_bunny:['moon','3～6 人'],pq_kerning:['kerning','4～6 人'],pq_ludi101:['ludi','4～6 人'],pq_orbis_exp:['goddessexp','4～6 人'],pq_orbis_boss:['goddessboss','4～6 人'],pq_pirate_1:['hook','3～6 人'],pq_pirate_2:['hook2','3～6 人'],pq_pirate_3:['hook3','3～6 人'],pq_romeo_juliet:['rnj','4～6 人']};
-const GUIDE={moon:'party.html',ludi:'party-101.html',ludiexp:'party-101.html'}; // 有攻略的組隊任務
+const GUIDE={moon:'party.html',ludi:'party-101.html',ludiexp:'party-101.html',goddessexp:'party-goddess.html',goddessboss:'party-goddess.html'}; // 有攻略的組隊任務
 const range=s=>String(s).match(/[\d.]+/g).slice(0,2).map(Number);
 const mid=r=>(r[0]+r[r.length-1])/2;
-const PQS=((window.ARTALE_DATA||{}).PARTY_QUESTS||[]).map(q=>({...q,id:PQMAP[q.id]?PQMAP[q.id][0]:q.id,size:PQMAP[q.id]?PQMAP[q.id][1]:'',fast:range(q.fastTime),casual:range(q.casualTime)}));
+const PQS=((window.ARTALE_DATA||{}).PARTY_QUESTS||[]).map(q=>({...q,id:PQMAP[q.id]?PQMAP[q.id][0]:q.id,size:PQMAP[q.id]?PQMAP[q.id][1]:'',breakdown:String(q.breakdown).replace('倉庫重物 8,200','大廳 301～304 8,200'),fast:range(q.fastTime),casual:range(q.casualTime)}));
 // 玩具城 101 經驗團：打完第七關（泥人領導者）就離開。瓜肉沒有這一項，時間用全程的八成估算（Edward 三場平均：第七關結束 5 分 56 秒、全程 7 分 25 秒）
 {const i=PQS.findIndex(p=>p.id==='ludi'),q=PQS[i];if(q){const cut=a=>a.map(x=>x*.8);PQS.splice(i+1,0,{id:'ludiexp',name:'玩具城 101 - 經驗團',location:q.location,levelLabel:q.levelLabel,minLv:q.minLv,maxLv:q.maxLv,size:q.size,exp1x:27500,fast:cut(q.fast),casual:cut(q.casual),breakdown:'3,000 + 3,500 + 3,800 + 4,200 + 4,700 + 2,500 + 泥人關 5,800',rewards:['沒有，拿不到換眼鏡的發條'],note:'打完第七關的泥人就離開，不跳箱、不打王。第五關一樣要有盜賊。',est:'一場時間是估算，照打完全程的八成算（Edward 三場平均：打完泥人 5 分 56 秒、打完王 7 分 25 秒）。填自己的時間會更準。'})}}
 PQS.push({id:'custom',name:'自行輸入'});
@@ -272,6 +272,6 @@ $('goMe').onclick=goMe;
 $('glCode').onclick=()=>navigator.clipboard.writeText('GUA77HKFQB').then(()=>{$('glCode').textContent='已複製 GUA77HKFQB'});
 setMode(MODE);goMe();
 </script>
-<script src="edward-nav.js?v=r207"></script>
+<script src="edward-nav.js?v=r208"></script>
 </body>
 </html>

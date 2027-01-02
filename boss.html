@@ -468,7 +468,7 @@ addEventListener('hashchange',go);go();
 {const q=(new URLSearchParams(location.search).get('find')||'').trim().toLowerCase();if(q&&!location.hash){const el=[...document.querySelectorAll('.panel h2,.panel h3,.panel td,.panel p,.panel li,.panel summary')].find(x=>x.textContent.toLowerCase().includes(q));if(el){reveal(el);el.scrollIntoView({block:'center'})}}}
 document.querySelectorAll('.fil button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.hd tbody tr').forEach(t=>t.hidden=!!b.dataset.f&&!t.dataset.k.includes(b.dataset.f))});
 </script>
-<script src="guide-nav.js?v=2"></script>
-<script src="edward-nav.js?v=r207"></script>
+<script src="guide-nav.js?v=3"></script>
+<script src="edward-nav.js?v=r208"></script>
 </body>
 </html>

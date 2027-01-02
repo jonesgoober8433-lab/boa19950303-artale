@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="阿泰爾工具箱">
+<meta property="og:title" content="組隊任務攻略：女神之塔｜阿泰爾工具箱">
+<meta property="og:description" content="Artale 天空之城女神之塔組隊任務攻略：每個房間怎麼過、今天要放哪張唱片、封印之室 400 解答、倉庫順序、庭園打王。">
+<meta property="og:url" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/party-goddess.html">
+<meta property="og:image" content="https://jonesgoober8433-lab.github.io/boa19950303-artale/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Artale 天空之城女神之塔組隊任務攻略：每個房間怎麼過、今天要放哪張唱片、封印之室 400 解答、倉庫順序、庭園打王。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組隊任務攻略：女神之塔｜阿泰爾工具箱</title>
+<link rel="icon" type="image/svg+xml" href="ui/title-icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="阿泰爾工具箱">
+<style>
+:root{--bg:#f5ecdb;--card:#fffaf0;--fg:#3a2f25;--muted:#7a6850;--line:#e8dcc3;--accent:#a4602a;--accent-ink:#fffaf0;--soft:#f4e8cf;--good:#4d7a36;--warn:#84560f;--bad:#a8392b}
+*{box-sizing:border-box}html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header,main{max-width:1200px;margin:0 auto;padding:0 16px}header{padding-top:20px}main{padding-bottom:40px}
+h1{margin:0 0 4px;font:700 26px "Noto Serif TC","Songti TC",serif;letter-spacing:.04em}
+h2{margin:0 0 10px;font:700 21px/1.4 "Noto Serif TC","Songti TC",serif}h3{margin:0 0 4px;font-size:17px}
+p{margin:0 0 10px}.sub,.m{color:var(--muted)}.m{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}.two+.two{margin-top:26px}
+img,svg{display:block;width:100%;height:auto}img{border-radius:8px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:16px}.g h3{margin-top:10px}.g p{margin:2px 0 6px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+a.t{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;font-size:14px;line-height:1.7;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+a.t:hover,a.t:focus-visible{background:var(--accent);color:var(--accent-ink)}
+ul,ol{margin:0;padding-left:1.35em}li{margin:7px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:14px}td:first-child{font-weight:700;min-width:7em}
+.y{color:var(--good);font-weight:700}.q{color:var(--warn);font-weight:700}.n{color:var(--bad);font-weight:700}
+@media(max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:minmax(0,1fr);gap:20px}.g img{height:170px;object-fit:cover}.card{padding:14px}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}a.t{padding:5px 12px}}
+
+.lead{font-size:18px}section{scroll-margin-top:12px}.nb{display:inline-block}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}.facts div{padding:10px 14px;border-radius:12px;background:var(--soft)}.facts dt{color:var(--muted);font-size:14px}.facts dd{margin:0;font-weight:700}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.steps li{margin:0}.steps img{aspect-ratio:16/9;object-fit:cover;border-radius:8px}.steps li:first-child img{object-fit:contain;background:#d9dccf}.steps h3{margin:10px 0 4px;font-size:19px}.steps p{margin:0 0 6px}
+
+a{color:var(--accent)}.jump a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.steps li:first-child img{object-fit:cover}.steps ul{margin:0}.steps ul li{margin:4px 0}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:1px 10px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.btns button{min-height:48px;padding:6px 20px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.btns button.main{background:var(--accent);color:var(--accent-ink)}.btns button:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag.xp{background:var(--fg);color:#ffd98a}
+.map2{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:8px}.map2 img{margin-top:16px}.hole{border:1px solid var(--line);border-radius:14px;max-width:520px;margin:0 auto}.hole text{font-family:inherit}.hole .la{fill:#3a2f25;font-weight:800}.hole .lb{fill:#5d4f3e;font-weight:700}
+.cp{min-height:48px;padding:6px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.cp:hover{background:#8a4e20}
+
+.jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}.jump a{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font-weight:700;font-size:16px;line-height:1.35;text-align:center;text-decoration:none}.jump small{color:var(--accent);font-size:13px;font-weight:400}.jump a:hover{border-color:var(--accent);background:var(--soft)}
+.two{align-items:start}.note{padding:10px 14px;border-radius:12px;background:var(--soft)}.note p:last-child{margin:0}
+.tool{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}.tool h3{text-align:center;margin-bottom:10px}
+.tool button,.lv button{min-height:46px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);gap:8px;align-items:center;max-width:460px;margin:0 auto 8px}.ask span{font-weight:700}
+.ask button,.row button,.lv button{border:2px solid var(--line);border-radius:12px;background:#fffdf7;color:var(--fg)}.tool button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#ffd98a}.ask button:disabled{opacity:.3;cursor:default}
+.ans{min-height:3.4em;margin:12px 0;text-align:center;font-size:20px;font-weight:700}.ans small{display:block;color:var(--muted);font-size:15px;font-weight:400}
+.btns{align-items:center}.cds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}.cds li{margin:0;padding:10px 4px;border:2px solid transparent;border-radius:12px;background:#fffdf7;text-align:center;font-weight:700;line-height:1.4}.cds li.on{border-color:var(--fg);background:var(--fg);color:#ffd98a}.cds small{display:block;font-weight:400;font-size:14px}.disc{display:block;width:34px;height:34px;margin:4px auto;border-radius:50%;border:10px solid #1d1a18;outline:2px solid #fffaf0}
+.row{display:grid;grid-template-columns:3.4em repeat(4,minmax(0,1fr));gap:6px;max-width:460px;margin:0 auto 6px;align-items:center}.row span{font-size:14px;color:var(--muted)}.grp{margin:0 auto 14px;max-width:460px;text-align:center;font-size:14px;color:var(--muted)}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:460px;margin:0 auto 12px}.lv{margin-top:12px}.lv button[aria-pressed=true]{opacity:.45;text-decoration:line-through}
+.pic{max-width:460px;margin:0 auto;border-radius:14px;border:1px solid var(--line)}.pic text{font-family:inherit;font-weight:800}
+@media(max-width:900px){.jump{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){section{scroll-margin-top:64px}.jump{gap:6px}.jump a{font-size:15px;padding:6px 2px}.cds{grid-template-columns:repeat(4,minmax(0,1fr))}.ask{grid-template-columns:minmax(0,1fr) repeat(3,52px)}.tool{padding:14px 10px}table.ov thead{display:table-header-group}table.ov tr{display:table-row}table.ov td,table.ov th{display:table-cell;padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}table.ov td:first-child{min-width:4.6em}table.ov th,table.ov td:nth-child(3){white-space:nowrap}}
+
+.gmap{border-radius:14px;max-width:900px;margin:0 auto}.gmap text,.pic text{font-family:inherit}
+.now{margin:12px 0 0;text-align:center;font-weight:700;font-size:22px}.move{min-height:1.7em;margin:0 0 10px;text-align:center}.pic{user-select:none;-webkit-user-select:none}
+.cdbig{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:16px}.cdbig .disc{flex:none;width:96px;height:96px;margin:0;border-width:28px}.cdbig small,.cdbig span{display:block}.cdbig strong{display:block;font-size:28px;line-height:1.35}
+.cds li{background:transparent;color:var(--muted)}.cds li:not(.on) .disc{filter:grayscale(1);opacity:.35}.cds li.on{background:var(--fg);color:#ffd98a}
+.t400 .ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px;margin:0 auto 14px;padding:12px;border-radius:14px;background:var(--fg);color:#ffd98a}.t400 .ans b{display:block;font-size:46px;line-height:1.15}.t400 .ans small{color:#e9d8b6}.t400 .ans p{grid-column:1/-1;margin:0;font-size:15px;font-weight:400;color:#fff6e2}.hint{text-align:center}
+.t400 .ask{grid-template-columns:5.2em repeat(3,minmax(0,1fr));max-width:340px}.t400 .ask button{min-height:54px;font-size:22px}.t400 .btns{margin-top:14px}
+@media(max-width:700px){#store .btns{flex-wrap:nowrap;gap:8px}#store .btns button{padding:6px 14px;white-space:nowrap}}
+
+.alert{border:3px solid #a8392b;background:#fff1ea}.alert h2{color:#8e2617}.alert p{margin:0 0 6px}.alert .big{font-size:19px;font-weight:700}.alert .ldr{margin:10px 0 0;padding:8px 14px;border-radius:12px;background:#a8392b;color:#fff;font-weight:700;font-size:18px}
+.tl .alert p:not(.big):not(.ldr){display:none}.tl .alert .big,.tl .alert .ldr:not([hidden]){display:block}
+/* 攻略／工具同一頁：工具模式收起文字和照片 */
+body{padding-bottom:84px}section{scroll-margin-top:12px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}.dk{pointer-events:auto;max-width:460px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px;padding:6px;border-radius:18px;background:var(--fg);box-shadow:0 4px 16px rgba(58,47,37,.28)}
+.dock button{min-height:48px;border:0;border-radius:12px;background:#54463a;color:#fff6e2;font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;cursor:pointer;overflow:hidden}#mode{display:grid;grid-template-columns:1fr 1fr;gap:4px}#mode button[aria-pressed=true]{background:#ffe3a3;color:#3a2f25}#chip{padding:3px 8px;font-size:15px;white-space:nowrap;text-overflow:ellipsis}#chip small{display:block;font-size:12px;font-weight:400}
+#backToTopBtn{bottom:96px!important}
+.tl .go,.tl .lead,.tl main>section:first-child,.tl .tag,.tl .two>img:not(.keep),.tl .two img:not(.keep),.tl .card>p,.tl .card>ul:not(.cds),.tl .two ul,.tl .two ol,.tl .two .note,.tl .two h3.ph{display:none}.tl .two{grid-template-columns:minmax(0,1fr);margin:0!important;gap:12px}.tl .tool{margin-top:10px}.tl .two .tool{margin-top:0}.tl #up .two,.tl #seal .two{display:none}.tl #cd .two{display:none}.tl .keep{max-width:620px;margin:0 auto}
+[hidden]{display:none!important}.b{min-height:48px;padding:6px 20px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.b.main{background:var(--accent);color:var(--accent-ink)}.b:disabled{opacity:.5;cursor:default}.b.sure,.btns button.sure,.who .b.sure{background:#a02b16;border-color:#a02b16;color:#fff}
+#room label{display:block;font-weight:700;margin-bottom:4px}.in{width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--accent);border-radius:12px;background:#fffdf7;color:var(--fg);font-family:inherit;font-size:17px}.in.bad{border:2px solid #b3341d;background:#fff3ee}.rf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:620px}.r2{margin-top:10px}.err{margin:4px 0 0;color:#a02b16;font-weight:700;font-size:15px}.req{color:#a02b16}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.code{font-size:28px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}.live{font-weight:700;font-size:14px;padding:2px 12px;border-radius:999px;background:#e0efd6;color:#2f5a1c}.live.off{background:#fbe3d3;color:#7d2a10}
+.seats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 8px}.seat{min-height:60px;padding:6px 8px;border:2px solid transparent;border-radius:12px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.35;overflow-wrap:anywhere;text-align:center;cursor:pointer}.seat small{display:block;font-weight:400;font-size:13px}.seat.empty{border:2px dashed var(--line);color:var(--muted);cursor:default}.seat[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}.seat:disabled{cursor:default;opacity:1}
+.who{margin-top:10px;padding:10px 12px 12px;border-radius:12px;background:var(--soft)}.who p{margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}.who .out{border-color:#a02b16;color:#a02b16}.who div,.act{display:flex;flex-wrap:wrap;gap:8px}details.tools summary{min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:700;cursor:pointer}.bye{display:block;margin:8px auto 0;min-height:44px;padding:4px 18px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;max-width:900px;margin:10px auto}.fh span{font-weight:700;color:var(--muted)}.inr{display:none}.inroom .inr{display:inline}.inroom .outr{display:none}#cloudPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;max-width:900px;margin:0 auto 12px}.zt{margin:8px 0 6px}.cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pick{min-height:60px;padding:4px;border:2px dashed var(--accent);border-radius:14px;background:#fffdf7;color:var(--accent);font-family:inherit;font-weight:800;font-size:21px;line-height:1.25;cursor:pointer}.pick small{display:block;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pick.has{border:2px solid var(--fg)}.pick.mine{box-shadow:0 0 0 2px var(--fg)}.inroom .slot{cursor:pointer}
+.h2c{grid-template-columns:minmax(0,400px) minmax(0,1fr)}#hallPic .pic{max-width:380px}#hallPic .slot{cursor:pointer;outline:none}#hallPic .slot:focus-visible circle{stroke:#d9a530;stroke-width:12}.h2c .tool{margin-top:0}.out{min-height:2em;text-align:center;font-size:20px;font-weight:700}.out b{font-size:28px;color:#a8392b}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:460px;margin:0 auto 10px}.segs button{padding:4px 2px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;color:var(--fg);white-space:nowrap;line-height:1.35}.segs small{display:block;font-size:13px;font-weight:400;letter-spacing:0}.rope{max-width:460px;margin:0 auto 8px;text-align:right;font-weight:700;color:var(--accent)}.rope.l{text-align:left;padding-left:4.3em}.row{grid-template-columns:4em repeat(4,minmax(0,1fr))}.row button{min-height:52px;font-size:20px}.row.next button:not([aria-pressed=true]){border-color:var(--accent)}.row.next span{color:var(--accent);font-weight:700}#rows+.btns{margin-top:12px}
+.levs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:460px;margin:0 auto;padding-top:18px}.lev{padding:8px 2px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;text-align:center;line-height:1.3;color:var(--muted)}.lev.hi{transform:translateY(-16px)}.lev b{font-size:22px}.lev svg{width:40px;height:54px;margin:2px auto}.lev small{font-size:13px}.lev.dn{border-color:#a8392b;background:#fff1d0;color:var(--fg)}.lev.dn small{font-weight:700;color:#a8392b}
+.brush{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px;margin:0 auto 12px}.brush button,.pg button{border:2px solid var(--line);border-radius:12px;background:#fffdf7;color:var(--fg);line-height:1.3}.brush small,.pg small{display:block;font-size:13px;font-weight:400}.pots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:0 auto 12px}.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg button{min-height:58px;padding:2px;font-size:16px}.pg .tree{display:grid;place-items:center;border-radius:12px;background:#dfe8cf;color:#4d6a36;font-size:14px}#potPic [data-p]{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 20px;border-radius:999px;background:var(--fg);color:#ffd98a;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}.toast.on{opacity:1}
+#boss .steps{margin-top:20px}
+@media(max-width:900px){.h2c{grid-template-columns:minmax(0,1fr)}#cloudPick{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){section{scroll-margin-top:64px}.seats{grid-template-columns:repeat(3,minmax(0,1fr))}.rf{grid-template-columns:minmax(0,1fr)}.r2{grid-template-columns:minmax(0,1fr) auto}#create{width:100%}#link{width:100%}.segs button{font-size:16px}.pots{gap:8px;margin-left:-4px;margin-right:-4px}.pg{gap:3px}.pg button{padding:0;border-width:1px;font-size:14px;letter-spacing:-.03em;white-space:nowrap}.pg small{font-size:12px}.up .btns,.tool .btns{gap:8px}.tool .btns button{padding:6px 14px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div id="guide-nav"></div>
+  <h1>組隊任務攻略：女神之塔</h1>
+  <p class="lead">從 6 個房間拿回女神像的 6 個碎片，拼好神像，再到庭園打爸爸精靈。</p>
+</header>
+<main>
+<section class="card">
+  <dl class="facts">
+    <div><dt>等級</dt><dd>51～70 等</dd></div>
+    <div><dt>人數</dt><dd>4～6 人</dd></div>
+    <div><dt>時間限制</dt><dd>60 分鐘</dd></div>
+    <div><dt>全部過關經驗（基本值）</dt><dd>59,400</dd></div>
+  </dl>
+</section>
+<section class="card alert" id="alert">
+  <h2><span class="nb">重要：隊長一離開關卡，</span><span class="nb">全隊都會被拉出來</span></h2>
+  <p>隊長從任何一關回到中央塔，<strong>其他關的隊友也會一起被拉出去</strong>，爬到一半就要重來。</p>
+  <p class="big">要出去之前，先講好「隊長給誰」，換完隊長再出關卡。</p>
+  <p class="ldr" id="ldr" hidden></p>
+</section>
+<section class="card" id="room">
+  <div id="rOut"><h2>隊伍房間</h2><p>開房間後，雲朵認領、大廳和向上通道的號碼、拉桿、王盆，<strong>全隊一起看到</strong>。自己記的話，不開也能用下面的工具。</p>
+    <p id="warn" class="note" hidden></p>
+    <label for="name">你的名字<span class="req">（必填）</span></label>
+    <div class="rf"><input class="in" id="name" maxlength="10" autocomplete="off" required aria-describedby="nerr" placeholder="遊戲裡的名字"><span id="mk"><button type="button" class="b main" id="create">開新房間，我當隊長</button></span></div>
+    <p class="err" id="nerr" role="alert" hidden>請先填名字，隊友才知道你是誰。</p>
+    <div class="rf r2"><input class="in" id="code" maxlength="6" autocomplete="off" inputmode="numeric" pattern="[0-9]*" placeholder="隊友給的 6 位房號" aria-label="房號"><button type="button" class="b" id="join">加入房間</button></div></div>
+  <div id="rIn" hidden>
+    <div class="bar"><span>房號</span><span class="code" id="rc"></span><span class="live" id="live" role="status">連線中</span><button type="button" class="b main" id="link">複製連結給隊友</button></div>
+    <div class="seats" id="seats"></div><p class="m" id="tip" style="margin:0"></p>
+    <div class="who" id="who" hidden><p id="wn"></p><div><button type="button" class="b" id="give"></button><button type="button" class="b out" id="kick"></button></div></div>
+    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">清空雲朵認領</button><button type="button" class="b" id="fresh">下一場：清掉號碼</button></div></details>
+    <button type="button" class="bye" id="leave">離開房間</button></div>
+</section>
+<nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>總表</a><a class="go" href="#before"><small>準備</small>進場前</a><a href="#cloud"><small>第一關</small>入口雲朵</a><a href="#walk"><small>碎片 1</small>散步路</a><a href="#store"><small>碎片 2</small>倉庫</a><a href="#cd"><small>碎片 3</small>休息室</a><a href="#seal"><small>碎片 4</small>封印之室</a><a href="#hall"><small>碎片 5</small>大廳</a><a href="#up"><small>碎片 6</small>向上通道</a><a href="#statue"><small>拼神像</small>放碎片</a><a href="#boss"><small>最後</small>庭園打王</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
+
+<section class="card go" id="all">
+  <h2>總表</h2>
+  <table class="ov"><thead><tr><th>地圖</th><th>要做什麼</th><th>要收集</th><th>經驗</th></tr></thead><tbody><tr><td>入口</td><td>打雲朵</td><td>雲片 20</td><td class="num">5,000</td></tr><tr><td>散步路</td><td>清 6 個平台的怪</td><td>小碎片 30</td><td class="num">6,200</td></tr><tr><td>倉庫</td><td>追紅獨角獅</td><td>打 15 隻</td><td class="num">沒有</td></tr><tr><td>休息室</td><td>放今天的唱片</td><td>唱片 1</td><td class="num">6,000</td></tr><tr><td>封印之室</td><td>猜三個平台各站幾人</td><td>不用</td><td class="num">7,500</td></tr><tr><td>大廳</td><td>清 301～304 四間房</td><td>小碎片 40</td><td class="num">8,200</td></tr><tr><td>向上通道</td><td>找對的平台往上跳</td><td>不用</td><td class="num">9,000</td></tr><tr><td>庭園</td><td>種花、打爸爸精靈</td><td>生命草 1</td><td class="num">17,500</td></tr></tbody></table>
+  <p style="margin:12px 0 0">中間 6 個房間<strong>順序不限，可以分頭打</strong>。過關都要由隊長找「幫傭易克」對話。</p>
+</section>
+
+<section class="card go" id="before">
+  <h2>進場前</h2>
+  <div class="two"><img src="party-img/goddess-before.jpg" width="976" height="549" alt="未知之塔：隊友在塔下集合，右上方雲上戴綠葉的就是妖精溫莉" loading="lazy">
+  <ul>
+    <li><strong>怎麼去：</strong>天空之城右下 → 天空之塔入口右下 → 未知之塔。隊長找右上方雲上的<strong>妖精溫莉</strong>，選「申請入場」。</li>
+    <li><strong>一定要有法師：</strong>301 房的怪會物理免疫。</li>
+    <li><strong>推薦有盜賊：</strong>速度激發讓跳台好跳很多。</li>
+    <li>隊長可以隨時換。誰要跟易克對話，就先把隊長給他。</li>
+  </ul></div>
+</section>
+
+<section class="card" id="cloud">
+  <h2>入口：打 20 片雲</h2>
+  <span class="tag xp">經驗 5,000</span><span class="tag">雲片 20</span>
+  <p>左邊 6 片、中間 6 片、右邊 8 片。位置固定，<strong>每片雲只掉 1 個，要全部打完</strong>。</p>
+  <div id="cloudMap"></div>
+  <div class="fh"><strong class="inr">點雲的號碼認領，再點一次取消</strong><a class="outr" href="#room">開房間，讓隊友認領要打哪幾片</a><span id="cloudN"></span></div><div id="cloudPick"></div>
+  <ul>
+    <li>集滿後隊長點中間涼亭的光，易克會出現，再跟他對話。</li>
+    <li><strong>過關那一刻不要掛在繩子上，</strong>會傳不上去。</li>
+    <li>有人沒上來：隊長隨便進一個房間再出來，就會把他拉上來。</li>
+  </ul>
+</section>
+
+<section class="card" id="walk">
+  <h2>散步路：左邊 15 隻、右邊 15 隻</h2>
+  <span class="tag xp">經驗 6,200</span><span class="tag">小碎片 30</span><span class="tag">拿到碎片 1</span>
+  <div id="walkMap" style="margin:6px 0 12px"></div>
+  <ul style="margin-top:12px">
+    <li><strong>由上往下打，</strong>不用往回爬。一邊打完是 15 個，少了就是這邊還有漏。</li>
+    <li>踩中間的白色翅膀踏板往上跳，進塔上的洞就會換到旁邊的平台。</li>
+    <li>湊滿 30 個，回最下面找易克。</li>
+  </ul>
+</section>
+
+<section class="card" id="store">
+  <h2>倉庫：追紅獨角獅 15 次</h2>
+  <div class="two"><div><div id="storePic"></div>
+    <div aria-live="polite"><p class="now" id="stNow"></p><p class="move" id="stMove"></p></div>
+    <div class="btns"><button type="button" id="stPrev">上一隻</button><button type="button" class="main" id="stNext">打死了，下一隻</button><button type="button" id="stZero">重來</button></div></div>
+  <div><span class="tag">沒有過關經驗</span><span class="tag">拿到碎片 2</span>
+  <ul>
+    <li>打死一隻，下一隻就會在別的平台出現。<strong>順序每次都一樣。</strong></li>
+    <li>打死一隻就按一次「下一隻」，圖上會亮出要去的平台。</li>
+    <li>走中間的長梯子上下最快。</li>
+    <li>一個人就能打完，第 15 隻會掉碎片。</li>
+  </ul><img src="party-img/goddess-store.jpg" width="976" height="549" alt="在左邊最上層平台打紅獨角獅，中間是長梯子" loading="lazy"></div></div>
+</section>
+
+<section class="card" id="cd">
+  <h2>休息室：放今天的唱片</h2>
+  <span class="tag xp">經驗 6,000</span><span class="tag">唱片 1</span><span class="tag">拿到碎片 3</span>
+  <div class="tool" style="margin-top:8px"><div class="cdbig" id="cdNow" aria-live="polite"></div><ul class="cds" id="cds"></ul></div>
+  <div class="two" style="margin-top:18px"><img src="party-img/goddess-cd.jpg" width="976" height="549" alt="在翅膀踏板之間往上跳，有些踏板會伸出尖刺" loading="lazy"><div>
+  <ul>
+    <li>上面有 7 座涼亭，跳上去把箱子打破，會掉唱片。</li>
+    <li>尖刺會伸縮，黑色小球會飛過來，碰到就容易掉下去。</li>
+    <li>有些地方要法師用瞬移才上得去，<strong>建議交給法師</strong>。</li>
+    <li>拿到唱片，到中間的留聲機前<strong>點兩下</strong>，不要用丟的。</li>
+    <li>跟易克對話過關後，旁邊拱門下會出現箱子，<strong>打破才有碎片</strong>。</li>
+  </ul><img src="party-img/goddess-gram.jpg" width="976" height="549" alt="休息室中間涼亭裡的黃色留聲機" loading="lazy"></div></div>
+</section>
+
+<section class="card" id="seal">
+  <h2>封印之室（400）：猜三個平台各站幾人</h2>
+  <span class="tag xp">經驗 7,500</span><span class="tag">需要 4 個人站</span><span class="tag">拿到碎片 4</span>
+  <div class="two"><div>
+  <ol>
+    <li>隊長先問 4 次易克：<strong>全空、站左、站中、站右</strong>，每次只有隊長一個人站。</li>
+    <li>易克會說「其中幾個踏板是正確的」，把數字點進下面。</li>
+    <li>照答案站好，隊長再問一次就過關。</li>
+    <li>過關後往上爬到頂，打破箱子拿碎片。</li>
+  </ol>
+  <p class="note">問超過 7 次，全隊會被傳出去，答案也會重新產生。這是巴哈攻略引用的工具說明，我們還沒實測。</p></div>
+  <img src="party-img/goddess-seal.jpg" width="976" height="549" alt="封印之室，左、中、右三個平台上都可以站人" loading="lazy"></div>
+  <div class="tool t400"><h3>400 速解</h3><div class="ans" id="ans" aria-live="polite"></div><p class="hint">易克說「幾個踏板正確」，就點幾。</p><div id="ask"></div><div class="btns"><button type="button" class="main" id="ansCopy" disabled>複製答案</button><button type="button" id="ansZero">重來</button></div></div>
+</section>
+
+<section class="card" id="hall">
+  <h2>大廳：301～304 四間房</h2>
+  <span class="tag xp">經驗 8,200</span><span class="tag">小碎片 40，每間 10 個</span><span class="tag">拿到碎片 5</span>
+  <div class="two h2c"><div><div id="hallPic"></div></div><div>
+    <div class="tool"><h3>302 和 301 中間：兩排要試的平台</h3><p class="hint">每排 4 格只有 1 格對。從右邊繩子開始數 1、2、3、4。</p><div class="out" id="hallOut" aria-live="polite"></div><div class="btns"><button type="button" class="main" id="hallCopy" disabled>複製號碼</button><button type="button" id="hallZero">重來</button></div></div>
+    <table class="go" style="margin-top:14px"><thead><tr><th>由上到下</th><th>會遇到什麼</th><th>怎麼打</th></tr></thead><tbody>
+    <tr><td>303</td><td>打到一半會<strong>隱身</strong></td><td>等怪出現再打，誰去都可以。</td></tr>
+    <tr><td>302</td><td>打到一半會<strong>魔法免疫</strong></td><td>給物理職業打。</td></tr>
+    <tr><td>301</td><td>打到一半會<strong>物理免疫</strong></td><td>給法師打。物理職業要有暈眩，別讓怪放出技能。</td></tr>
+    <tr><td>304</td><td>黑漆漆，只看得到自己旁邊</td><td>從入口往下走的圓洞進去，打 10 個箱子。</td></tr></tbody></table>
+    <ul class="go" style="margin-top:12px"><li>四間共用同一個數字，湊滿 40 再找易克。</li><li><strong>踩錯會掉回 301 門口。</strong>第一格是爬上來的地方，先試 2、3、4。</li><li>往 303 的平台，跳躍力至少要 112%，建議先補速度激發。</li></ul></div></div>
+  <h3 style="margin:20px 0 8px">304：10 個箱子在哪裡</h3><div id="darkPic"></div>
+  <ul class="go" style="margin-top:12px"><li>左邊 5 個、右邊 5 個，中間是出口。</li><li>房間全黑，看左上角小地圖的黃點，就知道自己在哪。</li></ul>
+</section>
+
+<section class="card" id="up">
+  <h2>向上通道：每一排找對的平台</h2>
+  <span class="tag xp">經驗 9,000</span><span class="tag">4 段，每段 4 排</span><span class="tag">拿到碎片 6</span>
+  <div class="two"><img src="party-img/goddess-up.jpg" width="976" height="549" alt="向上通道，每一排有四個小平台，右下是往上的繩子" loading="lazy"><div>
+  <ul>
+    <li>每排 4 個平台，只有 1 個是對的。踩錯會掉下來。</li>
+    <li>號碼<strong>從繩子那一邊開始數</strong> 1、2、3、4，由下往上報。</li>
+    <li>試出一段，就把 4 個數字打在隊伍頻道，例如「4232」。掉下去也不用重試。</li>
+  </ul></div></div>
+  <div class="tool"><h3>記號碼：踩對哪個就點哪個</h3><div class="segs" id="upSeg" role="group" aria-label="選擇第幾段"></div><div id="rows"></div><div class="btns"><button type="button" class="main" id="upCopy" disabled>複製號碼</button><button type="button" id="upZero">重來</button></div></div>
+  <div class="two" style="margin-top:22px"><img src="party-img/goddess-lever.jpg" width="976" height="549" alt="最上層有五個拉桿，從左到右編 1 到 5" loading="lazy"><div><h3>最上面：5 個拉桿，2 個要朝下</h3>
+  <ul>
+    <li>需要兩個人：一個在上面敲拉桿，<strong>隊長在最下面</strong>一直問易克。</li>
+    <li>從左到右是 1～5。不對就按「下一步」，會告訴你要敲哪一個。</li>
+    <li>過關後，易克旁邊的平台會有箱子，打破拿碎片。</li>
+  </ul></div></div>
+  <div class="tool"><h3>拉桿：10 組輪流試</h3><div class="levs" id="lvPic"></div><div aria-live="polite"><p class="now" id="lvNow"></p><p class="move" id="lvMove"></p></div><div class="btns"><button type="button" id="lvPrev">上一步</button><button type="button" class="main" id="lvNext">不對，下一步</button><button type="button" id="lvZero">重來</button></div></div>
+</section>
+
+<section class="card" id="statue">
+  <h2>拼神像：6 個碎片放對位置</h2>
+  <div class="two"><img class="keep" src="party-img/goddess-pieces.jpg" width="1000" height="907" alt="女神像碎片位置：左上放休息室（CD）、左中放倉庫、左下放散步路、中間偏右放大廳、右邊放向上通道、右下放 400" loading="lazy"><div class="go">
+  <ul>
+    <li>照圖上的房間名，站到平台中間，<strong>點兩下</strong>碎片放上去。</li>
+    <li>滑鼠移到碎片上，會顯示「第幾個碎片」：<br>1 散步路、2 倉庫、3 休息室（CD）、<br>4 封印之室（400）、5 大廳、6 向上通道。</li>
+    <li>沒反應就往平台中間站一點，太靠邊會放不上去。</li>
+    <li>全部放好，隊長找易克，就會到庭園。</li>
+  </ul></div></div>
+</section>
+
+<section class="card" id="boss">
+  <h2>庭園：種花、打爸爸精靈</h2>
+  <span class="tag xp">經驗 17,500</span><span class="tag">種子 9 顆</span><span class="tag">空花盆 9 個</span><span class="tag">生命草 1</span>
+  <p class="go">9 隻食人花各掉 1 顆「奇怪的種子」，空花盆也是 9 個，<strong>一盆種一顆剛好</strong>。王盆每場不一樣，要重新找。</p>
+  <div id="potPic"></div>
+  <div class="tool"><h3>標記王盆</h3><div class="brush" id="brush" role="group" aria-label="要標什麼"><button type="button" data-b="k">王盆<small>種不出花</small></button><button type="button" data-b="b">黑花<small>打掉出王</small></button><button type="button" data-b="p">種過了<small>粉紅花</small></button></div>
+    <div class="pots" id="pots"></div><div class="out" id="potOut" aria-live="polite"></div><p class="hint" id="potN"></p><div class="btns"><button type="button" class="main" id="potCopy" disabled>複製給隊友</button><button type="button" id="potZero">重來</button></div></div>
+  <ol class="steps go">
+    <li><img src="party-img/goddess-flower.jpg" width="976" height="549" alt="花盆裡種出食人花" loading="lazy"><h3>1. 種花找兩個花盆</h3><ul><li>先打食人花，拿「奇怪的種子」。</li><li>到空花盆前點兩下種下去，找出<strong>長黑花的盆</strong>和<strong>種不出花的王盆</strong>。</li><li>位置這樣講：哪一側、哪一層、哪一盆。例如「右上中」＝右側平台、上層、中間盆。</li><li>粉紅花不要打掉，才知道哪裡種過了。</li><li>本來就有樹的盆不算。</li></ul></li>
+    <li><img src="party-img/goddess-boss.jpg" width="976" height="549" alt="爸爸精靈戴著綠色巫師帽，旁邊有小精靈" loading="lazy"><h3>2. 打黑花，叫出王</h3><ul><li>兩個花盆都找到，再把黑花打掉。</li><li>爸爸精靈會出現，打倒後掉「更奇怪的種子」。</li></ul></li>
+    <li><h3>3. 種出生命草</h3><ul><li>把「更奇怪的種子」種在剛剛<strong>種不出花的王盆</strong>。</li><li>長出來的草打掉，就會拿到「生命草」。</li></ul></li>
+    <li><h3>4. 回女神像</h3><ul><li>回中央塔，站在女神像腳邊的平台，點兩下生命草。</li><li>畫面出現「通過」就完成了。</li></ul></li>
+  </ol>
+  <div class="go" style="max-width:560px;margin:18px auto 0"><img src="party-img/goddess-clear.jpg" width="976" height="549" alt="女神像前出現通過兩個大字" loading="lazy"></div>
+</section>
+
+<section class="card go" id="reward">
+  <h2>獎勵</h2>
+  <ul>
+    <li>跟女神對話後會進藏寶庫，有 1 分鐘可以打箱子。</li>
+    <li>會拿到「女神的羽毛」，可以找溫莉換道具。官方寫的通關裝備是<strong>「女神的手鐲」</strong>。</li>
+    <li>有「女神日記」任務的人，要打隱藏房間的獨角獅。<strong>先跟隊友說一聲，</strong>不要自己偷偷去打。</li>
+  </ul>
+</section>
+
+<section class="card go" id="team">
+  <h2>組隊前先問：經驗團還是王團？</h2>
+  <table><thead><tr><th>種類</th><th>打哪裡</th><th>一場經驗</th></tr></thead><tbody>
+  <tr><td>經驗團</td><td>入口、散步路、封印之室、休息室，打完就離開</td><td class="num">24,700</td></tr>
+  <tr><td>王團</td><td>全部打完</td><td class="num">59,400</td></tr></tbody></table>
+  <p style="margin:12px 0 0">不熟的人找「友善團」，大家會邊打邊教。要算跑幾場升級，用<a href="exp.html#pq">升級時間・組隊任務</a>。</p>
+</section>
+<p class="m go">經驗都是基本值，沒算活動倍率。活動期間可能不限等級上限。資料來源：Edward 2027/1/1 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/Co.php?bsn=79354&amp;sn=14649" target="_blank" rel="noopener noreferrer">巴哈姆特 呆小笨的整理</a>、<a href="https://www.youtube.com/watch?v=xVDIqcaIBv0" target="_blank" rel="noopener noreferrer">熊爺 Kuma 的女神教學</a>。</p>
+</main>
+<div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="mode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">工具</button></div><button type="button" id="chip"></button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="map-goddess.js?v=1"></script>
+<script type="module" src="goddess.js?v=1"></script>
+<script src="guide-nav.js?v=3"></script>
+<script src="edward-nav.js?v=r208"></script>
+</body>
+</html>

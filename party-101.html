@@ -238,7 +238,7 @@ $('m4').innerHTML=MAP101.s4();$('m5').innerHTML=MAP101.s5();
 function copyText(t,ok,bad){const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();r?ok():bad()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 $('cp6').onclick=()=>copyText('133 221 333 123 111',()=>{$('cp6m').textContent='已複製，直接貼到隊伍頻道。'},()=>{$('cp6m').textContent='沒有複製成功，請長按上面的數字自己複製。'});
 </script>
-<script src="guide-nav.js?v=2"></script>
-<script src="edward-nav.js?v=r207"></script>
+<script src="guide-nav.js?v=3"></script>
+<script src="edward-nav.js?v=r208"></script>
 </body>
 </html>

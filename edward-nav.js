@@ -10,7 +10,7 @@
     ,{id:'map',name:'地圖指引',href:'map.html',match:['map.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg>'},
     ,{id:'magic',name:'法師裝備模擬器',href:'magic.html',match:['magic.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M15 9l2-2"/><path d="M16 3l.8 2.2L19 6l-2.2.8L16 9l-.8-2.2L13 6l2.2-.8z"/><path d="M6 5l.5 1.3L8 7l-1.5.7L6 9l-.5-1.3L4 7l1.5-.7z"/></svg>'}
     ,{id:'cmd',name:'小工具',href:'cmd.html',match:['cmd.html','fx.html'],icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'}
-    ,{id:'boss',name:'王・組隊攻略',href:'boss.html',match:['boss.html','party.html','party-101.html'],icon:''}
+    ,{id:'boss',name:'王・組隊攻略',href:'boss.html',match:['boss.html','party.html','party-101.html','party-goddess.html'],icon:''}
     ,{id:'news',name:'改版公告',href:'news.html',match:['news.html'],icon:''}
     ,{id:'start',name:'小號必去',href:'starter.html',match:['starter.html'],icon:''}
     ,{id:'exp',name:'升級時間・組隊任務',href:'exp.html',match:['exp.html'],hide:1,g:'acc',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2"/><path d="M9 2h6"/></svg>'}
@@ -50,7 +50,7 @@
   TOOLS.forEach(function(t){t.icon=ICON(t.id)});window.__EDWARD_TOOLS={};TOOLS.forEach(function(t){window.__EDWARD_TOOLS[t.id]=t.icon});
   var cur=location.pathname.split('/').pop();
   // 全站搜尋
-  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=13';document.head.appendChild(sj)}
+  if(!window.__edSearch){window.__edSearch=1;var sj=document.createElement('script');sj.src='edward-search.js?v=14';document.head.appendChild(sj)}
   // 側邊欄（2026-12-29 Edward）：圖示固定大小、名稱完整顯示；放不下就往下滑，底部有箭頭提示。螢幕夠高時才平均撐開
   var css='#edward-rail{box-sizing:content-box;position:fixed;left:0;top:0;bottom:0;width:76px;z-index:9999;background:#f4e8cf;border-right:1px solid #e8dcc3;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px 5px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}'+
   '#edward-rail::-webkit-scrollbar{display:none}#edward-rail.more::after{content:"";position:sticky;bottom:-8px;flex:none;height:44px;margin-top:-46px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23a4602a\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M6 9l6 6 6-6\'/%3E%3C/svg%3E") center bottom 4px/20px no-repeat,linear-gradient(#f4e8cf00,#f4e8cf 60%)}'+
