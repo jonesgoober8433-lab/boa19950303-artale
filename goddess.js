@@ -106,11 +106,25 @@ $('potZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.g=ZERO.g}));$('potC
 // 工具的順序照經驗團：入口、CD、400、散步路，其他房間，最後王關。攻略照碎片 1～6
 const ORD={g:['cloud','walk','store','cd','seal','hall','up','statue','boss'],t:['cloud','cd','seal','walk','store','hall','up','statue','boss']};
 function order(t){const J=document.querySelector('.jump'),end=$('reward'),je=J.querySelector('[href="#reward"]');ORD[t?'t':'g'].forEach(i=>{end.before($(i));je.before(J.querySelector(`[href="#${i}"]`))})}
-function mode(t,keep){const S=[...document.querySelectorAll('main section[id]')],vis=e=>e.offsetParent!==null;let a=null,y=0;
+function mode(t,keep){if(document.body.classList.contains('qjo'))qj(false);const S=[...document.querySelectorAll('main section[id]')],vis=e=>e.offsetParent!==null;let a=null,y=0;
   if(keep){a=S.find(e=>vis(e)&&e.getBoundingClientRect().bottom>130);y=a?a.getBoundingClientRect().top:0}
   const nx=a&&S.slice(S.indexOf(a));document.body.classList.toggle('tl',t);order(t);document.querySelectorAll('#mode button').forEach(b=>on(b,(b.dataset.m==='t')===t));try{sessionStorage.setItem('godmode',t?'t':'g')}catch(e){}
   if(a){const e=nx.find(vis)||S.filter(vis).pop();scrollBy({top:e.getBoundingClientRect().top-(e===a?Math.max(y,70):70),behavior:'instant'})}}
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.m==='t';if(t&&document.body.classList.contains('tl'))$('room').scrollIntoView();else mode(t,true)};
+
+/* ---------- 右下角快速跳關 ---------- */
+const QI={all:'M5 6h14M5 12h14M5 18h9',before:'M6 21V4h11l-2.500 4L17 12H6',cloud:'M7 18a4 4 0 0 1-.5-8A5.500 5.500 0 0 1 17 9a4.500 4.500 0 0 1 0 9z',walk:'M4 20h5v-5h5v-5h5V5',store:'M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8',cd:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',seal:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 15v2',hall:'M6 21V9a6 6 0 0 1 12 0v12M4 21h16M14.500 14h.01',up:'M12 20V5M6 11l6-6 6 6',statue:'M5 9h4a2 2 0 1 1 4 0h5v4a2 2 0 1 0 0 4v3H5z',boss:'M12 21v-8M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 18c-3 0-5-1-6-3M12 18c3 0 5-1 6-3M12 9h.01',reward:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',room:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M17 14c2.500.5 4 2.500 4 6'},
+  QN={all:'總表',before:'進場前',cloud:'入口',walk:'散步路',store:'倉庫',cd:'CD',seal:'400',hall:'大廳',up:'向上',statue:'拼神像',boss:'王關',reward:'獎勵',room:'房間'};
+function qjFill(){const ids=['room',...[...document.querySelectorAll('.jump a')].filter(a=>a.offsetParent).map(a=>a.hash.slice(1))],B=$('qj').getBoundingClientRect();
+  // 畫面上半部正在看的那一關
+  let cur='';ids.forEach(i=>{const t=$(i).getBoundingClientRect();if(t.top<innerHeight*.4&&t.bottom>100)cur=i});
+  $('qjList').innerHTML=ids.map((i,n)=>`<a href="#${i}" class="${['cloud','cd','seal','walk'].includes(i)?'xpl':''}${i===cur?' cur':''}"${i===cur?' aria-current="true"':''} style="--i:${n}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${QI[i]}"/></svg></i>${QN[i]}</a>`).join('');
+  // 每一格都從按鈕的位置飛出來
+  const P=$('qjPanel'),W=P.offsetWidth,H=P.offsetHeight;[...$('qjList').children].forEach(a=>{a.style.setProperty('--dx',W-41-(a.offsetLeft+a.offsetWidth/2)+'px');a.style.setProperty('--dy',H+40-(a.offsetTop+a.offsetHeight/2)+'px')})}
+function qj(o,back){if(o)qjFill();document.body.classList.toggle('qjo',o);$('qj').setAttribute('aria-expanded',o);$('qj').setAttribute('aria-label',o?'關閉快速跳關':'快速跳關');$('qjPanel').inert=!o;if(!o&&back)$('qj').focus({preventScroll:true})}
+$('qj').onclick=()=>qj(!document.body.classList.contains('qjo'));$('qjBack').onclick=()=>qj(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('qjo'))qj(false,true)});
+$('qjList').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=$(a.hash.slice(1));qj(false);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});s.classList.remove('hi');void s.offsetWidth;s.classList.add('hi');setTimeout(()=>s.classList.remove('hi'),1400)};
 
 /* ---------- 隊伍房間（做法和 101 分工房間一樣） ---------- */
 const SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=MAPGOD.ids,ROOMS=['301','302','303','304'],COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];

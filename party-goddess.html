@@ -75,6 +75,24 @@ a{color:var(--accent)}.jump a:focus-visible,button:focus-visible,summary:focus-v
 .alert{border:3px solid #a8392b;background:#fff1ea}.alert h2{color:#8e2617}.alert p{margin:0 0 6px}.alert .big{font-size:19px;font-weight:700}.alert .ldr{margin:10px 0 0;padding:8px 14px;border-radius:12px;background:#a8392b;color:#fff;font-weight:700;font-size:18px}
 .tl .alert p:not(.big):not(.ldr){display:none}.tl .alert .big,.tl .alert .ldr:not([hidden]){display:block}
 .xpt td:first-child,.xpk strong{color:#b3261e}table.ov .xpt td:first-child{border-left:5px solid #b3261e;padding-left:10px}table.ov tr:not(.xpt)>*:first-child{padding-left:15px}.jump a.xpl{border-color:#b3261e;color:#b3261e}.jump a.xpl small{color:#b3261e}
+/* 右下角快速跳關：按鈕轉動，關卡從按鈕彈出來 */
+.qj{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(11px + env(safe-area-inset-bottom));z-index:63;width:58px;height:58px;padding:0;border:2px solid var(--accent);border-radius:50%;background:var(--card);color:var(--accent);box-shadow:0 6px 18px rgba(58,47,37,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.qj svg{width:28px;height:28px;margin:auto;overflow:visible}.qj path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-origin:12px 12px;transition:opacity .25s,transform .45s}.qj .x{opacity:0;stroke-width:2.6;transform:scale(.3)}
+.qj:before{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid #d9a530;opacity:0;pointer-events:none}
+.qjo .qj{background:var(--accent);color:var(--accent-ink);transform:rotate(360deg)}.qjo .qj .l{opacity:0;transform:scale(.3)}.qjo .qj .x{opacity:1;transform:none}.qjo .qj:before{animation:qjr .6s ease-out}
+@keyframes qjr{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.qjb{position:fixed;inset:0;z-index:61;background:rgba(58,47,37,.38);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.qjo .qjb{opacity:1;visibility:visible;transition:opacity .25s}
+.qjp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));z-index:62;width:min(340px,calc(100vw - 32px));max-height:calc(100svh - 150px - env(safe-area-inset-bottom));overflow:hidden auto;scrollbar-width:none;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 14px 40px rgba(58,47,37,.32);transform-origin:calc(100% - 29px) calc(100% + 40px);transform:scale(.15) rotate(18deg);opacity:0;visibility:hidden;transition:transform .22s ease-in,opacity .18s,visibility 0s .22s}
+.qjo .qjp{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .15s}.qjp p{margin:0 0 8px 4px;font:700 17px/1.4 "Noto Serif TC","Songti TC",serif}
+.qjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qjg a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;padding:5px 2px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;color:var(--fg);font-weight:700;font-size:15px;line-height:1.3;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}.qjg a:focus-visible,.qj:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.qjg i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent)}.qjg svg{width:21px;height:21px}.qjg path,.qjg circle{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qjg a.xpl{color:#b3261e;border-color:#e3b3a8}.qjg a.xpl i{background:#fbe3d8;color:#b3261e}.qjg a.cur{background:var(--fg);border-color:var(--fg);color:#ffd98a}.qjg a.cur i{background:#ffd98a;color:var(--fg)}
+.qjo .qjg a{animation:qji .5s cubic-bezier(.2,1.35,.4,1) backwards;animation-delay:calc(60ms + var(--i)*32ms)}
+@keyframes qji{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.1)}}
+.hi{animation:qjh 1.3s ease-out}@keyframes qjh{0%,40%{box-shadow:0 0 0 4px #d9a530}100%{box-shadow:0 0 0 4px transparent}}
+@media(max-width:700px){body .dock{right:70px}}@media(max-width:350px){#mode button{font-size:15px;padding:0 2px}}
+@media(min-width:701px){.qj,.qjp{right:calc(max(76px,(100vw - 1200px)/2) + 16px)}}
+@media(prefers-reduced-motion:reduce){.qj,.qj path,.qjp,.qjo .qjp,.qjb{transition:none}.qjo .qj:before,.qjo .qjg a,.hi{animation:none}}
 /* 攻略／工具同一頁：工具模式收起文字和照片 */
 body{padding-bottom:84px}section{scroll-margin-top:12px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}.dk{pointer-events:auto;max-width:460px;margin:0 auto;padding:6px;border-radius:18px;background:var(--fg);box-shadow:0 4px 16px rgba(58,47,37,.28)}
@@ -301,10 +319,13 @@ body{padding-bottom:84px}section{scroll-margin-top:12px}
 </section>
 <p class="m go">經驗都是基本值，沒算活動倍率。活動期間可能不限等級上限。資料來源：Edward 2027/1/1 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/Co.php?bsn=79354&amp;sn=14649" target="_blank" rel="noopener noreferrer">巴哈姆特 呆小笨的整理</a>、<a href="https://www.youtube.com/watch?v=xVDIqcaIBv0" target="_blank" rel="noopener noreferrer">熊爺 Kuma 的女神教學</a>。</p>
 </main>
+<div class="qjb" id="qjBack"></div>
+<div class="qjp" id="qjPanel" role="dialog" aria-label="快速跳關" inert><p>想看哪一關？</p><div class="qjg" id="qjList"></div></div>
+<button type="button" class="qj" id="qj" aria-label="快速跳關" aria-expanded="false" aria-controls="qjPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="mode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="map-goddess.js?v=2"></script>
-<script type="module" src="goddess.js?v=3"></script>
+<script type="module" src="goddess.js?v=4"></script>
 <script src="guide-nav.js?v=3"></script>
 <script src="edward-nav.js?v=r208"></script>
 </body>
