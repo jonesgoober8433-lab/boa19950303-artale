@@ -57,7 +57,7 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 .fh[hidden]{display:none}#need{max-width:680px;align-items:center;gap:6px 12px}#need .ok{color:#2f5a1c}.ck{display:none}.pl.got .ck{display:block}.pl.got .ck>g{animation:ckp .45s cubic-bezier(.2,1.8,.4,1)}@keyframes ckp{from{transform:scale(0) rotate(-90deg)}}.pl.got rect,.pl.got>text{opacity:.62}.seed.off{fill:#b5aea3;opacity:.55}.num.off{opacity:.4}.gd.off rect{fill:#c9c3b8}.gd.off rect+rect{fill:#b5aea3}@media(prefers-reduced-motion:reduce){.pl.got .ck>g{animation:none}}#need button{min-height:44px;padding:4px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 #need b{font-size:18px}
 /* 小工具模式：只留房間和種子圖 */
-.tl .go,.tl .lead,.tl main>section:first-child,.tl .jump{visibility:hidden;height:0;margin:0;overflow:hidden}.tl .go,.tl .lead,.tl main>section:first-child{display:none}.tl #say{min-height:0;margin:8px 0;padding:8px 12px}.tl #say.idle{display:none}.tl .cpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:560px;margin:4px auto 8px}.tl .cpick button{justify-content:center;gap:0;min-height:46px;padding:2px 0;border:2px solid var(--c);border-radius:12px;color:var(--c);white-space:nowrap}.tl .cpick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tl .cpick button.got:not([aria-pressed=true]){background:var(--soft);border-color:var(--line);color:var(--muted)}.tl .cpick .sw,.tl .cpick .se{display:none}.tl .cpick .got .kn:before{content:'✓ '}.tl #need{margin:6px auto 8px}.tl .tip{margin-top:6px}.tl .seedmap{max-width:560px}
+.tl .go,.tl .lead,.tl main>section:first-child,.tl .jump{visibility:hidden;height:0;margin:0;overflow:hidden}.tl .go,.tl .lead,.tl main>section:first-child{display:none}.tl #say,.tl .cpick{display:none}.tl #need{margin:6px auto 8px}.tl .tip{margin-top:6px}.tl .seedmap{max-width:560px}.tl .seedmap,.inroom .seedmap{cursor:default;touch-action:manipulation}.tl .pl,.inroom .pl{cursor:pointer}
 </style>
 <link rel="stylesheet" href="pq.css?v=2">
 </head>
@@ -190,6 +190,6 @@ addEventListener('resize',()=>{if(D.open)put()});
 <button type="button" class="qj" id="qj" aria-label="快速跳關" aria-expanded="false" aria-controls="qjPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="pqMode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="moon.js?v=1"></script>
+<script type="module" src="moon.js?v=2"></script>
 </body>
 </html>
