@@ -258,7 +258,7 @@ function eff(){const a=sec('a'),b=sec('b');$('ao').textContent=a?nf(27500/a*600)
 function copyText(t,ok,bad){const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();r?ok():bad()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 $('cp6').onclick=()=>copyText('133 221 333 123 111',()=>{$('cp6m').textContent='已複製，直接貼到隊伍頻道。'},()=>{$('cp6m').textContent='沒有複製成功，請長按上面的數字自己複製。'});
 </script>
-<script src="guide-nav.js?v=3"></script>
+<script src="guide-nav.js?v=4"></script>
 <script src="edward-nav.js?v=r208"></script>
 <div class="qjb" id="qjBack"></div>
 <div class="qjp" id="qjPanel" role="dialog" aria-label="快速跳關" inert><p>想看哪一關？</p><div class="qjg" id="qjList"></div></div>
