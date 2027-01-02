@@ -16,7 +16,9 @@ let mine;try{mine=prog(JSON.parse(sessionStorage.getItem('godprog')))}catch(e){m
 let st=null,seat='',pick='',code='';
 const now=()=>st||mine;
 // 先改自己的畫面，再送到房間
-function save(fn){if(!st){fn(mine);try{sessionStorage.setItem('godprog',JSON.stringify(mine))}catch(e){}return tools()}fn(st);tools();change(s=>{fn(s);return s})}
+// 圖沒變就不重畫
+const pic=id=>({set h(v){const e=$(id);if(e.h0!==v){e.h0=v;e.innerHTML=v}}});
+function save(fn){if(!st){fn(mine);try{sessionStorage.setItem('godprog',JSON.stringify(mine))}catch(e){}return tools()}change(s=>{fn(s);return s},true)}
 // 房間裡有別人時，重來要按兩次
 let armed='',at;const many=()=>st&&Object.keys(st.m).length>1;
 function again(b,fn){if(!many()||armed===b.id){armed='';clearTimeout(at);b.textContent=b.dataset.o||b.textContent;b.classList.remove('sure');return fn()}
@@ -60,14 +62,14 @@ function hall(){const H=now().h,R=[[95,'303','誰都可以',1],[365,'302','物�
   let h='<image href="party-img/goddess-map-hall.jpg" width="684" height="1710"/>'+R.map(([y,n,t,r])=>`<rect x="267" y="${y-38}" width="156" height="76" rx="16" fill="${n==='入口'?'#54495f':'#3a2f25'}" stroke="#ffd98a" stroke-width="5"/><text x="345" y="${y+20}" text-anchor="middle" font-size="${n==='入口'?50:58}" fill="#ffd98a">${n}</text>${pill(y,n,t,r)}`).join('');
   [[822,0,'下排'],[642,1,'上排']].forEach(([y,k,t])=>{h+=`<text x="118" y="${y+12}" text-anchor="middle" font-size="40" fill="#ffd98a">${t}</text>`;[480,398,296,212].forEach((x,i)=>{const v=i+1,me=+H[k]===v;h+=`<g class="slot" role="button" tabindex="0" data-h="${k}" data-v="${v}" aria-pressed="${me}" aria-label="${t} ${v} 號"><rect x="${x-43}" y="${y-62}" width="86" height="116" fill="transparent"/><circle cx="${x}" cy="${y}" r="37" fill="${me?'#ffd21f':'#fffaf0'}" stroke="#3a2f25" stroke-width="${me?9:5}"/><text x="${x}" y="${y+17}" text-anchor="middle" font-size="48" fill="#3a2f25">${v}</text></g>`})});
   const f=document.activeElement,fk=f&&f.dataset&&f.dataset.room?`[data-room="${f.dataset.room}"]`:f&&f.dataset&&f.dataset.h?`[data-h="${f.dataset.h}"][data-v="${f.dataset.v}"]`:'';
-  $('hallPic').innerHTML=`<svg class="pic" viewBox="0 0 684 1710" role="group" aria-label="大廳由上到下：303、302、兩排平台、301、入口、304">${h}</svg>`;if(fk){const e=$('hallPic').querySelector(fk);e&&e.focus({preventScroll:true})}
-  const any=H!=='00',full=!H.includes('0');$('hallOut').innerHTML=any?`下排 <b>${+H[0]||'？'}</b>、上排 <b>${+H[1]||'？'}</b>`:'踩對哪一格，就點圖上那一格';$('hallCopy').disabled=!full}
+  pic('hallPic').h=`<svg class="pic" viewBox="0 0 684 1710" role="group" aria-label="大廳由上到下：303、302、兩排平台、301、入口、304">${h}</svg>`;if(fk){const e=$('hallPic').querySelector(fk);e&&e.focus({preventScroll:true})}
+  const any=H!=='00',full=!H.includes('0');pic('hallOut').h=any?`下排 <b>${+H[0]||'？'}</b>、上排 <b>${+H[1]||'？'}</b>`:'踩對哪一格，就點圖上那一格';$('hallCopy').disabled=!full}
 const tapH=g=>{const k=+g.dataset.h,v=now().h[k]===g.dataset.v?'0':g.dataset.v;save(s=>{s.h=put(s.h,k,v)})};
 const hallTap=e=>{const g=e.target.closest('[data-h]'),r=e.target.closest('[data-room]');if(g)tapH(g);else if(r)claim(r.dataset.room)};$('hallPic').onclick=hallTap;keyTap($('hallPic'),hallTap);
 $('hallZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.h=ZERO.h}));$('hallCopy').onclick=()=>copy(now().h,'號碼已複製，貼到隊伍頻道。');
 // 304：箱子座標取自原版地圖資料
 {const B=[[-783,-402],[-1063,-223],[-464,-42],[-796,17],[-1061,77],[908,-282],[504,-223],[767,-103],[461,-43],[1058,17]],s=1400/2247;
-  $('darkPic').innerHTML=`<svg class="gmap" viewBox="0 0 1400 448" role="img" aria-label="304 房 10 個箱子的位置：左邊 5 個、右邊 5 個，中間是出口"><image href="party-img/goddess-map-304.jpg" width="1400" height="448"/>${B.map(([x,y],i)=>`<circle cx="${Math.round((x+1116)*s)}" cy="${Math.round((y+405+110)*s-30)}" r="40" fill="#ffd21f" stroke="#3a2f25" stroke-width="6"/><text x="${Math.round((x+1116)*s)}" y="${Math.round((y+405+110)*s-12)}" text-anchor="middle" font-size="50" font-weight="800" fill="#3a2f25">${i+1}</text>`).join('')}<text x="716" y="180" text-anchor="middle" font-size="46" font-weight="800" fill="#ffd98a">出口</text></svg>`}
+  pic('darkPic').h=`<svg class="gmap" viewBox="0 0 1400 448" role="img" aria-label="304 房 10 個箱子的位置：左邊 5 個、右邊 5 個，中間是出口"><image href="party-img/goddess-map-304.jpg" width="1400" height="448"/>${B.map(([x,y],i)=>`<circle cx="${Math.round((x+1116)*s)}" cy="${Math.round((y+405+110)*s-30)}" r="40" fill="#ffd21f" stroke="#3a2f25" stroke-width="6"/><text x="${Math.round((x+1116)*s)}" y="${Math.round((y+405+110)*s-12)}" text-anchor="middle" font-size="50" font-weight="800" fill="#3a2f25">${i+1}</text>`).join('')}<text x="716" y="180" text-anchor="middle" font-size="46" font-weight="800" fill="#ffd98a">出口</text></svg>`}
 
 /* ---------- 向上通道：第 1、3 段繩子在右邊，第 2、4 段在左邊 ---------- */
 let seg=0;const segs=u=>[0,1,2,3].map(g=>u.slice(g*4,g*4+4)),upText=u=>segs(u).filter(x=>x!=='0000').map(x=>x.replace(/0/g,'＿')).join(' ');
@@ -94,7 +96,7 @@ let brush='k';
 // 圓圈的位置；右邊相鄰的兩盆往外推一點，手指才分得開
 const PP=POT.map(([n,x,y])=>[Math.round((x+1019)*1400/1610)+({'右中左':-22,'右中中':22}[n]||0),Math.round((y+909)*1400/1610)-36]);
 function garden(){const G=now().g,s=1400/1610,X=x=>Math.round((x+1019)*s),Y=y=>Math.round((y+909)*s);
-  $('potPic').innerHTML=`<svg class="gmap" viewBox="60 0 1270 956" role="group" aria-label="庭園 9 個空花盆和 9 隻食人花的位置"><image href="party-img/goddess-map-garden.jpg" width="1400" height="956"/>${[[-289,-757,1],[-95,-552,2],[-418,-448,1],[-348,-199,2],[-246,30,3]].map(([x,y,n])=>`<rect x="${X(x)-88}" y="${Y(y)-34}" width="176" height="58" rx="29" fill="#a8392b"/><text x="${X(x)}" y="${Y(y)+8}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">花 ${n} 隻</text>`).join('')}${POT.map(([n],i)=>{const m=MK[G[i]],on=G[i]!=='-',[px,py]=PP[i];return `<g data-p="${i}" role="button" tabindex="0" aria-label="${n}，${m[0]||'空盆'}"><circle cx="${px}" cy="${py}" r="58" fill="${m[1]}" stroke="${G[i]==='k'?'#a8392b':'#3a2f25'}" stroke-width="${G[i]==='k'?12:6}"/><text x="${px}" y="${py+(on?14:18)}" text-anchor="middle" font-size="${on?42:52}" font-weight="800" fill="${m[2]}">${m[0]||n[2]}</text></g>`}).join('')}</svg>`;
+  pic('potPic').h=`<svg class="gmap" viewBox="60 0 1270 956" role="group" aria-label="庭園 9 個空花盆和 9 隻食人花的位置"><image href="party-img/goddess-map-garden.jpg" width="1400" height="956"/>${[[-289,-757,1],[-95,-552,2],[-418,-448,1],[-348,-199,2],[-246,30,3]].map(([x,y,n])=>`<rect x="${X(x)-88}" y="${Y(y)-34}" width="176" height="58" rx="29" fill="#a8392b"/><text x="${X(x)}" y="${Y(y)+8}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">花 ${n} 隻</text>`).join('')}${POT.map(([n],i)=>{const m=MK[G[i]],on=G[i]!=='-',[px,py]=PP[i];return `<g data-p="${i}" role="button" tabindex="0" aria-label="${n}，${m[0]||'空盆'}"><circle cx="${px}" cy="${py}" r="58" fill="${m[1]}" stroke="${G[i]==='k'?'#a8392b':'#3a2f25'}" stroke-width="${G[i]==='k'?12:6}"/><text x="${px}" y="${py+(on?14:18)}" text-anchor="middle" font-size="${on?42:52}" font-weight="800" fill="${m[2]}">${m[0]||n[2]}</text></g>`}).join('')}</svg>`;
   document.querySelectorAll('#brush button').forEach(b=>on(b,b.dataset.b===brush));
   const k=G.indexOf('k'),b=G.indexOf('b'),t=[...G].filter(x=>x!=='-').length;
   $('potOut').innerHTML=k<0&&b<0?'先選上面要標什麼，再點花盆':`${k<0?'王盆還沒找到':'王盆 <b>'+POT[k][0]+'</b>'}${b<0?'':'、黑花 <b>'+POT[b][0]+'</b>'}`;$('potN').textContent=`標了 ${t}／9 盆`;$('potCopy').disabled=k<0&&b<0}
@@ -141,9 +143,9 @@ let db;
 async function connect(){if(db)return db;
   if(LOCAL){const K='roomgod:',L={},rd=c=>{try{return clean(JSON.parse(localStorage.getItem(K+c)))}catch(e){return null}};
     addEventListener('storage',e=>{if(e.key&&e.key.startsWith(K)&&L[e.key.slice(K.length)])L[e.key.slice(K.length)](rd(e.key.slice(K.length)))});
-    return db={tx:async(c,fn,make)=>{const o=rd(c);if(!make&&!o)throw Error('none');if(make&&o)throw Error('used');const n=fn(o||blank());localStorage.setItem(K+c,JSON.stringify(n));L[c]&&L[c](rd(c))},sub:(c,cb)=>{L[c]=cb;cb(rd(c));return()=>delete L[c]}}}
+    return db={tx:async(c,fn,make)=>{const o=rd(c);if(!make&&!o)throw Error('none');if(make&&o)throw Error('used');const n=fn(o||blank());localStorage.setItem(K+c,JSON.stringify(n));L[c]&&L[c](rd(c));return n},sub:(c,cb)=>{L[c]=cb;cb(rd(c));return()=>delete L[c]}}}
   const v='https://www.gstatic.com/firebasejs/10.12.0/',A=await import(v+'firebase-app.js'),F=await import(v+'firebase-firestore.js'),f=F.getFirestore(A.initializeApp(CFG)),ref=c=>F.doc(f,'pqgoddess',c);
-  return db={tx:(c,fn,make)=>F.runTransaction(f,async t=>{const s=await t.get(ref(c));if(!make&&!s.exists())throw Error('none');const d=s.exists()?s.data():null;if(make&&d&&Date.now()-(d.at?d.at.toMillis():0)<864e5)throw Error('used');const n=fn(d&&!make?clean(d):blank());t.set(ref(c),{...n,at:F.serverTimestamp()})}),
+  return db={tx:(c,fn,make)=>F.runTransaction(f,async t=>{const s=await t.get(ref(c));if(!make&&!s.exists())throw Error('none');const d=s.exists()?s.data():null;if(make&&d&&Date.now()-(d.at?d.at.toMillis():0)<864e5)throw Error('used');const n=fn(d&&!make?clean(d):blank());t.set(ref(c),{...n,at:F.serverTimestamp()});return n}),
     sub:(c,cb,bad)=>F.onSnapshot(ref(c),{includeMetadataChanges:true},s=>cb(s.exists()?clean(s.data()):null,s.metadata.fromCache),bad)}}
 class Say extends Error{}
 const why=e=>e instanceof Say?e.message:e.message==='none'?'找不到這個房間，請再確認房號。':e.code==='permission-denied'?'房間服務還沒開通。':'連線不順，請再試一次。';
@@ -152,8 +154,12 @@ let off=null;
 const box=()=>LOCAL?sessionStorage:localStorage,mem={get:c=>{try{return JSON.parse(box().getItem('roomgodme:'+c))||{}}catch(e){return {}}},set:(c,v)=>{try{v?box().setItem('roomgodme:'+c,JSON.stringify(v)):box().removeItem('roomgodme:'+c)}catch(e){}}};
 const leader=s=>SEATS.find(k=>s.m[k]),find=(s,n)=>n?SEATS.find(k=>s.m[k]===n)||'':'',myName=()=>mem.get(code).name,isL=()=>st&&seat&&leader(st)===seat;
 // 一次送一個，連點也不會互相蓋掉；失敗就回到房間裡真正的資料
-let line=Promise.resolve(),srv=null;
-function change(fn){const c=code;return line=line.then(async()=>{try{await (await connect()).tx(c,fn);return true}catch(e){toast(why(e));if(st&&srv&&c===code){st=structuredClone(srv);draw()}return false}})}
+let line=Promise.resolve(),srv=null,wait=[];
+// 先改自己的畫面、背後再送雲端，點了馬上有反應；還沒送完的先疊在雲端資料上，失敗就自動退回。疊上去的動作重做一次結果也要一樣
+function merge(){st=structuredClone(srv);wait.forEach(f=>{try{const s=structuredClone(st);st=f(s)||s}catch(e){}})}
+function change(fn,fast){const c=code,live=()=>fast&&srv&&c===code;if(live()){wait.push(fn);merge();draw()}
+  return line=line.then(async()=>{let ok=false;try{const n=await (await connect()).tx(c,fn);ok=true;if(live())srv=clean(n)}catch(e){toast(why(e))}
+    if(live()){wait=wait.filter(f=>f!==fn);merge();draw()}return ok})}
 function swap(s,a,b){if(a===b)return s;const x=s.m[a],y=s.m[b];delete s.m[a];delete s.m[b];if(y)s.m[a]=y;if(x)s.m[b]=x;Object.keys(s.c).forEach(i=>{s.c[i]=s.c[i]===a?b:s.c[i]===b?a:s.c[i]});return s}
 // 隊長一定在 p1，之後新加入的人才不會誤當隊長
 const fix=s=>{const l=leader(s);return l?swap(s,'p1',l):s};
@@ -165,17 +171,17 @@ async function enter(make){const name=tidy($('name').value);$('nerr').hidden=!!n
   $('create').disabled=$('join').disabled=true;let k='';
   try{const d=await connect();for(let i=0;;i++){try{await d.tx(c,s=>{k=sit(s,name);return s},make);break}catch(e){if(e.message!=='used'||i>7)throw e;c=newCode()}}mem.set(c,{seat:k,name});try{localStorage.setItem('room101name',name)}catch(e){}await open(c)}catch(e){toast(why(e))}
   $('create').disabled=$('join').disabled=false}
-async function open(c){code=c;const me=mem.get(c);seat=me.seat||'';pick=seat;history.replaceState(null,'',link(c));$('rc').textContent=c;$('rOut').hidden=true;$('rIn').hidden=false;document.body.classList.add('inroom');st=null;$('toast').classList.remove('on');live('連線中',1);
+async function open(c){code=c;const me=mem.get(c);seat=me.seat||'';pick=seat;history.replaceState(null,'',link(c));$('rc').textContent=c;$('rOut').hidden=true;$('rIn').hidden=false;document.body.classList.add('inroom');st=srv=null;wait=[];$('toast').classList.remove('on');live('連線中',1);
   try{const d=await connect();off&&off();off=d.sub(c,(s,cache)=>{if(!s){close('找不到這個房間，請再確認房號。');return}
     const n=mem.get(c).name,k=find(s,n);if(!k){mem.set(c,null);close('你已被移出房間，需要的話可以重新加入。',c);return}
-    const was=st&&!isL(),pn=st&&st.m[pick];if(k!==seat)mem.set(c,{seat:k,name:n});seat=k;srv=s;st=structuredClone(s);pick=isL()&&find(s,pn)||seat;if(was&&isL())toast('你現在是隊長了。');live(cache?'重新連線中':'即時同步中',cache);draw()},e=>{live('連線中斷',1);toast(why(e))})}catch(e){live('連線中斷',1);toast(why(e))}}
-function close(msg,c){off&&off();off=null;if(st){mine=prog(st);try{sessionStorage.setItem('godprog',JSON.stringify(mine))}catch(e){}}st=srv=null;seat='';$('rIn').hidden=true;$('rOut').hidden=false;document.body.classList.remove('inroom');$('mk').hidden=!!c;if(c)$('code').value=c;else history.replaceState(null,'',link());draw();if(msg)toast(msg)}
+    const was=st&&!isL(),pn=st&&st.m[pick];if(k!==seat)mem.set(c,{seat:k,name:n});seat=k;srv=s;merge();pick=isL()&&find(s,pn)||seat;if(was&&isL())toast('你現在是隊長了。');live(cache?'重新連線中':'即時同步中',cache);draw()},e=>{live('連線中斷',1);toast(why(e))})}catch(e){live('連線中斷',1);toast(why(e))}}
+function close(msg,c){off&&off();off=null;if(st){mine=prog(st);try{sessionStorage.setItem('godprog',JSON.stringify(mine))}catch(e){}}st=srv=null;wait=[];seat='';$('rIn').hidden=true;$('rOut').hidden=false;document.body.classList.remove('inroom');$('mk').hidden=!!c;if(c)$('code').value=c;else history.replaceState(null,'',link());draw();if(msg)toast(msg)}
 function live(t,bad){$('live').textContent=t;$('live').classList.toggle('off',!!bad)}
 function tools(){seal();hall();up();lever();garden()}
 let arm='',at2;const key=i=>i+':'+(i==='clear'||i==='fresh'?'':st.m[pick]),btn=(i,t,t2)=>{const o=arm===key(i);$(i).textContent=o?t2:t;$(i).classList.toggle('sure',o)};
 function twice(i){clearTimeout(at2);if(arm===key(i)){arm='';return true}arm=key(i);at2=setTimeout(()=>{arm='';st&&draw()},4000);draw();return false}
 function draw(){tools();const inr=!!st;$('ldr').hidden=!inr;if(inr)$('ldr').textContent='現在隊長：'+st.m[leader(st)]+(isL()?'（你）。你出關卡前，先換隊長':'');
-  if(!inr){$('cloudMap').innerHTML=MAPGOD.clouds();$('cloudPick').innerHTML='';$('cloudN').textContent='';$('roomTag').textContent='（開房）';return}
+  if(!inr){pic('cloudMap').h=MAPGOD.clouds();$('cloudPick').innerHTML='';$('cloudN').textContent='';$('roomTag').textContent='（開房）';return}
   const L=leader(st),b=isL(),pi=SEATS.indexOf(pick),got=SLOTS.filter(x=>st.c[x]===pick),cnt=SLOTS.filter(x=>st.c[x]).length;
   $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${b||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
   $('tip').textContent=b?'遊戲裡換了隊長，這裡也要換：點隊友的名字，按「換他當隊長」。':'往下滑就能認領雲、記號碼，全隊一起更新。';
@@ -183,14 +189,15 @@ function draw(){tools();const inr=!!st;$('ldr').hidden=!inr;if(inr)$('ldr').text
   $('roomTag').textContent='（房間中）';$('myCloud').textContent=(pick===seat?'我的雲：':'幫「'+st.m[pick]+'」選：')+(got.map(Number).join('、')||'直接點圖上的雲，再點一次取消');
   $('cloudN').textContent=cnt===20?'✓ 20 片都有人':'還有 '+(20-cnt)+' 片沒人';
   const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:null,slot=id=>{const k=st.c[id];if(!k)return null;const i=SEATS.indexOf(k);return {name:st.m[k],bg:COL[i][0],fg:COL[i][1],me:k===pick}};
-  $('cloudMap').innerHTML=MAPGOD.clouds({slot});
+  pic('cloudMap').h=MAPGOD.clouds({slot});
   $('cloudPick').innerHTML=SEATS.map((k,i)=>{const g=SLOTS.filter(x=>st.c[x]===k);return st.m[k]&&g.length?`<span style="background:${COL[i][0]};color:${COL[i][1]}"><b>${esc(st.m[k])}</b> ${g.map(Number).join('、')}</span>`:''}).join('');
   if(f){const e=document.querySelector(`#cloudMap [data-slot="${f}"]`);e&&e.focus({preventScroll:true})}}
 const claim=id=>{if(st)tap(id);else{toast('先開房間，就能認領。');$('room').scrollIntoView()}};
-function tap(id){const n=st.m[pick],own=pick===seat;change(s=>{if(!own)boss(s);const who=still(s,n),v=s.c[id];
-  if(v===who){delete s.c[id];return s}
+function tap(id){const n=st.m[pick],own=pick===seat,drop=st.c[id]===pick;change(s=>{if(!own)boss(s);const who=still(s,n),v=s.c[id];
+  if(drop){if(v===who)delete s.c[id];return s}
+  if(v===who)return s;
   if(v&&s.m[leader(s)]!==myName())throw new Say(`「${s.m[v]}」已經認領了，請隊長調整。`);
-  s.c[id]=who;return s})}
+  s.c[id]=who;return s},true)}
 const cloudTap=e=>{const g=e.target.closest('[data-slot]'),i=e.type==='keydown'?SLOTS.indexOf(g&&g.dataset.slot):near($('cloudMap'),e,MAPGOD.pts,34);if(i>=0||!st)claim(SLOTS[i])};$('cloudMap').onclick=cloudTap;keyTap($('cloudMap'),cloudTap);
 $('seats').onclick=e=>{const b=e.target.closest('button');if(b&&(isL()||b.dataset.k===seat)){pick=b.dataset.k;draw()}};
 $('name').oninput=()=>{if(tidy($('name').value)){$('nerr').hidden=true;$('name').classList.remove('bad')}};
@@ -198,8 +205,8 @@ $('create').onclick=()=>enter(true);$('join').onclick=()=>enter(false);$('code')
 $('name').onkeydown=e=>{if(e.key==='Enter'&&okCode($('code').value.trim()))enter(false)};
 $('add').onclick=()=>{const n=tidy(prompt('隊友的名字')||'');if(n)change(s=>{sit(boss(s),n);return s})};
 const drop=(s,k)=>{delete s.m[k];Object.keys(s.c).forEach(x=>{if(s.c[x]===k)delete s.c[x]});return fix(s)};
-$('clear').onclick=()=>{if(twice('clear'))change(s=>{boss(s).c={};return s}).then(()=>st&&draw())};
-$('fresh').onclick=()=>{if(twice('fresh')){seg=0;sn=1;store();change(s=>Object.assign(boss(s),ZERO)).then(()=>st&&draw())}};
+$('clear').onclick=()=>{if(twice('clear'))change(s=>{boss(s).c={};return s},true).then(()=>st&&draw())};
+$('fresh').onclick=()=>{if(twice('fresh')){seg=0;sn=1;store();change(s=>Object.assign(boss(s),ZERO),true).then(()=>st&&draw())}};
 $('kick').onclick=async()=>{const n=st.m[pick];if(twice('kick')&&await change(s=>drop(boss(s),still(s,n))))toast(`已請「${n}」離開。`);st&&draw()};
 $('give').onclick=async()=>{const n=st.m[pick];if(twice('give')&&await change(s=>swap(boss(s),leader(s),still(s,n))))toast(`隊長換成「${n}」了。`);st&&draw()};
 $('leave').onclick=async()=>{const c=code,n=myName();off&&off();off=null;if(await change(s=>{const k=find(s,n);return k?drop(s,k):s})){mem.set(c,null);close('已離開房間。')}else open(c)};

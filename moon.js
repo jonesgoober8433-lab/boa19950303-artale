@@ -1,5 +1,5 @@
 // 月妙：攻略和小工具同一頁。點平台＝這一色丟好了，打圓勾；用不到的草變灰。房間只同步這件事，不分站位（月妙打法自由，Edward 指定不編分工）
-import {$,shell,room,toast} from './pq.js?v=2';
+import {$,shell,room,toast} from './pq.js?v=3';
 const COLORS=['藍','綠','黃','紫','褐','紫紅'],ID=c=>'0'+(COLORS.indexOf(c)+1);
 const fit=s=>{let n=0,o='';for(const c of String(s)){n+=c.charCodeAt(0)>255?2:1.2;if(n>9)return o+'…';o+=c}return o};
 const AT={};document.querySelectorAll('#map .pl').forEach(g=>AT[g.dataset.k]=g.querySelector('.at').textContent);
