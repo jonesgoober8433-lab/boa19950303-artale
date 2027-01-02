@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 .lead{font-size:18px}section{scroll-margin-top:12px}.nb{display:inline-block}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}.facts div{padding:10px 14px;border-radius:12px;background:var(--soft)}.facts dt{color:var(--muted);font-size:14px}.facts dd{margin:0;font-weight:700}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.steps li{margin:0}.steps img{aspect-ratio:16/9;object-fit:cover;border-radius:8px}.steps li:first-child img{object-fit:contain;background:#d9dccf}.steps h3{margin:10px 0 4px;font-size:19px}.steps p{margin:0 0 6px}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pick button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:#fffdf7;color:var(--fg);font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}.pick button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff6e4}.pick button:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+.cpick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cpick button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:#fffdf7;color:var(--fg);font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}.cpick button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff6e4}.cpick button:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
 .sw{width:14px;height:14px;border-radius:50%;border:1px solid #fff}
 .say{min-height:3.4em;padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:700}
 .seedmap{display:block;width:100%;max-width:680px;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff8e6;overflow:hidden;cursor:zoom-in}.seedmap svg{display:block;width:100%;height:auto}.seedmap:focus-visible,.zoom button:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
@@ -51,7 +51,15 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){section{scroll-margin-top:64px}.steps{grid-template-columns:minmax(0,1fr)}}
 .xp{display:inline-block;margin:0 0 6px;padding:1px 10px;border-radius:999px;background:var(--fg);color:#ffd98a;font-size:14px;font-weight:700}.xp.no{background:var(--soft);color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.jump a{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font-weight:700;font-size:16px;line-height:1.35;text-align:center;text-decoration:none}.jump small{color:var(--accent);font-size:13px;font-weight:400}.jump a:hover{border-color:var(--accent);background:var(--soft)}.jump a:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
+@media(max-width:700px){.jump{gap:6px}.jump a{font-size:15px}.steps{gap:26px}.cpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cpick button{justify-content:center;padding:6px 4px}}
+/* 種子進度 */
+.fh[hidden]{display:none}#need{max-width:680px;align-items:center;gap:6px 12px}#need .ok{color:#2f5a1c}.ck{display:none}.pl.got .ck{display:block}.pl.got .ck>g{animation:ckp .45s cubic-bezier(.2,1.8,.4,1)}@keyframes ckp{from{transform:scale(0) rotate(-90deg)}}.pl.got rect,.pl.got>text{opacity:.62}.seed.off{fill:#b5aea3;opacity:.55}.num.off{opacity:.4}.gd.off rect{fill:#c9c3b8}.gd.off rect+rect{fill:#b5aea3}@media(prefers-reduced-motion:reduce){.pl.got .ck>g{animation:none}}#need button{min-height:44px;padding:4px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#need b{font-size:18px}
+/* 小工具模式：只留房間和種子圖 */
+.tl .go,.tl .lead,.tl main>section:first-child,.tl .jump{visibility:hidden;height:0;margin:0;overflow:hidden}.tl .go,.tl .lead,.tl main>section:first-child{display:none}.tl #say{min-height:0;margin:8px 0;padding:8px 12px}.tl #say.idle{display:none}.tl .cpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:560px;margin:4px auto 8px}.tl .cpick button{justify-content:center;gap:0;min-height:46px;padding:2px 0;border:2px solid var(--c);border-radius:12px;color:var(--c);white-space:nowrap}.tl .cpick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tl .cpick button.got:not([aria-pressed=true]){background:var(--soft);border-color:var(--line);color:var(--muted)}.tl .cpick .sw,.tl .cpick .se{display:none}.tl .cpick .got .kn:before{content:'✓ '}.tl #need{margin:6px auto 8px}.tl .tip{margin-top:6px}.tl .seedmap{max-width:560px}
 </style>
+<link rel="stylesheet" href="pq.css?v=2">
 </head>
 <body>
 <header>
@@ -69,7 +77,28 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
   </dl>
 </section>
 
-<section class="card" id="flow">
+<section class="card" id="room">
+  <div id="rOut"><h2>隊伍房間</h2><p>開房間後，哪一色丟好了、還要丟哪幾色，<strong>全隊一起看到</strong>。自己記的話，不開也能打勾。</p>
+    <p id="warn" class="note" hidden></p>
+    <label for="name">你的名字<span class="req">（必填）</span></label>
+    <div class="rf"><input class="in" id="name" maxlength="10" autocomplete="off" required aria-describedby="nerr" placeholder="遊戲裡的名字"><span id="mk"><button type="button" class="b main" id="create">開新房間，我當隊長</button></span></div>
+    <p class="err" id="nerr" role="alert" hidden>請先填名字，隊友才知道你是誰。</p>
+    <div class="rf r2"><input class="in" id="code" maxlength="6" autocomplete="off" inputmode="numeric" pattern="[0-9]*" placeholder="隊友給的 6 位房號" aria-label="房號"><button type="button" class="b" id="join">加入房間</button></div></div>
+  <div id="rIn" hidden>
+    <div class="bar"><span>房號</span><span class="code" id="rc"></span><span class="live" id="live" role="status">連線中</span><button type="button" class="b main" id="link">複製連結給隊友</button></div>
+    <div class="seats" id="seats"></div><p class="m" id="tip" style="margin:0"></p>
+    <div class="who" id="who" hidden><p id="wn"></p><div><button type="button" class="b" id="give"></button><button type="button" class="b out" id="kick"></button></div></div>
+    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">下一場：清空打勾</button></div></details>
+    <button type="button" class="bye" id="leave">離開房間</button></div>
+</section><nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>總表</a><a class="go" href="#flow"><small>五步</small>流程</a><a href="#seed"><small>重點</small>種子圖</a><a class="go" href="#time"><small>更快</small>湊種子</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
+
+<section class="card go" id="all">
+  <h2>總表</h2>
+  <div class="ovw" id="ovw"><div class="ovs" id="ovs" tabindex="0" role="region" aria-label="五個步驟總表，可以左右滑動"><table class="ov"><thead><tr><th>步驟</th><th>要做什麼</th><th>要收集</th><th>經驗</th></tr></thead><tbody><tr><td>進場</td><td>弓箭手村公園找達爾利</td><td>不用</td><td class="num">沒有</td></tr><tr><td>打草</td><td>到最下層打草撿種子</td><td>六色各 1</td><td class="num">沒有</td></tr><tr><td>種花</td><td>站上同色平台點兩下</td><td>不用</td><td class="num">沒有</td></tr><tr><td>守月妙</td><td>打兩邊和會飛的怪</td><td>年糕 10</td><td class="num">沒有</td></tr><tr class=xpt><td>交年糕</td><td>回下面交給老虎興兒</td><td>不用</td><td class="num">1,600</td></tr></tbody></table></div><span class="ovh" aria-hidden="true">›</span></div>
+  <p class="xpk" style="margin:12px 0 0"><strong>紅色＝給經驗的那一步。</strong>前面四步只有打怪的經驗。</p>
+</section>
+
+<section class="card go" id="flow">
   <h2>通關流程</h2>
   <p><strong>經驗在最後一步一次給 1,600。</strong>前面四步只有打怪的經驗，沒有過關經驗。</p>
   <ol class="steps">
@@ -83,28 +112,29 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 
 <section class="card" id="seed">
   <h2>種子丟哪裡、缺的從哪個草打</h2>
-  <p>打法很自由，不用固定站位，記住這張圖就好。點一個顏色，就會標出要丟的平台和會掉的草。</p>
-  <div class="pick" id="pick" role="group" aria-label="選擇種子顏色"></div>
-  <p class="say" id="say" aria-live="polite"></p>
+  <p class="go">打法很自由，不用固定站位，記住這張圖就好。點一個顏色，就會標出要丟的平台和會掉的草。</p>
+  <div class="cpick" id="pick" role="group" aria-label="選擇種子顏色"></div>
+  <p class="say idle" id="say" aria-live="polite"></p>
+  <div class="fh" id="need" hidden></div>
   <button type="button" class="seedmap" id="map" aria-label="放大種子位置圖"></button>
-  <p class="tip">點圖可以放大縮小</p>
+  <p class="tip" id="zoomTip">點圖可以放大縮小</p>
   <p class="m" style="margin-top:10px">下排是最下層的草，最左邊是 10 號，最右邊是 1 號。寫兩個顏色的位置，左邊的草掉左邊的顏色，右邊的草掉右邊的顏色。</p>
 </section>
 
-<section class="card" id="time">
+<section class="card go" id="time">
   <h2>想打快，就快在湊種子</h2>
   <p><strong>一場大約 3～6 分鐘，平均 5 分鐘就算及格。</strong>搗年糕的時間每場差不多，快慢主要看種子多快湊齊，這還是要看運氣。</p>
   <p>缺顏色就在隊伍頻道說一聲，手上沒事的人一起去打。</p>
 </section>
 
-<section class="card" id="reward">
+<section class="card go" id="reward">
   <h2>獎勵：頭頂上的一個年糕</h2>
   <p>收集 <strong>20 個年糕</strong>找達爾利換。15 等可戴，HP +50、防禦力 +22、可衝 7 次卷，不能交易。</p>
   <ul><li>年糕在副本裡可以交易，離開後就不行。要換帽子，<strong>出去前先把年糕分好</strong>。</li>
   <li>通關只要 10 個。想多收年糕，先不要交給興兒，多留的時間都能繼續收。</li>
   <li>通關後會到另一張地圖，要離開就找那裡的達爾利。</li></ul>
 </section>
-<p class="m">資料來源：Edward 2026/12/24 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=79354&amp;snA=4748" target="_blank" rel="noopener noreferrer">巴哈姆特 安格斯的整理</a>、<a href="https://www.youtube.com/watch?v=YHZdxGDj2uI" target="_blank" rel="noopener noreferrer">瓜肉的月妙教學</a>。</p>
+<p class="m go">資料來源：Edward 2026/12/24 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=79354&amp;snA=4748" target="_blank" rel="noopener noreferrer">巴哈姆特 安格斯的整理</a>、<a href="https://www.youtube.com/watch?v=YHZdxGDj2uI" target="_blank" rel="noopener noreferrer">瓜肉的月妙教學</a>。</p>
 </main>
 <dialog class="zoom" id="zoom" aria-label="種子位置圖">
   <div class="view" id="view"></div>
@@ -119,21 +149,21 @@ const $=i=>document.getElementById(i),K=Object.keys(C);
 // 整張圖畫成一個 SVG，寬 1000；手機會整張等比例縮小，不會折行
 function draw(){
   let x=0,h='<rect width="1000" height="590" fill="#24407c"/><circle cx="500" cy="265" r="105" fill="#fff3b8"/><text x="500" y="255" font-size="42" fill="#3a2f25">月亮</text><text x="500" y="307" font-size="42" fill="#3a2f25">月妙</text>';
-  h+=K.map(k=>{const X=C[k].x*10,Y=C[k].y*5.9;return `<g class="pl" data-k="${k}"><rect x="${X-115}" y="${Y-64}" width="230" height="128" rx="26" fill="${C[k].c}"/><text x="${X}" y="${Y-4}" font-size="48" fill="#fff">${k}色</text><text x="${X}" y="${Y+44}" font-size="38" fill="#fff">${C[k].at}</text></g>`}).join('');
+  h+=K.map(k=>{const X=C[k].x*10,Y=C[k].y*5.9;return `<g class="pl" data-k="${k}"><rect x="${X-115}" y="${Y-64}" width="230" height="128" rx="26" fill="${C[k].c}"/><text x="${X}" y="${Y-4}" font-size="48" fill="#fff">${k}色</text><text class="at" x="${X}" y="${Y+44}" font-size="38" fill="#fff">${C[k].at}</text><g class="ck" transform="translate(${X+(X<500?-104:104)} ${Y-38})"><g><circle r="40" fill="#4caf50" stroke="#fff" stroke-width="8"/><path d="M-17 1l12 13 22-25" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`}).join('');
   h+='<rect y="590" width="1000" height="260" fill="#fff8e6"/>';
   for(const [n,k,l] of G){const w=k[1]?127:82,t=l?730:676,m=x+w/2;
-    h+=`<rect x="${x}" y="${t}" width="${w+.5}" height="${850-t}" fill="#7a5f45"/><rect x="${x}" y="${t}" width="${w+.5}" height="12" fill="#3f9a4a"/>`;
+    h+=`<g class="gd" data-k="${k.join(' ')}"><rect x="${x}" y="${t}" width="${w+.5}" height="${850-t}" fill="#7a5f45"/><rect x="${x}" y="${t}" width="${w+.5}" height="12" fill="#3f9a4a"/></g>`;
     // 兩個顏色時依字數分配左右位置
     const W=k.map(c=>c.length*38),sum=W[0]+(W[1]||0)+(k[1]?8:0);let a=m-sum/2;
     k.forEach((c,i)=>{h+=`<text class="seed" data-k="${c}" x="${a+W[i]/2}" y="${t-14}" font-size="38" fill="${C[c].c}">${c}</text>`;a+=W[i]+8});
     h+=`<g class="num" data-k="${k.join(' ')}"><circle cx="${m}" cy="800" r="29" fill="#fff8e6"/><text x="${m}" y="813" font-size="36" fill="#3a2f25">${n}</text></g>`;x+=w}
   return `<svg viewBox="0 0 1000 850" role="img" aria-label="六色平台與 10 個草位的種子位置圖">${h}</svg>`}
 $('map').innerHTML=draw();
-$('pick').innerHTML=K.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><span class="sw" style="background:${C[k].c}"></span>${k}色</button>`).join('');
+$('pick').innerHTML=K.map(k=>`<button type="button" aria-pressed="false" data-k="${k}" style="--c:${C[k].c}"><span class="sw" style="background:${C[k].c}"></span><span class="kn">${k}<span class="se">色</span></span></button>`).join('');
 let on='';const all='六色平台：左邊由上到下是藍、黃、褐，右邊由上到下是綠、紫、紫紅。';
 function show(k){on=on===k?'':k;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===on));
-  document.querySelectorAll('.pl,.seed,.num').forEach(e=>{const h=e.dataset.k.split(' ').includes(on);e.classList.toggle('dim',!!on&&!h);e.classList.toggle('hit',!!on&&h)});
-  if(!on){$('say').textContent=all;return}
+  document.querySelectorAll('#map .pl,#map .seed,#map .num').forEach(e=>{const h=e.dataset.k.split(' ').includes(on);e.classList.toggle('dim',!!on&&!h);e.classList.toggle('hit',!!on&&h)});
+  $('say').classList.toggle('idle',!on);if(!on){$('say').textContent=all;return}
   const o=G.filter(g=>g[1].includes(on)&&g[0]!==C[on].best).map(g=>g[0]+' 號'+(g[1][0]===on?'左邊':'右邊'));
   $('say').textContent=`${on}色：先打 ${C[on].best} 號，只掉這個顏色${o.length?'；'+o.join('、')+'也可能掉':''}。種在${C[on].at}平台。`}
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};$('say').textContent=all;
@@ -155,5 +185,11 @@ addEventListener('resize',()=>{if(D.open)put()});
 </script>
 <script src="guide-nav.js?v=4"></script>
 <script src="edward-nav.js?v=r208"></script>
+<div class="qjb" id="qjBack"></div>
+<div class="qjp" id="qjPanel" role="dialog" aria-label="快速跳關" inert><p>想看哪一關？</p><div class="qjg" id="qjList"></div></div>
+<button type="button" class="qj" id="qj" aria-label="快速跳關" aria-expanded="false" aria-controls="qjPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="pqMode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="moon.js?v=1"></script>
 </body>
 </html>

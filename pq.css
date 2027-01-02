@@ -38,6 +38,7 @@ table.ov .xpt td:first-child{color:#b3261e;box-shadow:inset 5px 0 #b3261e}table.
 @media(max-width:700px){.seats{grid-template-columns:repeat(3,minmax(0,1fr))}.rf{grid-template-columns:minmax(0,1fr)}.r2{grid-template-columns:minmax(0,1fr) auto}#create,#link{width:100%}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .note{padding:10px 14px;border-radius:12px;background:var(--soft)}.xpk strong{color:#b3261e}
+@media(max-width:700px){table.ov thead{display:table-header-group}table.ov tr{display:table-row}table.ov td,table.ov th{display:table-cell}}
 /* 認領格子 */
 .fh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;max-width:520px;margin:4px auto 10px}.fh span{font-size:15px;font-weight:700;color:var(--muted)}
 .slot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}g.slot{outline:none}.slot:hover .pill{stroke-width:4}.slot:focus-visible .pill{stroke:#d9a530;stroke-width:6}

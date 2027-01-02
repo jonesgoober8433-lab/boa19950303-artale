@@ -1,5 +1,5 @@
 // 101 玩具城：攻略和小工具同一頁。第二、四、五關在頁內認領；其他小工具（號碼、跳箱、時間）在 party-101.html 裡
-import {$,esc,shell,room} from './pq.js?v=1';
+import {$,esc,shell,room} from './pq.js?v=2';
 const SLOTS=['21','22','41','42','43','44','45','46','51','52','53','54','55','56'];
 const short=v=>{if(!v)return null;const n=[...v.name];return {...v,name:n.length>6&&/[^\x00-\x7f]/.test(v.name)?n.slice(0,5).join('')+'…':v.name}};
 const no=x=>x[0]==='2'?'先進門':(x==='46'?5:x[1])+' 號';
