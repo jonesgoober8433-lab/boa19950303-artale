@@ -95,11 +95,14 @@ $('pots').onclick=tapP;$('potPic').onclick=tapP;$('brush').onclick=e=>{const b=e
 $('potZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.g=ZERO.g}));$('potCopy').onclick=()=>{const G=now().g,k=G.indexOf('k'),b=G.indexOf('b');copy([k<0?'':'王盆 '+POT[k][0],b<0?'':'黑花 '+POT[b][0]].filter(Boolean).join('，'),'已複製，貼到隊伍頻道。')};
 
 /* ---------- 攻略／工具切換：同一頁，停在原本那一關 ---------- */
+// 工具的順序照經驗團：入口、CD、400、散步路，其他房間，最後王關。攻略照碎片 1～6
+const ORD={g:['cloud','walk','store','cd','seal','hall','up','statue','boss'],t:['cloud','cd','seal','walk','store','hall','up','statue','boss']};
+function order(t){const J=document.querySelector('.jump'),end=$('reward'),je=J.querySelector('[href="#reward"]');ORD[t?'t':'g'].forEach(i=>{end.before($(i));je.before(J.querySelector(`[href="#${i}"]`))})}
 function mode(t,keep){const S=[...document.querySelectorAll('main section[id]')],vis=e=>e.offsetParent!==null;let a=null,y=0;
   if(keep){a=S.find(e=>vis(e)&&e.getBoundingClientRect().bottom>130);y=a?a.getBoundingClientRect().top:0}
-  document.body.classList.toggle('tl',t);document.querySelectorAll('#mode button').forEach(b=>on(b,(b.dataset.m==='t')===t));try{sessionStorage.setItem('godmode',t?'t':'g')}catch(e){}
-  if(a){let i=S.indexOf(a);while(S[i]&&!vis(S[i]))i++;const e=S[i]||S.filter(vis).pop();scrollBy({top:e.getBoundingClientRect().top-(e===a?Math.max(y,70):70),behavior:'instant'})}}
-$('mode').onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m==='t',true)};
+  const nx=a&&S.slice(S.indexOf(a));document.body.classList.toggle('tl',t);order(t);document.querySelectorAll('#mode button').forEach(b=>on(b,(b.dataset.m==='t')===t));try{sessionStorage.setItem('godmode',t?'t':'g')}catch(e){}
+  if(a){const e=nx.find(vis)||S.filter(vis).pop();scrollBy({top:e.getBoundingClientRect().top-(e===a?Math.max(y,70):70),behavior:'instant'})}}
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.m==='t';if(t&&document.body.classList.contains('tl'))$('room').scrollIntoView();else mode(t,true)};
 
 /* ---------- 隊伍房間（做法和 101 分工房間一樣） ---------- */
 const SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=MAPGOD.ids,COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
@@ -146,12 +149,12 @@ function tools(){seal();hall();up();lever();garden()}
 let arm='',at2;const key=i=>i+':'+(i==='clear'||i==='fresh'?'':st.m[pick]),btn=(i,t,t2)=>{const o=arm===key(i);$(i).textContent=o?t2:t;$(i).classList.toggle('sure',o)};
 function twice(i){clearTimeout(at2);if(arm===key(i)){arm='';return true}arm=key(i);at2=setTimeout(()=>{arm='';st&&draw()},4000);draw();return false}
 function draw(){tools();const inr=!!st;$('ldr').hidden=!inr;if(inr)$('ldr').textContent='現在隊長：'+st.m[leader(st)]+(isL()?'（你）。你出關卡前，先換隊長':'');
-  if(!inr){$('cloudMap').innerHTML=MAPGOD.clouds();$('cloudPick').innerHTML='';$('cloudN').textContent='';$('chip').innerHTML='<small>隊伍房間</small>開房間';$('chip').removeAttribute('style');return}
+  if(!inr){$('cloudMap').innerHTML=MAPGOD.clouds();$('cloudPick').innerHTML='';$('cloudN').textContent='';$('roomTag').textContent='（開房）';return}
   const L=leader(st),b=isL(),pi=SEATS.indexOf(pick),got=SLOTS.filter(x=>st.c[x]===pick),cnt=SLOTS.filter(x=>st.c[x]).length;
   $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${b||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
   $('tip').textContent=b?'遊戲裡換了隊長，這裡也要換：點隊友的名字，按「換他當隊長」。':'往下滑就能認領雲、記號碼，全隊一起更新。';
   $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選雲';btn('clear','清空雲朵認領','再按一次就清空');btn('fresh','下一場：清掉號碼','再按一次就清掉');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
-  $('chip').innerHTML=`<small>${pick===seat?'我的雲':'幫 '+esc(st.m[pick])+' 選'}</small>${got.map(Number).join('、')||'還沒選'}`;$('chip').style.cssText=`background:${COL[pi][0]};color:${COL[pi][1]}`;
+  $('roomTag').textContent='（房間中）';$('myCloud').textContent=(pick===seat?'我的雲：':'幫「'+st.m[pick]+'」選：')+(got.map(Number).join('、')||'點號碼認領，再點一次取消');
   $('cloudN').textContent=cnt===20?'✓ 20 片都有人':'還有 '+(20-cnt)+' 片沒人';
   const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:null,slot=id=>{const k=st.c[id];if(!k)return null;const i=SEATS.indexOf(k);return {name:st.m[k],bg:COL[i][0],fg:COL[i][1],me:k===pick}};
   $('cloudMap').innerHTML=MAPGOD.clouds({slot});
@@ -174,7 +177,6 @@ $('kick').onclick=async()=>{const n=st.m[pick];if(twice('kick')&&await change(s=
 $('give').onclick=async()=>{const n=st.m[pick];if(twice('give')&&await change(s=>swap(boss(s),leader(s),still(s,n))))toast(`隊長換成「${n}」了。`);st&&draw()};
 $('leave').onclick=async()=>{const c=code,n=myName();off&&off();off=null;if(await change(s=>{const k=find(s,n);return k?drop(s,k):s})){mem.set(c,null);close('已離開房間。')}else open(c)};
 $('link').onclick=()=>copy(link(code),'連結已複製，貼給隊友就好。');
-$('chip').onclick=()=>$(st?'cloud':'room').scrollIntoView();
 /* ---------- 開頁 ---------- */
 if(LOCAL){$('warn').hidden=false;$('warn').textContent='本機測試版：只有這台電腦的瀏覽器會同步。'}
 $('walkMap').innerHTML=MAPGOD.walk();draw();

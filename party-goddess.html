@@ -74,10 +74,11 @@ a{color:var(--accent)}.jump a:focus-visible,button:focus-visible,summary:focus-v
 
 .alert{border:3px solid #a8392b;background:#fff1ea}.alert h2{color:#8e2617}.alert p{margin:0 0 6px}.alert .big{font-size:19px;font-weight:700}.alert .ldr{margin:10px 0 0;padding:8px 14px;border-radius:12px;background:#a8392b;color:#fff;font-weight:700;font-size:18px}
 .tl .alert p:not(.big):not(.ldr){display:none}.tl .alert .big,.tl .alert .ldr:not([hidden]){display:block}
+.xpt td:first-child,.xpk strong{color:#b3261e}table.ov .xpt td:first-child{border-left:5px solid #b3261e;padding-left:10px}table.ov tr:not(.xpt)>*:first-child{padding-left:15px}.jump a.xpl{border-color:#b3261e;color:#b3261e}.jump a.xpl small{color:#b3261e}
 /* 攻略／工具同一頁：工具模式收起文字和照片 */
 body{padding-bottom:84px}section{scroll-margin-top:12px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}.dk{pointer-events:auto;max-width:460px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px;padding:6px;border-radius:18px;background:var(--fg);box-shadow:0 4px 16px rgba(58,47,37,.28)}
-.dock button{min-height:48px;border:0;border-radius:12px;background:#54463a;color:#fff6e2;font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;cursor:pointer;overflow:hidden}#mode{display:grid;grid-template-columns:1fr 1fr;gap:4px}#mode button[aria-pressed=true]{background:#ffe3a3;color:#3a2f25}#chip{padding:3px 8px;font-size:15px;white-space:nowrap;text-overflow:ellipsis}#chip small{display:block;font-size:12px;font-weight:400}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}.dk{pointer-events:auto;max-width:460px;margin:0 auto;padding:6px;border-radius:18px;background:var(--fg);box-shadow:0 4px 16px rgba(58,47,37,.28)}
+.dock button{min-height:48px;border:0;border-radius:12px;background:#54463a;color:#fff6e2;font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;cursor:pointer;overflow:hidden}#mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px}#mode button[aria-pressed=true]{background:#ffe3a3;color:#3a2f25}
 #backToTopBtn{bottom:96px!important}
 .tl .go,.tl .lead,.tl main>section:first-child,.tl .tag,.tl .two>img:not(.keep),.tl .two img:not(.keep),.tl .card>p,.tl .card>ul:not(.cds),.tl .two ul,.tl .two ol,.tl .two .note,.tl .two h3.ph{display:none}.tl .two{grid-template-columns:minmax(0,1fr);margin:0!important;gap:12px}.tl .tool{margin-top:10px}.tl .two .tool{margin-top:0}.tl #up .two,.tl #seal .two{display:none}.tl #cd .two{display:none}.tl .keep{max-width:620px;margin:0 auto}
 [hidden]{display:none!important}.b{min-height:48px;padding:6px 20px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.b.main{background:var(--accent);color:var(--accent-ink)}.b:disabled{opacity:.5;cursor:default}.b.sure,.btns button.sure,.who .b.sure{background:#a02b16;border-color:#a02b16;color:#fff}
@@ -132,12 +133,13 @@ body{padding-bottom:84px}section{scroll-margin-top:12px}
     <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">清空雲朵認領</button><button type="button" class="b" id="fresh">下一場：清掉號碼</button></div></details>
     <button type="button" class="bye" id="leave">離開房間</button></div>
 </section>
-<nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>總表</a><a class="go" href="#before"><small>準備</small>進場前</a><a href="#cloud"><small>第一關</small>入口雲朵</a><a href="#walk"><small>碎片 1</small>散步路</a><a href="#store"><small>碎片 2</small>倉庫</a><a href="#cd"><small>碎片 3</small>休息室</a><a href="#seal"><small>碎片 4</small>封印之室</a><a href="#hall"><small>碎片 5</small>大廳</a><a href="#up"><small>碎片 6</small>向上通道</a><a href="#statue"><small>拼神像</small>放碎片</a><a href="#boss"><small>最後</small>庭園打王</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
+<nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>總表</a><a class="go" href="#before"><small>準備</small>進場前</a><a class="xpl" href="#cloud"><small>第一關</small>入口雲朵</a><a class="xpl" href="#walk"><small>碎片 1</small>散步路</a><a href="#store"><small>碎片 2</small>倉庫</a><a class="xpl" href="#cd"><small>碎片 3</small>CD 休息室</a><a class="xpl" href="#seal"><small>碎片 4</small>400 封印之室</a><a href="#hall"><small>碎片 5</small>大廳</a><a href="#up"><small>碎片 6</small>向上通道</a><a href="#statue"><small>拼神像</small>放碎片</a><a href="#boss"><small>最後</small>庭園打王</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
 
 <section class="card go" id="all">
   <h2>總表</h2>
-  <table class="ov"><thead><tr><th>地圖</th><th>要做什麼</th><th>要收集</th><th>經驗</th></tr></thead><tbody><tr><td>入口</td><td>打雲朵</td><td>雲片 20</td><td class="num">5,000</td></tr><tr><td>散步路</td><td>清 6 個平台的怪</td><td>小碎片 30</td><td class="num">6,200</td></tr><tr><td>倉庫</td><td>追紅獨角獅</td><td>打 15 隻</td><td class="num">沒有</td></tr><tr><td>休息室</td><td>放今天的唱片</td><td>唱片 1</td><td class="num">6,000</td></tr><tr><td>封印之室</td><td>猜三個平台各站幾人</td><td>不用</td><td class="num">7,500</td></tr><tr><td>大廳</td><td>清 301～304 四間房</td><td>小碎片 40</td><td class="num">8,200</td></tr><tr><td>向上通道</td><td>找對的平台往上跳</td><td>不用</td><td class="num">9,000</td></tr><tr><td>庭園</td><td>種花、打爸爸精靈</td><td>生命草 1</td><td class="num">17,500</td></tr></tbody></table>
-  <p style="margin:12px 0 0">中間 6 個房間<strong>順序不限，可以分頭打</strong>。過關都要由隊長找「幫傭易克」對話。</p>
+  <table class="ov"><thead><tr><th>地圖</th><th>要做什麼</th><th>要收集</th><th>經驗</th></tr></thead><tbody><tr class="xpt"><td>入口</td><td>打雲朵</td><td>雲片 20</td><td class="num">5,000</td></tr><tr class="xpt"><td>散步路</td><td>清 6 個平台的怪</td><td>小碎片 30</td><td class="num">6,200</td></tr><tr><td>倉庫</td><td>追紅獨角獅</td><td>打 15 隻</td><td class="num">沒有</td></tr><tr class="xpt"><td>休息室（CD）</td><td>放今天的唱片</td><td>唱片 1</td><td class="num">6,000</td></tr><tr class="xpt"><td>封印之室（400）</td><td>猜三個平台各站幾人</td><td>不用</td><td class="num">7,500</td></tr><tr><td>大廳</td><td>清 301～304 四間房</td><td>小碎片 40</td><td class="num">8,200</td></tr><tr><td>向上通道</td><td>找對的平台往上跳</td><td>不用</td><td class="num">9,000</td></tr><tr><td>庭園</td><td>種花、打爸爸精靈</td><td>生命草 1</td><td class="num">17,500</td></tr></tbody></table>
+  <p class="xpk" style="margin:12px 0 0"><strong>紅色＝經驗團要打的 4 關</strong>，打完就離開，一場 24,700 經驗。</p>
+  <p style="margin:6px 0 0">中間 6 個房間<strong>順序不限，可以分頭打</strong>。過關都要由隊長找「幫傭易克」對話。</p>
 </section>
 
 <section class="card go" id="before">
@@ -156,7 +158,7 @@ body{padding-bottom:84px}section{scroll-margin-top:12px}
   <span class="tag xp">經驗 5,000</span><span class="tag">雲片 20</span>
   <p>左邊 6 片、中間 6 片、右邊 8 片。位置固定，<strong>每片雲只掉 1 個，要全部打完</strong>。</p>
   <div id="cloudMap"></div>
-  <div class="fh"><strong class="inr">點雲的號碼認領，再點一次取消</strong><a class="outr" href="#room">開房間，讓隊友認領要打哪幾片</a><span id="cloudN"></span></div><div id="cloudPick"></div>
+  <div class="fh"><strong class="inr" id="myCloud"></strong><a class="outr" href="#room">開房間，讓隊友認領要打哪幾片</a><span id="cloudN"></span></div><div id="cloudPick"></div>
   <ul>
     <li>集滿後隊長點中間涼亭的光，易克會出現，再跟他對話。</li>
     <li><strong>過關那一刻不要掛在繩子上，</strong>會傳不上去。</li>
@@ -190,7 +192,7 @@ body{padding-bottom:84px}section{scroll-margin-top:12px}
 </section>
 
 <section class="card" id="cd">
-  <h2>休息室：放今天的唱片</h2>
+  <h2>休息室（CD）：放今天的唱片</h2>
   <span class="tag xp">經驗 6,000</span><span class="tag">唱片 1</span><span class="tag">拿到碎片 3</span>
   <div class="tool" style="margin-top:8px"><div class="cdbig" id="cdNow" aria-live="polite"></div><ul class="cds" id="cds"></ul></div>
   <div class="two" style="margin-top:18px"><img src="party-img/goddess-cd.jpg" width="976" height="549" alt="在翅膀踏板之間往上跳，有些踏板會伸出尖刺" loading="lazy"><div>
@@ -291,16 +293,16 @@ body{padding-bottom:84px}section{scroll-margin-top:12px}
 <section class="card go" id="team">
   <h2>組隊前先問：經驗團還是王團？</h2>
   <table><thead><tr><th>種類</th><th>打哪裡</th><th>一場經驗</th></tr></thead><tbody>
-  <tr><td>經驗團</td><td>入口、散步路、封印之室、休息室，打完就離開</td><td class="num">24,700</td></tr>
+  <tr><td>經驗團</td><td>入口、休息室（CD）、封印之室（400）、散步路，打完就離開</td><td class="num">24,700</td></tr>
   <tr><td>王團</td><td>全部打完</td><td class="num">59,400</td></tr></tbody></table>
   <p style="margin:12px 0 0">不熟的人找「友善團」，大家會邊打邊教。要算跑幾場升級，用<a href="exp.html#pq">升級時間・組隊任務</a>。</p>
 </section>
 <p class="m go">經驗都是基本值，沒算活動倍率。活動期間可能不限等級上限。資料來源：Edward 2027/1/1 實際遊玩畫面、<a href="https://artale.live/tw/guide/party-quest" target="_blank" rel="noopener noreferrer">Artale 官方組隊任務教學</a>、<a href="https://forum.gamer.com.tw/Co.php?bsn=79354&amp;sn=14649" target="_blank" rel="noopener noreferrer">巴哈姆特 呆小笨的整理</a>、<a href="https://www.youtube.com/watch?v=xVDIqcaIBv0" target="_blank" rel="noopener noreferrer">熊爺 Kuma 的女神教學</a>。</p>
 </main>
-<div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="mode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">工具</button></div><button type="button" id="chip"></button></div></div>
+<div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="mode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="map-goddess.js?v=1"></script>
-<script type="module" src="goddess.js?v=1"></script>
+<script type="module" src="goddess.js?v=2"></script>
 <script src="guide-nav.js?v=3"></script>
 <script src="edward-nav.js?v=r208"></script>
 </body>
