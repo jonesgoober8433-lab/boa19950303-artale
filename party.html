@@ -54,7 +54,7 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
 .jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.jump a{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font-weight:700;font-size:16px;line-height:1.35;text-align:center;text-decoration:none}.jump small{color:var(--accent);font-size:13px;font-weight:400}.jump a:hover{border-color:var(--accent);background:var(--soft)}.jump a:focus-visible{outline:3px solid #d9a530;outline-offset:2px}
 @media(max-width:700px){.jump{gap:6px}.jump a{font-size:15px}.steps{gap:26px}.cpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cpick button{justify-content:center;padding:6px 4px}}
 /* 種子進度 */
-.fh[hidden]{display:none}#need{max-width:680px;align-items:center;gap:6px 12px}#need .ok{color:#2f5a1c}.ck{display:none}.pl.got .ck{display:block}.pl.got .ck>g{animation:ckp .45s cubic-bezier(.2,1.8,.4,1)}@keyframes ckp{from{transform:scale(0) rotate(-90deg)}}.pl.got rect,.pl.got>text{opacity:.62}.seed.off{fill:#b5aea3;opacity:.55}.num.off{opacity:.4}.gd.off rect{fill:#c9c3b8}.gd.off rect+rect{fill:#b5aea3}@media(prefers-reduced-motion:reduce){.pl.got .ck>g{animation:none}}#need button{min-height:44px;padding:4px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.fh[hidden]{display:none}#need{max-width:680px;align-items:center;gap:6px 12px}#need .ok{color:#2f5a1c}.ck{display:none}.pl.got .ck{display:block}.pl.got .ck>g{animation:ckp .45s cubic-bezier(.2,1.8,.4,1)}@keyframes ckp{from{transform:scale(0) rotate(-90deg)}}.pl.got rect,.pl.got>text{opacity:.62}.seed.off{fill:#b5aea3;opacity:.55}.num.off{opacity:.4}.gd.off rect{fill:#c9c3b8}.gd.off rect+rect{fill:#b5aea3}@media(prefers-reduced-motion:reduce){.pl.got .ck>g{animation:none}}
 #need b{font-size:18px}
 /* 小工具模式：只留房間和種子圖 */
 .tl .go,.tl .lead,.tl main>section:first-child,.tl .jump{visibility:hidden;height:0;margin:0;overflow:hidden}.tl .go,.tl .lead,.tl main>section:first-child{display:none}.tl #say,.tl .cpick{display:none}.tl #need{margin:6px auto 8px}.tl .tip{margin-top:6px}.tl .seedmap{max-width:560px}.tl .seedmap,.inroom .seedmap{cursor:default;touch-action:manipulation}.tl .pl,.inroom .pl{cursor:pointer}
@@ -88,7 +88,7 @@ svg text{font-family:inherit;text-anchor:middle;font-weight:800}.dim{opacity:.16
     <div class="bar"><span>房號</span><span class="code" id="rc"></span><span class="live" id="live" role="status">連線中</span><button type="button" class="b main" id="link">複製連結給隊友</button></div>
     <div class="seats" id="seats"></div><p class="m" id="tip" style="margin:0"></p>
     <div class="who" id="who" hidden><p id="wn"></p><div><button type="button" class="b" id="give"></button><button type="button" class="b out" id="kick"></button></div></div>
-    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">下一場：清空打勾</button></div></details>
+    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button></div></details>
     <button type="button" class="bye" id="leave">離開房間</button></div>
 </section><nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>總表</a><a class="go" href="#flow"><small>五步</small>流程</a><a href="#seed"><small>重點</small>種子圖</a><a class="go" href="#time"><small>更快</small>湊種子</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
 
@@ -190,6 +190,6 @@ addEventListener('resize',()=>{if(D.open)put()});
 <button type="button" class="qj" id="qj" aria-label="快速跳關" aria-expanded="false" aria-controls="qjPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="pqMode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="moon.js?v=3"></script>
+<script type="module" src="moon.js?v=4"></script>
 </body>
 </html>

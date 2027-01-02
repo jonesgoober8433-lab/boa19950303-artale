@@ -1,16 +1,19 @@
 // 101 玩具城：攻略和小工具同一頁。第二、四、五關在頁內認領；其他小工具（號碼、跳箱、時間）在 party-101.html 裡
-import {$,esc,shell,room} from './pq.js?v=3';
+import {$,esc,shell,room,toast} from './pq.js?v=4';
+import {nextRound} from './next-round.js?v=1';
 const SLOTS=['21','22','41','42','43','44','45','46','51','52','53','54','55','56'];
 const short=v=>{if(!v)return null;const n=[...v.name];return {...v,name:n.length>6&&/[^\x00-\x7f]/.test(v.name)?n.slice(0,5).join('')+'…':v.name}};
 const no=x=>x[0]==='2'?'先進門':(x==='46'?5:x[1])+' 號';
-let S=null;
+let S=null,N=null;
 function paint(){if(!S)return;const {st,slot,mine,label}=S,live=!!st||document.body.classList.contains('tl'),f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:'',cut=id=>short(slot(id));
   $('g2').innerHTML=['21','22'].map((id,i)=>{const v=slot(id);return `<button type="button" class="slot pick${v?' has':''}${v&&v.me?' mine':''}" data-slot="${id}"${v?` style="background:${v.bg};color:${v.fg}"`:''}><small>${i?'第 2 人（可不選）':'第 1 人'}</small>${v?esc(v.name):'點我認領'}</button>`}).join('');
   $('m4').innerHTML=MAP101.s4(live?{slot:cut}:undefined);$('m5').innerHTML=MAP101.s5(live?{slot:cut}:undefined);
   ['2','4','5'].forEach(n=>{const all=SLOTS.filter(x=>x[0]===n),c=all.filter(x=>slot(x)).length,g=all.filter(mine).map(no).join('、'),e=$('n'+n);
     e.hidden=!live;e.innerHTML=st?`<b>${esc(label)}：${g||'還沒選'}</b><span>${n==='2'?'1～2 人，已選 '+c:c===6?'✓ 選滿了':'已選 '+c+'／6'}</span>`:'<b>點格子就能認領</b><a href="#room">先開房間</a>'});
   if(f){const e=document.querySelector(`[data-slot="${f}"]`);e&&e.focus({preventScroll:true})}}
-const R=room({col:'pq101',key:'room101',slots:SLOTS,twin:{21:'22',22:'21',45:'46',46:'45'},draw:s=>{S=s;paint()}});
+const R=room({col:'pq101',key:'room101',slots:SLOTS,twin:{21:'22',22:'21',45:'46',46:'45'},draw:s=>{S=s;paint();N&&N.seen(s.st?Object.keys(s.st.c).length:0)}});
+// 下一場：認領全清，跳箱回到第一組（跳法和「我是第幾人」留著，下一場還是同一個人）
+N=nextRound({toast,room:()=>!!S.st,lead:R.lead,own:()=>window.jumpZero(),all:()=>S.st?R.clear():true});
 document.querySelector('main').addEventListener('click',e=>{const g=e.target.closest('.slot');if(g)R.claim(g.dataset.slot)});
 document.querySelector('main').addEventListener('keydown',e=>{const g=e.target.closest('g.slot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();R.claim(g.dataset.slot)}});
 shell({key:'ludi',onMode:paint,

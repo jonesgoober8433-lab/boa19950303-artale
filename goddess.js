@@ -1,3 +1,4 @@
+import {nextRound} from './next-round.js?v=1';
 // 女神之塔：攻略和工具同一頁。沒開房間時進度存在自己的瀏覽器；開房間後全隊同步。
 // 房間資料：{v:1, at:時間, m:{p1:'名字'}, c:{'01':'p2','302':'p1'}, u:'16 位向上號碼', h:'大廳下排上排', l:拉桿第幾組, r:'400 四次回答', g:'9 個花盆'}。p1 就是隊長。
 import CFG from './artale-db.js?v=1';
@@ -149,7 +150,7 @@ async function connect(){if(db)return db;
     sub:(c,cb,bad)=>F.onSnapshot(ref(c),{includeMetadataChanges:true},s=>cb(s.exists()?clean(s.data()):null,s.metadata.fromCache),bad)}}
 class Say extends Error{}
 const why=e=>e instanceof Say?e.message:e.message==='none'?'找不到這個房間，請再確認房號。':e.code==='permission-denied'?'房間服務還沒開通。':'連線不順，請再試一次。';
-let off=null;
+let off=null,NX=null;
 // 本機測試時每個分頁當成不同人
 const box=()=>LOCAL?sessionStorage:localStorage,mem={get:c=>{try{return JSON.parse(box().getItem('roomgodme:'+c))||{}}catch(e){return {}}},set:(c,v)=>{try{v?box().setItem('roomgodme:'+c,JSON.stringify(v)):box().removeItem('roomgodme:'+c)}catch(e){}}};
 const leader=s=>SEATS.find(k=>s.m[k]),find=(s,n)=>n?SEATS.find(k=>s.m[k]===n)||'':'',myName=()=>mem.get(code).name,isL=()=>st&&seat&&leader(st)===seat;
@@ -180,12 +181,12 @@ function live(t,bad){$('live').textContent=t;$('live').classList.toggle('off',!!
 function tools(){seal();hall();up();lever();garden()}
 let arm='',at2;const key=i=>i+':'+(i==='clear'||i==='fresh'?'':st.m[pick]),btn=(i,t,t2)=>{const o=arm===key(i);$(i).textContent=o?t2:t;$(i).classList.toggle('sure',o)};
 function twice(i){clearTimeout(at2);if(arm===key(i)){arm='';return true}arm=key(i);at2=setTimeout(()=>{arm='';st&&draw()},4000);draw();return false}
-function draw(){tools();const inr=!!st;$('ldr').hidden=!inr;if(inr)$('ldr').textContent='現在隊長：'+st.m[leader(st)]+(isL()?'（你）。你出關卡前，先換隊長':'');
+function draw(){tools();const inr=!!st;if(NX)NX.seen(inr?Object.keys(st.c).length+Object.keys(ZERO).reduce((n,k)=>n+(st[k]!==ZERO[k]?1:0),0):0);$('ldr').hidden=!inr;if(inr)$('ldr').textContent='現在隊長：'+st.m[leader(st)]+(isL()?'（你）。你出關卡前，先換隊長':'');
   if(!inr){pic('cloudMap').h=MAPGOD.clouds();$('cloudPick').innerHTML='';$('cloudN').textContent='';$('roomTag').textContent='（開房）';return}
   const L=leader(st),b=isL(),pi=SEATS.indexOf(pick),got=SLOTS.filter(x=>st.c[x]===pick),cnt=SLOTS.filter(x=>st.c[x]).length;
   $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${b||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
   $('tip').textContent=b?'遊戲裡換了隊長，這裡也要換：點隊友的名字，按「換他當隊長」。':'往下滑就能認領雲、記號碼，全隊一起更新。';
-  $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('clear','清空全部認領','再按一次就清空');btn('fresh','下一場：清掉號碼','再按一次就清掉');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
+  $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('clear','只清認領','再按一次就清空');btn('fresh','只清號碼','再按一次就清掉');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
   $('roomTag').textContent='（房間中）';$('myCloud').textContent=(pick===seat?'我的雲：':'幫「'+st.m[pick]+'」選：')+(got.map(Number).join('、')||'直接點圖上的雲，再點一次取消');
   $('cloudN').textContent=cnt===20?'✓ 20 片都有人':'還有 '+(20-cnt)+' 片沒人';
   const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:null,slot=id=>{const k=st.c[id];if(!k)return null;const i=SEATS.indexOf(k);return {name:st.m[k],bg:COL[i][0],fg:COL[i][1],me:k===pick}};
@@ -211,6 +212,8 @@ $('kick').onclick=async()=>{const n=st.m[pick];if(twice('kick')&&await change(s=
 $('give').onclick=async()=>{const n=st.m[pick];if(twice('give')&&await change(s=>swap(boss(s),leader(s),still(s,n))))toast(`隊長換成「${n}」了。`);st&&draw()};
 $('leave').onclick=async()=>{const c=code,n=myName();off&&off();off=null;if(await change(s=>{const k=find(s,n);return k?drop(s,k):s})){mem.set(c,null);close('已離開房間。')}else open(c)};
 $('link').onclick=()=>copy(link(code),'連結已複製，貼給隊友就好。');
+/* ---------- 下一場：認領、號碼、拉桿、王盆、向上數字、倉庫步驟全部清空 ---------- */
+NX=nextRound({toast,room:()=>!!st,lead:isL,own:()=>{seg=0;sn=1;brush='k';store();tools()},all:()=>{if(st)return change(s=>{boss(s).c={};return Object.assign(s,ZERO)},true);save(s=>Object.assign(s,ZERO))}});
 /* ---------- 開頁 ---------- */
 if(LOCAL){$('warn').hidden=false;$('warn').textContent='本機測試版：只有這台電腦的瀏覽器會同步。'}
 $('walkMap').innerHTML=MAPGOD.walk();draw();

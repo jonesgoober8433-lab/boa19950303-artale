@@ -99,7 +99,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summar
     <div class="bar"><span>房號</span><span class="code" id="rc"></span><span class="live" id="live" role="status">連線中</span><button type="button" class="b main" id="link">複製連結給隊友</button></div>
     <div class="seats" id="seats"></div><p class="m" id="tip" style="margin:0"></p>
     <div class="who" id="who" hidden><p id="wn"></p><div><button type="button" class="b" id="give"></button><button type="button" class="b out" id="kick"></button></div></div>
-    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button><button type="button" class="b" id="clear">清空全部認領</button></div></details>
+    <details class="tools" id="tools" hidden><summary>隊長工具</summary><div class="act"><button type="button" class="b" id="add">幫隊友加名字</button></div></details>
     <button type="button" class="bye" id="leave">離開房間</button></div>
 </section>
 <nav class="jump" aria-label="本頁段落"><a class="go" href="#all"><small>總覽</small>九關總表</a><a class="go" href="#before"><small>準備</small>進場前</a><a class="go" href="#s1"><small>一～三關</small>收通行證</a><a href="#s2"><small>第二關</small>先進門</a><a href="#s4"><small>第四關</small>黑房間</a><a href="#s5"><small>第五關</small>6 個洞</a><a href="#s6"><small>第六關</small>數字</a><a class="go" href="#s7"><small>第七關</small>泥人</a><a href="#s8"><small>第八關</small>跳箱</a><a class="go" href="#s9"><small>第九關</small>打王</a><a href="#time"><small>比一比</small>兩種打法</a><a class="go" href="#reward"><small>過關後</small>獎勵</a></nav>
@@ -243,7 +243,7 @@ function setMode(m){mode=m;S=J.seq(m);n=0;cue(0);document.querySelectorAll('#mod
 function cue(from){if(me<0)return;for(let k=0;k<S.length;k++){const i=(from+k)%S.length;if(S[i+1]&&S[i+1][me]!==S[i][me]){n=i;return}}}
 function setMe(i){const again=i===me&&i>=0;me=i;document.querySelectorAll('#me button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));if(me<0)n=0;else cue(again?n+1:0);show()}
 $('mode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};$('me').onclick=e=>{const b=e.target.closest('button');if(b)setMe(+b.dataset.i)};
-$('next').onclick=()=>{if(n<S.length-1){n++;show()}};$('prev').onclick=()=>{if(n){n--;show()}};$('zero').onclick=()=>{n=0;show()};
+$('next').onclick=()=>{if(n<S.length-1){n++;show()}};$('prev').onclick=()=>{if(n){n--;show()}};$('zero').onclick=()=>{n=0;show()};window.jumpZero=()=>{n=0;cue(0);show()};
 // 分工表會帶 ?jump=d&me=3 過來，直接跳到自己的位置
 const q=new URLSearchParams(location.search),qm=q.get('jump'),qi=parseInt(q.get('me'),10);setMode('vhd'.includes(qm)&&qm?qm:'d');setMe(qi>=1&&qi<=4?qi-1:-1);
 // 兩種打法比較：都從進場開始算，填幾分幾秒
@@ -265,6 +265,6 @@ $('cp6').onclick=()=>copyText('133 221 333 123 111',()=>{$('cp6m').textContent='
 <button type="button" class="qj" id="qj" aria-label="快速跳關" aria-expanded="false" aria-controls="qjPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="dock" role="group" aria-label="攻略和工具切換"><div class="dk"><div id="pqMode"><button type="button" data-m="g" aria-pressed="true">攻略</button><button type="button" data-m="t" aria-pressed="false">小工具<span id="roomTag">（開房）</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="ludi.js?v=3"></script>
+<script type="module" src="ludi.js?v=4"></script>
 </body>
 </html>

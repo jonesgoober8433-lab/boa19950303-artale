@@ -30,7 +30,7 @@ export function shell(o){const vis=e=>e.offsetParent!==null;
 
 /* ---------- 隊伍房間 ---------- */
 // 房間資料：{v:1, at:時間, m:{p1:'名字',…p6}, c:{格子:'p2'}}。p1 就是隊長；換隊長＝兩人換位置，隊長離開就由下一位補到 p1。每個人用名字認自己的位置。
-// o：{col:集合, key:本機儲存前綴, slots:[格子], twin:{同一人不能同時佔的格子}, tip／clear:隊長看到的字, draw(房間狀態)}
+// o：{col:集合, key:本機儲存前綴, slots:[格子], twin:{同一人不能同時佔的格子}, tip:隊長看到的字, draw(房間狀態)}
 const SEATS=['p1','p2','p3','p4','p5','p6'],COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
 const tidy=s=>[...String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,'').trim()].slice(0,10).join(''),okCode=c=>/^[0-9]{6}$/.test(c),newCode=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1e6).padStart(6,'0');
 class Say extends Error{}
@@ -81,7 +81,7 @@ export function room(o){
     if(st){const L=leader(st),b=isL();
       $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${b||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
       $('tip').textContent=b?(o.tip||'點隊友的名字，可以幫他選、換他當隊長，或請他離開。'):'往下滑就能認領，全隊一起更新。';
-      $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('clear',...(o.clear||['清空全部認領','再按一次就清空']));btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出')}
+      $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出')}
     o.draw({st,slot,mine:id=>!!st&&st.c[id]===pick,label:st?(pick===seat?'我':'幫「'+st.m[pick]+'」選'):''})}
   function claim(id){if(!st){toast(o.first||'先開房間，就能認領。');$('room').scrollIntoView();return}
     const n=st.m[pick],own=pick===seat,drop=st.c[id]===pick;change(s=>{if(!own)boss(s);const who=still(s,n),v=s.c[id];
@@ -95,7 +95,6 @@ export function room(o){
   $('create').onclick=()=>enter(true);$('join').onclick=()=>enter(false);$('code').onkeydown=e=>{if(e.key==='Enter')enter(false)};
   $('name').onkeydown=e=>{if(e.key==='Enter'&&okCode($('code').value.trim()))enter(false)};
   $('add').onclick=()=>{const n=tidy(prompt('隊友的名字')||'');if(n)change(s=>{sit(boss(s),n);return s})};
-  $('clear').onclick=()=>{if(twice('clear'))change(s=>{boss(s).c={};return s},true).then(()=>st&&draw())};
   $('kick').onclick=async()=>{const n=st.m[pick];if(twice('kick')&&await change(s=>drop(boss(s),still(s,n))))toast(`已請「${n}」離開。`);st&&draw()};
   $('give').onclick=async()=>{const n=st.m[pick];if(twice('give')&&await change(s=>swap(boss(s),leader(s),still(s,n))))toast(`隊長換成「${n}」了。`);st&&draw()};
   $('leave').onclick=async()=>{const c=code,n=myName();off&&off();off=null;if(await change(s=>{const k=find(s,n);return k?drop(s,k):s})){mem.set(c,null);close('已離開房間。')}else open(c)};
@@ -103,4 +102,4 @@ export function room(o){
   if(LOCAL){$('warn').hidden=false;$('warn').textContent='本機測試版：只有這台電腦的瀏覽器會同步。'}
   try{$('name').value=localStorage.getItem('room101name')||''}catch(e){}
   draw();const c=new URLSearchParams(location.search).get('room')||'';if(okCode(c)){if(mem.get(c).seat)open(c);else close('',c)}
-  return {claim,draw}}
+  return {claim,draw,lead:()=>!!isL(),clear:()=>change(s=>{boss(s).c={};return s},true)}}
