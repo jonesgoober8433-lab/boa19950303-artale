@@ -1,9 +1,13 @@
 // 女神之塔：攻略和工具同一頁。沒開房間時進度存在自己的瀏覽器；開房間後全隊同步。
-// 房間資料：{v:1, at:時間, m:{p1:'名字'}, c:{'01':'p2'}, u:'16 位向上號碼', h:'大廳下排上排', l:拉桿第幾組, r:'400 四次回答', g:'9 個花盆'}。p1 就是隊長。
+// 房間資料：{v:1, at:時間, m:{p1:'名字'}, c:{'01':'p2','302':'p1'}, u:'16 位向上號碼', h:'大廳下排上排', l:拉桿第幾組, r:'400 四次回答', g:'9 個花盆'}。p1 就是隊長。
 import CFG from './artale-db.js?v=1';
 const $=i=>document.getElementById(i),on=(b,v)=>b.setAttribute('aria-pressed',v),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2600)}
 function copy(t,ok){const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();toast(r?ok:'沒有複製成功，請再按一次。')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast(ok),old):old()}
+
+// 在地圖上點一下，找離手指最近的那一個（手機上圓圈很小，不用點很準）
+function near(box,e,pts,max){const s=box.querySelector('svg');if(!s||!e.clientX&&!e.clientY)return -1;const r=s.getBoundingClientRect(),v=s.viewBox.baseVal,k=r.width/v.width;let b=-1,d=max;pts.forEach((p,i)=>{const x=Math.hypot(r.left+(p[0]-v.x)*k-e.clientX,r.top+(p[1]-v.y)*k-e.clientY);if(x<d){d=x;b=i}});return b}
+const keyTap=(box,f)=>{box.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[tabindex]')){e.preventDefault();f(e)}}};
 
 /* ---------- 共用進度 ---------- */
 const ZERO={u:'0'.repeat(16),h:'00',l:0,r:'----',g:'-'.repeat(9)},OKP={u:v=>/^[0-4]{16}$/.test(v),h:v=>/^[0-4]{2}$/.test(v),l:v=>Number.isInteger(v)&&v>=0&&v<=9,r:v=>/^[-012]{4}$/.test(v),g:v=>/^[-pbk]{9}$/.test(v)};
@@ -27,12 +31,12 @@ function cds(){const t=Date.now(),d=cdDay(t),c=CD[d],x=CD[(d+1)%7],am=new Date(t
 cds();setInterval(cds,60000);
 
 /* ---------- 倉庫：由上到下的出現順序，一步一步走（自己看，不同步） ---------- */
-const SL=[10,4,5,3,13,9,14,1],SR=[15,7,2,11,6,12,8],SP=[];SL.forEach((n,i)=>SP[n]={L:1,y:85+i*102,f:8-i});SR.forEach((n,i)=>SP[n]={L:0,y:136+i*102,f:7-i});let sn=1;
+const SL=[10,4,5,3,13,9,14,1],SR=[15,7,2,11,6,12,8],SP=[];SL.forEach((n,i)=>SP[n]={L:1,y:68+i*74,f:8-i});SR.forEach((n,i)=>SP[n]={L:0,y:105+i*74,f:7-i});let sn=1;
 const sd=o=>(o.L?'左邊':'右邊')+'第 '+o.f+' 層';
-function store(){const c=SP[sn],x=SP[sn+1];let h='<rect width="600" height="860" fill="#4b4260"/><rect x="225" width="150" height="860" fill="#3a3350"/><g stroke="#c69a55" stroke-width="9"><path d="M284 70V800M316 70V800"/><path stroke-dasharray="6 20" stroke-width="32" d="M300 74V800"/></g>';
+function store(){const c=SP[sn],x=SP[sn+1];let h='<rect width="600" height="612" fill="#4b4260"/><rect x="225" width="150" height="612" fill="#3a3350"/><g stroke="#c69a55" stroke-width="9"><path d="M284 40V580M316 40V580"/><path stroke-dasharray="6 20" stroke-width="32" d="M300 44V580"/></g>';
   for(let n=1;n<16;n++){const o=SP[n],X=o.L?10:390,cur=n===sn,nx=n===sn+1,done=n<sn;
-    h+=`<g data-n="${n}" style="cursor:pointer"${done?' opacity=".45"':''}><rect x="${X}" y="${o.y-72}" width="200" height="92" rx="14" fill="${cur?'#c2185b':done?'#6d6280':'#8d6f8f'}"${cur?' stroke="#fff3b8" stroke-width="9"':nx?' stroke="#ffe58a" stroke-width="6" stroke-dasharray="14 9"':''}/><text x="${X+(cur||nx?62:100)}" y="${o.y-10}" text-anchor="middle" font-size="46" fill="#fff">${n}</text>${cur||nx?`<text x="${X+142}" y="${o.y-14}" text-anchor="middle" font-size="31" fill="${cur?'#fff3b8':'#ffe58a'}">${cur?'現在':'下一隻'}</text>`:''}</g>`}
-  $('storePic').innerHTML=`<svg class="pic" viewBox="0 0 600 860" role="img" aria-label="第 ${sn} 隻在${sd(c)}">${h}</svg>`;
+    h+=`<g data-n="${n}" style="cursor:pointer"${done?' opacity=".45"':''}><rect x="${X}" y="${o.y-56}" width="200" height="66" rx="12" fill="${cur?'#c2185b':done?'#6d6280':'#8d6f8f'}"${cur?' stroke="#fff3b8" stroke-width="9"':nx?' stroke="#ffe58a" stroke-width="6" stroke-dasharray="14 9"':''}/><text x="${X+(cur||nx?62:100)}" y="${o.y-7}" text-anchor="middle" font-size="44" fill="#fff">${n}</text>${cur||nx?`<text x="${X+142}" y="${o.y-12}" text-anchor="middle" font-size="31" fill="${cur?'#fff3b8':'#ffe58a'}">${cur?'現在':'下一隻'}</text>`:''}</g>`}
+  $('storePic').innerHTML=`<svg class="pic" viewBox="0 0 600 612" role="img" aria-label="第 ${sn} 隻在${sd(c)}">${h}</svg>`;
   $('stNow').textContent=`第 ${sn} 隻：${sd(c)}`;
   $('stMove').innerHTML=x?`下一隻<b>${x.y<c.y?'往上':'往下'}</b>，${sd(x)}`:'<b>最後一隻，打死會掉碎片 2。</b>';
   $('stPrev').disabled=sn===1;$('stNext').disabled=sn===15}
@@ -49,14 +53,17 @@ $('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.
 $('ansZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.r=ZERO.r}));$('ansCopy').onclick=()=>copy(left(now().r)[0].join(''),'答案已複製，貼到隊伍頻道。');
 
 /* ---------- 大廳：四間房的位置，和 302、301 中間的兩排平台 ---------- */
+const wid=c=>c.charCodeAt(0)>255?2:1.2,fit=s=>{const a=[...String(s)];if(a.reduce((n,c)=>n+wid(c),0)<=10)return a.join('');let n=0,o='';for(const c of a){n+=wid(c);if(n>8)break;o+=c}return o+'…'};
+function pill(y,n,t,r){const x=r?456:36,c=x+97;if(n==='入口')return `<rect x="${x}" y="${y-31}" width="194" height="62" rx="31" fill="#fffaf0"/><text x="${c}" y="${y+14}" text-anchor="middle" font-size="38" fill="#3a2f25">${t}</text>`;
+  const k=st&&st.c[n],i=k?SEATS.indexOf(k):-1,me=k&&k===pick;return `<g class="slot" role="button" tabindex="0" data-room="${n}" aria-label="${n}，${t}，${k?esc(st.m[k])+' 已認領':'還沒有人'}"><rect x="${r?262:30}" y="${y-62}" width="${r?392:398}" height="124" fill="transparent"/><rect x="${x}" y="${y-50}" width="194" height="100" rx="24" fill="${k?COL[i][0]:'#fffaf0'}" stroke="${me?'#ffd21f':k?'#3a2f25':'#a4602a'}" stroke-width="${me?9:5}"${k?'':' stroke-dasharray="14 8"'}/><text x="${c}" y="${y-8}" text-anchor="middle" font-size="32" fill="${k?COL[i][1]:'#3a2f25'}">${t}</text><text x="${c}" y="${y+33}" text-anchor="middle" font-size="34" fill="${k?COL[i][1]:'#a4602a'}">${k?esc(fit(st.m[k])):'點我認領'}</text></g>`}
 function hall(){const H=now().h,R=[[95,'303','誰都可以',1],[365,'302','物理打',1],[930,'301','法師打',0],[1225,'入口','易克在這',1],[1470,'304','打箱子',1]];
-  let h='<image href="party-img/goddess-map-hall.jpg" width="684" height="1710"/>'+R.map(([y,n,t,r])=>`<rect x="267" y="${y-38}" width="156" height="76" rx="16" fill="${n==='入口'?'#54495f':'#3a2f25'}" stroke="#ffd98a" stroke-width="5"/><text x="345" y="${y+20}" text-anchor="middle" font-size="${n==='入口'?50:58}" fill="#ffd98a">${n}</text><rect x="${r?462:48}" y="${y-31}" width="182" height="62" rx="31" fill="#fffaf0"/><text x="${r?553:139}" y="${y+14}" text-anchor="middle" font-size="38" fill="#3a2f25">${t}</text>`).join('');
+  let h='<image href="party-img/goddess-map-hall.jpg" width="684" height="1710"/>'+R.map(([y,n,t,r])=>`<rect x="267" y="${y-38}" width="156" height="76" rx="16" fill="${n==='入口'?'#54495f':'#3a2f25'}" stroke="#ffd98a" stroke-width="5"/><text x="345" y="${y+20}" text-anchor="middle" font-size="${n==='入口'?50:58}" fill="#ffd98a">${n}</text>${pill(y,n,t,r)}`).join('');
   [[822,0,'下排'],[642,1,'上排']].forEach(([y,k,t])=>{h+=`<text x="118" y="${y+12}" text-anchor="middle" font-size="40" fill="#ffd98a">${t}</text>`;[480,398,296,212].forEach((x,i)=>{const v=i+1,me=+H[k]===v;h+=`<g class="slot" role="button" tabindex="0" data-h="${k}" data-v="${v}" aria-pressed="${me}" aria-label="${t} ${v} 號"><rect x="${x-43}" y="${y-62}" width="86" height="116" fill="transparent"/><circle cx="${x}" cy="${y}" r="37" fill="${me?'#ffd21f':'#fffaf0'}" stroke="#3a2f25" stroke-width="${me?9:5}"/><text x="${x}" y="${y+17}" text-anchor="middle" font-size="48" fill="#3a2f25">${v}</text></g>`})});
-  const f=document.activeElement,fk=f&&f.dataset&&f.dataset.h?`[data-h="${f.dataset.h}"][data-v="${f.dataset.v}"]`:'';
+  const f=document.activeElement,fk=f&&f.dataset&&f.dataset.room?`[data-room="${f.dataset.room}"]`:f&&f.dataset&&f.dataset.h?`[data-h="${f.dataset.h}"][data-v="${f.dataset.v}"]`:'';
   $('hallPic').innerHTML=`<svg class="pic" viewBox="0 0 684 1710" role="group" aria-label="大廳由上到下：303、302、兩排平台、301、入口、304">${h}</svg>`;if(fk){const e=$('hallPic').querySelector(fk);e&&e.focus({preventScroll:true})}
   const any=H!=='00',full=!H.includes('0');$('hallOut').innerHTML=any?`下排 <b>${+H[0]||'？'}</b>、上排 <b>${+H[1]||'？'}</b>`:'踩對哪一格，就點圖上那一格';$('hallCopy').disabled=!full}
 const tapH=g=>{const k=+g.dataset.h,v=now().h[k]===g.dataset.v?'0':g.dataset.v;save(s=>{s.h=put(s.h,k,v)})};
-$('hallPic').onclick=e=>{const g=e.target.closest('[data-h]');if(g)tapH(g)};$('hallPic').onkeydown=e=>{const g=e.target.closest('[data-h]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapH(g)}};
+const hallTap=e=>{const g=e.target.closest('[data-h]'),r=e.target.closest('[data-room]');if(g)tapH(g);else if(r)claim(r.dataset.room)};$('hallPic').onclick=hallTap;keyTap($('hallPic'),hallTap);
 $('hallZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.h=ZERO.h}));$('hallCopy').onclick=()=>copy(now().h,'號碼已複製，貼到隊伍頻道。');
 // 304：箱子座標取自原版地圖資料
 {const B=[[-783,-402],[-1063,-223],[-464,-42],[-796,17],[-1061,77],[908,-282],[504,-223],[767,-103],[461,-43],[1058,17]],s=1400/2247;
@@ -84,14 +91,15 @@ $('lvNext').onclick=()=>goL(1);$('lvPrev').onclick=()=>goL(-1);$('lvZero').oncli
 /* ---------- 庭園：9 個空花盆。k＝王盆（種不出花）b＝黑花 p＝種過了。位置取自原版地圖資料，並用直播核對 ---------- */
 const POT=[['左上左',-870,-701],['左中左',-870,-341],['左中右',-639,-341],['左下中',-755,19],['右上中',315,-701],['右中左',200,-339],['右中中',315,-339],['右下左',200,20],['右下右',430,20]],MK={k:['王盆','#ffd21f','#3a2f25'],b:['黑花','#1d1a18','#ffd98a'],p:['種過','#f7a8c4','#5b1230'],'-':['','#fffaf0','#3a2f25']};
 let brush='k';
+// 圓圈的位置；右邊相鄰的兩盆往外推一點，手指才分得開
+const PP=POT.map(([n,x,y])=>[Math.round((x+1019)*1400/1610)+({'右中左':-22,'右中中':22}[n]||0),Math.round((y+909)*1400/1610)-36]);
 function garden(){const G=now().g,s=1400/1610,X=x=>Math.round((x+1019)*s),Y=y=>Math.round((y+909)*s);
-  $('potPic').innerHTML=`<svg class="gmap" viewBox="0 0 1400 956" role="img" aria-label="庭園 9 個空花盆和 9 隻食人花的位置"><image href="party-img/goddess-map-garden.jpg" width="1400" height="956"/>${[[-289,-757,1],[-95,-552,2],[-418,-448,1],[-348,-199,2],[-246,30,3]].map(([x,y,n])=>`<rect x="${X(x)-88}" y="${Y(y)-34}" width="176" height="58" rx="29" fill="#a8392b"/><text x="${X(x)}" y="${Y(y)+8}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">花 ${n} 隻</text>`).join('')}${POT.map(([n,x,y],i)=>{const m=MK[G[i]],on=G[i]!=='-';return `<g data-p="${i}"><circle cx="${X(x)}" cy="${Y(y)-34}" r="46" fill="${m[1]}" stroke="${G[i]==='k'?'#a8392b':'#3a2f25'}" stroke-width="${G[i]==='k'?12:6}"/><text x="${X(x)}" y="${Y(y)-20}" text-anchor="middle" font-size="${on?36:42}" font-weight="800" fill="${m[2]}">${m[0]||n[2]}</text></g>`}).join('')}</svg>`;
-  $('pots').innerHTML=['左','右'].map(a=>`<div><h3>${a}側平台</h3><div class="pg">${['上','中','下'].map(b=>['左','中','右'].map(c=>{const n=a+b+c,i=POT.findIndex(p=>p[0]===n);if(i<0)return '<span class="tree">樹</span>';const m=MK[G[i]];return `<button type="button" data-p="${i}" aria-label="${n}${m[0]?'，'+m[0]:''}" style="${G[i]==='-'?'':`background:${m[1]};color:${m[2]}`}">${n}<small>${m[0]||'空盆'}</small></button>`}).join('')).join('')}</div></div>`).join('');
+  $('potPic').innerHTML=`<svg class="gmap" viewBox="60 0 1270 956" role="group" aria-label="庭園 9 個空花盆和 9 隻食人花的位置"><image href="party-img/goddess-map-garden.jpg" width="1400" height="956"/>${[[-289,-757,1],[-95,-552,2],[-418,-448,1],[-348,-199,2],[-246,30,3]].map(([x,y,n])=>`<rect x="${X(x)-88}" y="${Y(y)-34}" width="176" height="58" rx="29" fill="#a8392b"/><text x="${X(x)}" y="${Y(y)+8}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">花 ${n} 隻</text>`).join('')}${POT.map(([n],i)=>{const m=MK[G[i]],on=G[i]!=='-',[px,py]=PP[i];return `<g data-p="${i}" role="button" tabindex="0" aria-label="${n}，${m[0]||'空盆'}"><circle cx="${px}" cy="${py}" r="58" fill="${m[1]}" stroke="${G[i]==='k'?'#a8392b':'#3a2f25'}" stroke-width="${G[i]==='k'?12:6}"/><text x="${px}" y="${py+(on?14:18)}" text-anchor="middle" font-size="${on?42:52}" font-weight="800" fill="${m[2]}">${m[0]||n[2]}</text></g>`}).join('')}</svg>`;
   document.querySelectorAll('#brush button').forEach(b=>on(b,b.dataset.b===brush));
   const k=G.indexOf('k'),b=G.indexOf('b'),t=[...G].filter(x=>x!=='-').length;
-  $('potOut').innerHTML=k<0&&b<0?'還沒找到王盆':`${k<0?'王盆還沒找到':'王盆 <b>'+POT[k][0]+'</b>'}${b<0?'':'、黑花 <b>'+POT[b][0]+'</b>'}`;$('potN').textContent=`標了 ${t}／9 盆`;$('potCopy').disabled=k<0&&b<0}
-const tapP=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p,v=now().g[i]===brush?'-':brush;save(s=>{if(v==='k'||v==='b')s.g=s.g.replace(v,'-');s.g=put(s.g,i,v)})};
-$('pots').onclick=tapP;$('potPic').onclick=tapP;$('brush').onclick=e=>{const b=e.target.closest('button');if(b){brush=b.dataset.b;garden()}};
+  $('potOut').innerHTML=k<0&&b<0?'先選上面要標什麼，再點花盆':`${k<0?'王盆還沒找到':'王盆 <b>'+POT[k][0]+'</b>'}${b<0?'':'、黑花 <b>'+POT[b][0]+'</b>'}`;$('potN').textContent=`標了 ${t}／9 盆`;$('potCopy').disabled=k<0&&b<0}
+const tapP=e=>{const b=e.target.closest('[data-p]'),i=e.type==='keydown'?+b.dataset.p:near($('potPic'),e,PP,34);if(i<0)return;const v=now().g[i]===brush?'-':brush;save(s=>{if(v==='k'||v==='b')s.g=s.g.replace(v,'-');s.g=put(s.g,i,v)})};
+$('potPic').onclick=tapP;keyTap($('potPic'),tapP);$('brush').onclick=e=>{const b=e.target.closest('button');if(b){brush=b.dataset.b;garden()}};
 $('potZero').onclick=e=>again(e.currentTarget,()=>save(s=>{s.g=ZERO.g}));$('potCopy').onclick=()=>{const G=now().g,k=G.indexOf('k'),b=G.indexOf('b');copy([k<0?'':'王盆 '+POT[k][0],b<0?'':'黑花 '+POT[b][0]].filter(Boolean).join('，'),'已複製，貼到隊伍頻道。')};
 
 /* ---------- 攻略／工具切換：同一頁，停在原本那一關 ---------- */
@@ -105,11 +113,11 @@ function mode(t,keep){const S=[...document.querySelectorAll('main section[id]')]
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.m==='t';if(t&&document.body.classList.contains('tl'))$('room').scrollIntoView();else mode(t,true)};
 
 /* ---------- 隊伍房間（做法和 101 分工房間一樣） ---------- */
-const SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=MAPGOD.ids,COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
+const SEATS=['p1','p2','p3','p4','p5','p6'],SLOTS=MAPGOD.ids,ROOMS=['301','302','303','304'],COL=[['#ffd5d0','#7d1a10'],['#cfe0ff','#123c86'],['#ffe58a','#5a4300'],['#c9f0c4','#1d5a18'],['#e3d2f7','#4b1d7d'],['#c8eef0','#0f5257']];
 const tidy=s=>[...String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,'').trim()].slice(0,10).join(''),okCode=c=>/^[0-9]{6}$/.test(c),newCode=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1e6).padStart(6,'0');
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!new URLSearchParams(location.search).has('live');
 // 伺服器來的資料也檢查過才畫
-function clean(d){if(!d||typeof d!=='object')return null;const m={},c={};SEATS.forEach(k=>{const n=d.m&&typeof d.m[k]==='string'?tidy(d.m[k]):'';if(n)m[k]=n});SLOTS.forEach(k=>{const v=d.c&&d.c[k];if(m[v])c[k]=v});return {v:1,m,c,...prog(d)}}
+function clean(d){if(!d||typeof d!=='object')return null;const m={},c={};SEATS.forEach(k=>{const n=d.m&&typeof d.m[k]==='string'?tidy(d.m[k]):'';if(n)m[k]=n});[...SLOTS,...ROOMS].forEach(k=>{const v=d.c&&d.c[k];if(m[v])c[k]=v});return {v:1,m,c,...prog(d)}}
 const blank=()=>({v:1,m:{},c:{},...prog(mine)});
 let db;
 async function connect(){if(db)return db;
@@ -139,7 +147,7 @@ async function enter(make){const name=tidy($('name').value);$('nerr').hidden=!!n
   $('create').disabled=$('join').disabled=true;let k='';
   try{const d=await connect();for(let i=0;;i++){try{await d.tx(c,s=>{k=sit(s,name);return s},make);break}catch(e){if(e.message!=='used'||i>7)throw e;c=newCode()}}mem.set(c,{seat:k,name});try{localStorage.setItem('room101name',name)}catch(e){}await open(c)}catch(e){toast(why(e))}
   $('create').disabled=$('join').disabled=false}
-async function open(c){code=c;const me=mem.get(c);seat=me.seat||'';pick=seat;history.replaceState(null,'',link(c));$('rc').textContent=c;$('rOut').hidden=true;$('rIn').hidden=false;document.body.classList.add('inroom');st=null;live('連線中',1);
+async function open(c){code=c;const me=mem.get(c);seat=me.seat||'';pick=seat;history.replaceState(null,'',link(c));$('rc').textContent=c;$('rOut').hidden=true;$('rIn').hidden=false;document.body.classList.add('inroom');st=null;$('toast').classList.remove('on');live('連線中',1);
   try{const d=await connect();off&&off();off=d.sub(c,(s,cache)=>{if(!s){close('找不到這個房間，請再確認房號。');return}
     const n=mem.get(c).name,k=find(s,n);if(!k){mem.set(c,null);close('你已被移出房間，需要的話可以重新加入。',c);return}
     const was=st&&!isL(),pn=st&&st.m[pick];if(k!==seat)mem.set(c,{seat:k,name:n});seat=k;srv=s;st=structuredClone(s);pick=isL()&&find(s,pn)||seat;if(was&&isL())toast('你現在是隊長了。');live(cache?'重新連線中':'即時同步中',cache);draw()},e=>{live('連線中斷',1);toast(why(e))})}catch(e){live('連線中斷',1);toast(why(e))}}
@@ -153,18 +161,19 @@ function draw(){tools();const inr=!!st;$('ldr').hidden=!inr;if(inr)$('ldr').text
   const L=leader(st),b=isL(),pi=SEATS.indexOf(pick),got=SLOTS.filter(x=>st.c[x]===pick),cnt=SLOTS.filter(x=>st.c[x]).length;
   $('seats').innerHTML=SEATS.map((k,i)=>st.m[k]?`<button type="button" class="seat" data-k="${k}" style="background:${COL[i][0]};color:${COL[i][1]}" aria-pressed="${pick===k}"${b||k===seat?'':' disabled'}>${esc(st.m[k])}<small>${[k===L?'隊長':'',k===seat?'你':''].filter(Boolean).join('・')||'隊友'}</small></button>`:`<div class="seat empty">空位<small>${i+1} 號</small></div>`).join('');
   $('tip').textContent=b?'遊戲裡換了隊長，這裡也要換：點隊友的名字，按「換他當隊長」。':'往下滑就能認領雲、記號碼，全隊一起更新。';
-  $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選雲';btn('clear','清空雲朵認領','再按一次就清空');btn('fresh','下一場：清掉號碼','再按一次就清掉');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
-  $('roomTag').textContent='（房間中）';$('myCloud').textContent=(pick===seat?'我的雲：':'幫「'+st.m[pick]+'」選：')+(got.map(Number).join('、')||'點號碼認領，再點一次取消');
+  $('tools').hidden=!b;$('add').hidden=SEATS.every(k=>st.m[k]);$('who').hidden=!b||pick===seat;$('wn').textContent='正在幫「'+st.m[pick]+'」選';btn('clear','清空全部認領','再按一次就清空');btn('fresh','下一場：清掉號碼','再按一次就清掉');btn('give','換他當隊長','再按一次就換');btn('kick','請他離開','再按一次就移出');
+  $('roomTag').textContent='（房間中）';$('myCloud').textContent=(pick===seat?'我的雲：':'幫「'+st.m[pick]+'」選：')+(got.map(Number).join('、')||'直接點圖上的雲，再點一次取消');
   $('cloudN').textContent=cnt===20?'✓ 20 片都有人':'還有 '+(20-cnt)+' 片沒人';
   const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.slot:null,slot=id=>{const k=st.c[id];if(!k)return null;const i=SEATS.indexOf(k);return {name:st.m[k],bg:COL[i][0],fg:COL[i][1],me:k===pick}};
   $('cloudMap').innerHTML=MAPGOD.clouds({slot});
-  $('cloudPick').innerHTML=MAPGOD.zones.map(([t,a,z])=>`<div><h3 class="zt">${t} ${z-a} 片</h3><div class="cl">`+SLOTS.slice(a,z).map(id=>{const v=slot(id);return `<button type="button" class="slot pick${v?' has':''}${v&&v.me?' mine':''}" data-slot="${id}" aria-label="${+id} 號雲，${v?esc(v.name):'還沒有人'}"${v?` style="background:${v.bg};color:${v.fg}"`:''}>${+id}<small>${v?esc(v.name):'認領'}</small></button>`}).join('')+'</div></div>').join('');
-  if(f){const e=document.querySelector(`button[data-slot="${f}"]`);e&&e.focus({preventScroll:true})}}
+  $('cloudPick').innerHTML=SEATS.map((k,i)=>{const g=SLOTS.filter(x=>st.c[x]===k);return st.m[k]&&g.length?`<span style="background:${COL[i][0]};color:${COL[i][1]}"><b>${esc(st.m[k])}</b> ${g.map(Number).join('、')}</span>`:''}).join('');
+  if(f){const e=document.querySelector(`#cloudMap [data-slot="${f}"]`);e&&e.focus({preventScroll:true})}}
+const claim=id=>{if(st)tap(id);else{toast('先開房間，就能認領。');$('room').scrollIntoView()}};
 function tap(id){const n=st.m[pick],own=pick===seat;change(s=>{if(!own)boss(s);const who=still(s,n),v=s.c[id];
   if(v===who){delete s.c[id];return s}
   if(v&&s.m[leader(s)]!==myName())throw new Say(`「${s.m[v]}」已經認領了，請隊長調整。`);
   s.c[id]=who;return s})}
-$('cloud').addEventListener('click',e=>{const g=e.target.closest('[data-slot]');if(g&&st)tap(g.dataset.slot)});
+const cloudTap=e=>{const g=e.target.closest('[data-slot]'),i=e.type==='keydown'?SLOTS.indexOf(g&&g.dataset.slot):near($('cloudMap'),e,MAPGOD.pts,34);if(i>=0||!st)claim(SLOTS[i])};$('cloudMap').onclick=cloudTap;keyTap($('cloudMap'),cloudTap);
 $('seats').onclick=e=>{const b=e.target.closest('button');if(b&&(isL()||b.dataset.k===seat)){pick=b.dataset.k;draw()}};
 $('name').oninput=()=>{if(tidy($('name').value)){$('nerr').hidden=true;$('name').classList.remove('bad')}};
 $('create').onclick=()=>enter(true);$('join').onclick=()=>enter(false);$('code').onkeydown=e=>{if(e.key==='Enter')enter(false)};
