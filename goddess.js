@@ -112,6 +112,10 @@ function mode(t,keep){if(document.body.classList.contains('qjo'))qj(false);const
   if(a){const e=nx.find(vis)||S.filter(vis).pop();scrollBy({top:e.getBoundingClientRect().top-(e===a?Math.max(y,70):70),behavior:'instant'})}}
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.m==='t';if(t&&document.body.classList.contains('tl'))$('room').scrollIntoView();else mode(t,true)};
 
+/* ---------- 總表左右滑：右邊還有才顯示箭頭 ---------- */
+const ovs=()=>{const e=$('ovs'),w=$('ovw').classList;w.toggle('on',e.scrollLeft>2);w.toggle('more',e.scrollWidth-e.clientWidth-e.scrollLeft>4)};
+$('ovs').addEventListener('scroll',ovs,{passive:true});new ResizeObserver(ovs).observe($('ovs'));
+
 /* ---------- 右下角快速跳關 ---------- */
 const QI={all:'M5 6h14M5 12h14M5 18h9',before:'M6 21V4h11l-2.500 4L17 12H6',cloud:'M7 18a4 4 0 0 1-.5-8A5.500 5.500 0 0 1 17 9a4.500 4.500 0 0 1 0 9z',walk:'M4 20h5v-5h5v-5h5V5',store:'M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8',cd:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',seal:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 15v2',hall:'M6 21V9a6 6 0 0 1 12 0v12M4 21h16M14.500 14h.01',up:'M12 20V5M6 11l6-6 6 6',statue:'M5 9h4a2 2 0 1 1 4 0h5v4a2 2 0 1 0 0 4v3H5z',boss:'M12 21v-8M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 18c-3 0-5-1-6-3M12 18c3 0 5-1 6-3M12 9h.01',reward:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',room:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M17 14c2.500.5 4 2.500 4 6'},
   QN={all:'總表',before:'進場前',cloud:'入口',walk:'散步路',store:'倉庫',cd:'CD',seal:'400',hall:'大廳',up:'向上',statue:'拼神像',boss:'王關',reward:'獎勵',room:'房間'};
